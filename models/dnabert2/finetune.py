@@ -1,9 +1,11 @@
-# DNABERT-2 first-pass fine-tune: sequence-only (A) vs sequence + parent-of-origin (B).
+# DNABERT-2 fine-tune: sequence-only (A), parent embedding (B), baseline/imprinting (C).
 # Input: 1 kb mm9 reference window centred on a CpG. Target: per-allele methylation fraction.
 import os, sys, io, csv, gzip, json, math, random, tarfile, time, zipfile
 sys.modules["triton"] = None  # DNABERT-2's Triton attention does not compile here; use plain attention
 import torch, torch.nn as nn
 from transformers import AutoTokenizer, AutoModel
+from imprinting import ARCHITECTURE, CONDITION, BaselineImprintingModel
+from evaluation import evaluate
 
 BASE = os.environ.get("IMPRINT_BASE", "/ocean/projects/cis260266p/rpandit1/imprintmethyl")
 OUT = os.environ.get("OUT", BASE + "/runs/run_" + os.environ.get("SLURM_JOB_ID", "local"))
@@ -131,54 +133,24 @@ class Net(nn.Module):
             x = torch.cat([x, self.pe(parent)], -1)
         return torch.sigmoid(self.head(x)).squeeze(-1)
 
-def pearson(a, b):
-    a = torch.tensor(a); b = torch.tensor(b)
-    a = a - a.mean(); b = b - b.mean()
-    return float((a * b).sum() / (a.norm() * b.norm() + 1e-12))
-
-def evaluate(model, rs):
-    model.eval(); preds = []
-    with torch.no_grad():
-        for ids, am, par, y, b in batches(rs, 256, False):
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                p = model(ids, am, par)
-            preds += p.float().cpu().tolist()
-    model.train()
-    ys = [r[3] for r in rs]
-    out = {"n": len(rs), "mse": sum((p - y) ** 2 for p, y in zip(preds, ys)) / len(rs), "pearson": pearson(preds, ys)}
-    # maternal - paternal difference per CpG x cross
-    pair = {}
-    for r, p in zip(rs, preds):
-        pair.setdefault((r[0], r[1]), {})[r[2]] = (p, r[3], r[5], r[6])
-    pd_, od_, loci = [], [], {}
-    for k, v in pair.items():
-        if 0 in v and 1 in v:
-            pdiff = v[0][0] - v[1][0]; odiff = v[0][1] - v[1][1]
-            pd_.append(pdiff); od_.append(odiff)
-            if v[0][2]:
-                loci.setdefault(v[0][3], [v[0][2], [], []])
-                loci[v[0][3]][1].append(odiff); loci[v[0][3]][2].append(pdiff)
-    out["diff_pearson"] = pearson(pd_, od_) if len(pd_) > 2 and torch.tensor(pd_).std() > 1e-6 else 0.0
-    out["mean_abs_obs_diff"] = sum(abs(x) for x in od_) / max(len(od_), 1)
-    out["mean_abs_pred_diff"] = sum(abs(x) for x in pd_) / max(len(pd_), 1)
-    if loci:
-        def sign_ok(par, m):
-            return (m > 0) if par == "maternal" else (m < 0)
-        obs_ok = sum(sign_ok(par, sum(o) / len(o)) for par, o, p in loci.values())
-        pred_ok = sum(sign_ok(par, sum(p) / len(p)) for par, o, p in loci.values())
-        out["dmr_loci"] = len(loci); out["dmr_obs_direction_matches_published"] = obs_ok; out["dmr_pred_direction_matches_published"] = pred_ok
-    return out, preds
 
 ymean = sum(r[3] for r in train) / len(train)
 results = {"config": dict(win=WIN, train_pct=TRAIN_PCT, mincov=MINCOV, epochs=EPOCHS, batch=BATCH, n_train=len(train), n_test=len(test), n_dmr=len(dmr)),
            "baseline_predict_train_mean": {"test_mse": sum((ymean - r[3]) ** 2 for r in test) / len(test), "dmr_mse": sum((ymean - r[3]) ** 2 for r in dmr) / max(len(dmr), 1)}}
 log("baseline", results["baseline_predict_train_mean"])
 
-for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", True)):
+results["config"][CONDITION] = ARCHITECTURE
+
+for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", True), (CONDITION, None)):
     torch.manual_seed(0); random.seed(0)
-    model = Net(use_parent).cuda()
+    if cond == CONDITION:
+        model = BaselineImprintingModel(AutoModel.from_pretrained(name, trust_remote_code=True)).cuda()
+        head_params = list(model.head_parameters())
+    else:
+        model = Net(use_parent).cuda()
+        head_params = list(model.head.parameters()) + list(model.pe.parameters())
     opt = torch.optim.AdamW([{"params": model.b.parameters(), "lr": 3e-5},
-                             {"params": list(model.head.parameters()) + list(model.pe.parameters()), "lr": 1e-3}], weight_decay=0.01)
+                             {"params": head_params, "lr": 1e-3}], weight_decay=0.01)
     steps = int(math.ceil(len(train) / BATCH) * EPOCHS)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[3e-5, 1e-3], total_steps=steps, pct_start=0.05)
     log(cond, "training", steps, "steps")
@@ -194,11 +166,11 @@ for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", 
             if step >= steps:
                 break
     res = {"train_minutes": (time.time() - t0) / 60}
-    res["test_chr19"], _ = evaluate(model, test)
-    res["dmr"], _ = evaluate(model, dmr)
+    res["test_chr19"], _ = evaluate(model, test, batches)
+    res["dmr"], _ = evaluate(model, dmr, batches)
     results[cond] = res
     log(cond, json.dumps(res))
-    del model, opt; torch.cuda.empty_cache()
+    del model, opt, sched, head_params; torch.cuda.empty_cache()
 
 json.dump(results, open(OUT + "/metrics.json", "w"), indent=2)
 log("RESULTS", json.dumps(results, indent=2))
