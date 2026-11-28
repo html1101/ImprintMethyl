@@ -1,7 +1,8 @@
 #!/bin/bash
 # Bridges-2 job for finetune.py. Edit -A and the -o path for your account.
 # L40S instead of H100: --gres=gpu:l40s-48:1 and --constraint=l40s (about 2.3x slower).
-# Shorter job that starts sooner: -t 0:50:00 and MAXTRAIN=150000 MAXTEST=20000.
+# Runs A/B/C sequentially: allow about 50% more training time than A/B alone.
+# Reduce MAXTRAIN/MAXTEST or increase -t as needed for your GPU.
 #SBATCH -A cis260266p
 #SBATCH -p GPU-shared
 #SBATCH --gres=gpu:h100-80:1
