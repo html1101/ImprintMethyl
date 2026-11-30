@@ -1,11 +1,13 @@
 # DNABERT-2 fine-tune: sequence-only (A), parent embedding (B), baseline/imprinting (C).
-# Input: 1 kb mm9 reference window centred on a CpG. Target: per-allele methylation fraction.
-import os, sys, io, csv, gzip, json, math, random, tarfile, time, zipfile
+# Input: strain-specific 1 kb mm9-coordinate windows; region-balanced reciprocal-cross batches.
+import os, sys, io, csv, gzip, json, math, random, time, zipfile
 sys.modules["triton"] = None  # DNABERT-2's Triton attention does not compile here; use plain attention
 import torch, torch.nn as nn
 from transformers import AutoTokenizer, AutoModel
 from imprinting import ARCHITECTURE, CONDITION, BaselineImprintingModel
 from evaluation import evaluate
+from regions import (RegionLayout, RegionBatchSampler, keep_site, build_records,
+                     cap_training, cap_evaluation, extract_strain_windows, strain_for)
 
 BASE = os.environ.get("IMPRINT_BASE", "/ocean/projects/cis260266p/rpandit1/imprintmethyl")
 OUT = os.environ.get("OUT", BASE + "/runs/run_" + os.environ.get("SLURM_JOB_ID", "local"))
@@ -24,98 +26,97 @@ random.seed(0); torch.manual_seed(0)
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
-# ---- imprinted DMRs (Xie 2012 Table S2, mm9) ----
-dmr_by_chr = {}
-for r in csv.DictReader(open(BASE + "/ref/xie2012_imprinted_dmrs_mm9.csv")):
-    dmr_by_chr.setdefault(r["chrom"], []).append((int(r["start_mm9"]), int(r["end_mm9"]), r["methylated_parent"], r["locus"]))
-def in_dmr(c, p):
-    for s, e, par, loc in dmr_by_chr.get(c, ()):
-        if s <= p <= e:
-            return (par, loc)
-    return None
+# ---- DMR-group holdout and region selection (before reading targets) ----
+REGION_SIZE = int(os.environ.get("REGION_SIZE", "1000"))
+DMR_FOLDS = int(os.environ.get("DMR_FOLDS", "5"))
+DMR_FOLD = int(os.environ.get("DMR_FOLD", "0"))
+DMR_GROUP_GAP = int(os.environ.get("DMR_GROUP_GAP", "1000000"))
+REGION_MIN_CPGS = int(os.environ.get("REGION_MIN_CPGS", "3"))
+ASM_DELTA = float(os.environ.get("ASM_DELTA", "0.2"))
+BACKGROUND_DELTA = float(os.environ.get("BACKGROUND_DELTA", "0.1"))
+if not 0 < TRAIN_PCT <= 100 or REGION_SIZE < 1 or EPOCHS <= 0:
+    raise ValueError("Require 0<TRAIN_PCT<=100, REGION_SIZE>=1, EPOCHS>0")
+if BATCH < 12 or BATCH % 4:
+    raise ValueError("BATCH must be >=12 and divisible by four")
+with open(BASE + "/ref/xie2012_imprinted_dmrs_mm9.csv") as f:
+    layout = RegionLayout(list(csv.DictReader(f)), WIN, DMR_FOLDS, DMR_FOLD, DMR_GROUP_GAP)
 
 # ---- stream Sarah's table, merge strands per CpG (watson pos = C; crick pos - 1 = same CpG) ----
 log("reading methylation table")
-zf = zipfile.ZipFile(BASE + "/processed/processed.zip")
-fh = io.TextIOWrapper(gzip.GzipFile(fileobj=zf.open("processed/methylation_cpg_counts_mm9.tsv.gz")))
-next(fh)
-agg = {}
-n = 0
-for line in fh:
-    n += 1
-    f = line.split("\t")
-    c = f[2]
-    if c not in AUTOS:
-        continue
-    pos = int(f[3])
-    cpg = pos if f[1] == "watson" else pos - 1
-    d = in_dmr(c, cpg)
-    keep = (c == TEST_CHROM) or (d is not None) or (((cpg * 2654435761) & 0xffffffff) % 100 < TRAIN_PCT)
-    if not keep:
-        continue
-    k = (f[0], c, cpg)
-    v = agg.get(k)
-    if v is None:
-        v = agg[k] = [0, 0, 0, 0]
-    v[0] += int(f[13]); v[1] += int(f[14]); v[2] += int(f[17]); v[3] += int(f[18])
+with zipfile.ZipFile(BASE + "/processed/processed.zip") as zf, \
+     zf.open("processed/methylation_cpg_counts_mm9.tsv.gz") as compressed, \
+     gzip.GzipFile(fileobj=compressed) as gz, io.TextIOWrapper(gz) as fh:
+    next(fh)
+    agg = {}
+    n = 0
+    for line in fh:
+        n += 1
+        f = line.split("\t")
+        c = f[2]
+        if c not in AUTOS:
+            continue
+        pos = int(f[3])
+        cpg = pos if f[1] == "watson" else pos - 1
+        keep = keep_site(layout, c, cpg, TRAIN_PCT, REGION_SIZE)
+        if not keep:
+            continue
+        k = (f[0], c, cpg)
+        v = agg.get(k)
+        if v is None:
+            v = agg[k] = [0, 0, 0, 0]
+        v[0] += int(f[13]); v[1] += int(f[14]); v[2] += int(f[17]); v[3] += int(f[18])
 log("rows read", n, "CpG x cross kept", len(agg))
 
-# ---- examples: two per CpG x cross (maternal, paternal) ----
-cpgs = {}          # (chrom, cpg) -> index into window list
-rec = []           # (cpg_idx, cross, parent 0=mat 1=pat, frac, split, dmr_parent, dmr_locus)
-for (cross, c, cpg), (mm, mu, pm, pu) in agg.items():
-    if mm + mu < MINCOV or pm + pu < MINCOV:
-        continue
-    d = in_dmr(c, cpg)
-    split = "dmr" if d else ("test" if c == TEST_CHROM else "train")
-    idx = cpgs.setdefault((c, cpg), len(cpgs))
-    rec.append((idx, cross, 0, mm / (mm + mu), split, d[0] if d else "", d[1] if d else ""))
-    rec.append((idx, cross, 1, pm / (pm + pu), split, d[0] if d else "", d[1] if d else ""))
+# ---- classify matched reciprocal CpGs and cap complete sampling units ----
+rec, cpgs, region_manifest = build_records(
+    agg, layout, MINCOV, REGION_SIZE, REGION_MIN_CPGS, ASM_DELTA, BACKGROUND_DELTA)
 del agg
-log("examples", len(rec), "unique CpGs", len(cpgs))
-
-# ---- sequence windows from mm9 ----
-log("extracting windows")
-windows = [None] * len(cpgs)
-by_chr = {}
-for (c, cpg), i in cpgs.items():
-    by_chr.setdefault(c, []).append((cpg, i))
-tf = tarfile.open(BASE + "/ref/chromFa.tar.gz")
-names = {m.name.split("/")[-1]: m for m in tf.getmembers()}
-cg_ok = cg_n = 0
-for c, lst in by_chr.items():
-    raw = tf.extractfile(names[c + ".fa"]).read().decode()
-    seq = "".join(raw.split("\n")[1:]).upper()
-    for cpg, i in lst:
-        c0 = cpg - 1
-        cg_n += 1; cg_ok += seq[c0:c0 + 2] == "CG"
-        s = seq[c0 - WIN // 2: c0 + WIN // 2]
-        if len(s) == WIN and s.count("N") < WIN // 10:
-            windows[i] = s
-    del seq, raw
-log("CpG check: %d/%d windows centred on CG (%.2f%%)" % (cg_ok, cg_n, 100.0 * cg_ok / max(cg_n, 1)))
-rec = [r for r in rec if windows[r[0]] is not None]
-train = [r for r in rec if r[4] == "train"]; random.shuffle(train); train = train[:MAXTRAIN]
-test = [r for r in rec if r[4] == "test"]; random.shuffle(test); test = test[:MAXTEST]
+train = cap_training([r for r in rec if r[4] == "train"], MAXTRAIN)
+test = cap_evaluation([r for r in rec if r[4] == "test"], MAXTEST)
 dmr = [r for r in rec if r[4] == "dmr"]
-log("train %d  test(chr19) %d  dmr %d" % (len(train), len(test), len(dmr)))
+used_cpgs = {r[0] for r in train + test + dmr}
+fasta_paths = {
+    "129": os.environ.get("FASTA_129", BASE + "/ref/mm9_129S1_SvImJ.fa"),
+    "CAST": os.environ.get("FASTA_CAST", BASE + "/ref/mm9_CAST_EiJ.fa"),
+}
+log("extracting strain-specific windows", fasta_paths)
+windows, window_qc = extract_strain_windows(
+    {k: v for k, v in cpgs.items() if v in used_cpgs}, fasta_paths, WIN)
+train, test, dmr = [[r for r in rs if (r[0], "129") in windows] for rs in (train, test, dmr)]
+# Validate after sequence filtering; never silently drop a category from balanced batches.
+sampler = RegionBatchSampler(train, BATCH)
+if not test or not dmr:
+    raise ValueError("Empty chr19 or held-out DMR evaluation set after coverage/sequence filtering")
+log("window QC", window_qc)
+log("train %d  test(chr19) %d  held-out dmr %d" % (len(train), len(test), len(dmr)))
+log("training pools", sampler.summary())
+selected_regions = {r[8] for r in train}
+for region in region_manifest:
+    region["selected_for_training"] = f"{region['chrom']}:{region['start']}-{region['end']}" in selected_regions
+with open(OUT + "/regions.json", "w") as f:
+    json.dump({"dmrs": layout.manifest, "candidate_regions": region_manifest,
+               "training_pools": sampler.summary(), "window_qc": window_qc}, f, indent=2)
+del rec, cpgs
 
-# ---- tokenize unique windows once ----
+# ---- tokenize each strain-specific window once ----
 name = "zhihan1996/DNABERT-2-117M"
 tok = AutoTokenizer.from_pretrained(name, trust_remote_code=True)
-used = sorted({r[0] for r in train + test + dmr})
+used = sorted({(r[0], strain_for(r[1], r[2])) for r in train + test + dmr})
 pos_of = {j: k for k, j in enumerate(used)}
 enc = tok([windows[j] for j in used], padding="longest", truncation=True, max_length=512, return_tensors="pt")
 IDS, AM = enc["input_ids"], enc["attention_mask"]
+del windows
 log("tokenized", IDS.shape)
 
 def batches(rs, bs, shuffle):
-    rs = list(rs)
     if shuffle:
-        random.shuffle(rs)
-    for i in range(0, len(rs), bs):
-        b = rs[i:i + bs]
-        k = torch.tensor([pos_of[r[0]] for r in b])
+        if rs is not train or bs != BATCH:
+            raise ValueError("Balanced sampling is only valid for the configured training set")
+        record_batches = sampler.batches()
+    else:
+        record_batches = (rs[i:i + bs] for i in range(0, len(rs), bs))
+    for b in record_batches:
+        k = torch.tensor([pos_of[(r[0], strain_for(r[1], r[2]))] for r in b])
         yield (IDS[k].cuda(non_blocking=True), AM[k].cuda(non_blocking=True),
                torch.tensor([r[2] for r in b]).cuda(), torch.tensor([r[3] for r in b], dtype=torch.float32).cuda(), b)
 
@@ -140,9 +141,18 @@ results = {"config": dict(win=WIN, train_pct=TRAIN_PCT, mincov=MINCOV, epochs=EP
 log("baseline", results["baseline_predict_train_mean"])
 
 results["config"][CONDITION] = ARCHITECTURE
+results["config"]["region_sampling"] = dict(
+    region_size=REGION_SIZE, min_cpgs=REGION_MIN_CPGS, asm_delta=ASM_DELTA,
+    background_delta=BACKGROUND_DELTA, dmr_folds=DMR_FOLDS, dmr_fold=DMR_FOLD,
+    dmr_group_gap=DMR_GROUP_GAP, train_pct_unit="genomic_bins", seed=0,
+    categories="equal quartet allocation with rotating remainder",
+    training_pools=sampler.summary(), window_qc=window_qc)
+results["config"]["sequence"] = dict(mode="strain_specific", fasta_paths=fasta_paths,
+    cross_mapping={"F1i": ["129", "CAST"], "F1r": ["CAST", "129"]})
 
 for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", True), (CONDITION, None)):
     torch.manual_seed(0); random.seed(0)
+    sampler = RegionBatchSampler(train, BATCH, seed=0)
     if cond == CONDITION:
         model = BaselineImprintingModel(AutoModel.from_pretrained(name, trust_remote_code=True)).cuda()
         head_params = list(model.head_parameters())
@@ -151,7 +161,7 @@ for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", 
         head_params = list(model.head.parameters()) + list(model.pe.parameters())
     opt = torch.optim.AdamW([{"params": model.b.parameters(), "lr": 3e-5},
                              {"params": head_params, "lr": 1e-3}], weight_decay=0.01)
-    steps = int(math.ceil(len(train) / BATCH) * EPOCHS)
+    steps = max(1, math.ceil(sampler.steps_per_epoch * EPOCHS))
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[3e-5, 1e-3], total_steps=steps, pct_start=0.05)
     log(cond, "training", steps, "steps")
     t0 = time.time(); step = 0; run = 0.0
@@ -172,6 +182,7 @@ for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", 
     log(cond, json.dumps(res))
     del model, opt, sched, head_params; torch.cuda.empty_cache()
 
-json.dump(results, open(OUT + "/metrics.json", "w"), indent=2)
+with open(OUT + "/metrics.json", "w") as f:
+    json.dump(results, f, indent=2)
 log("RESULTS", json.dumps(results, indent=2))
 print("FINETUNE_OK")
