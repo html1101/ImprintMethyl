@@ -9,13 +9,16 @@ def pearson(a, b):
     return float((a * b).sum() / (a.norm() * b.norm() + 1e-12))
 
 def evaluate(model, rs, batches, device_type="cuda"):
+    if not rs:
+        raise ValueError("Cannot evaluate an empty dataset")
+    was_training = model.training
     model.eval(); preds = []
     with torch.no_grad():
         for ids, am, par, y, b in batches(rs, 256, False):
             with torch.autocast(device_type, dtype=torch.bfloat16, enabled=device_type == "cuda"):
                 p = model(ids, am, par)
             preds += p.float().cpu().tolist()
-    model.train()
+    model.train(was_training)
     ys = [r[3] for r in rs]
     out = {"n": len(rs), "mse": sum((p - y) ** 2 for p, y in zip(preds, ys)) / len(rs), "pearson": pearson(preds, ys)}
     # maternal - paternal difference per CpG x cross
@@ -39,4 +42,25 @@ def evaluate(model, rs, batches, device_type="cuda"):
         obs_ok = sum(sign_ok(par, sum(o) / len(o)) for par, o, p in loci.values())
         pred_ok = sum(sign_ok(par, sum(p) / len(p)) for par, o, p in loci.values())
         out["dmr_loci"] = len(loci); out["dmr_obs_direction_matches_published"] = obs_ok; out["dmr_pred_direction_matches_published"] = pred_ok
+    if all(len(r) >= 9 for r in rs):
+        # Equal weight per region x reciprocal cross, after averaging its CpGs.
+        region_values = {}
+        for r, prediction in zip(rs, preds):
+            key = (r[8], r[1])
+            entry = region_values.setdefault(key, {"region": r[8], "cross": r[1],
+                "category": r[7], "observed": [[], []], "predicted": [[], []]})
+            entry["observed"][r[2]].append(r[3])
+            entry["predicted"][r[2]].append(prediction)
+        rows = []
+        for entry in region_values.values():
+            if not all(entry["observed"]):
+                continue
+            observed = [sum(v) / len(v) for v in entry.pop("observed")]
+            predicted = [sum(v) / len(v) for v in entry.pop("predicted")]
+            rows.append(dict(entry, observed_maternal=observed[0], observed_paternal=observed[1],
+                predicted_maternal=predicted[0], predicted_paternal=predicted[1],
+                observed_difference=observed[0]-observed[1], predicted_difference=predicted[0]-predicted[1]))
+        out["region_cross_metrics"] = rows
+        out["region_difference_mse"] = (sum((r["observed_difference"]-r["predicted_difference"])**2
+                                               for r in rows) / len(rows)) if rows else None
     return out, preds

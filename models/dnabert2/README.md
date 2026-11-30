@@ -2,7 +2,7 @@
 
 Fine-tunes [DNABERT-2](https://github.com/MAGICS-LAB/DNABERT_2) (`zhihan1996/DNABERT-2-117M`) to predict per-allele CpG methylation from DNA sequence. It compares three conditions:
 
-- **A: sequence only.** Input is a 1 kb window centred on the CpG.
+- **A: sequence only.** Input is a 1 kb strain-specific window centred on the CpG.
 - **B: sequence + parent of origin.** Same input plus a learned maternal/paternal embedding.
 - **C: baseline + imprinting.** Same sequence embedding feeds independent baseline and signed imprinting heads, combined into maternal and paternal predictions.
 
@@ -14,12 +14,14 @@ The gain of B over A is the predictive information carried by parent of origin b
 |---|---|
 | `setup.sh` | Clones the `progen` conda env into `dnabert2`, installs `transformers==4.29.2`, `einops` and friends, and downloads the model weights into `$IMPRINT_BASE/hf_cache`. |
 | `pilot.py`, `pilot.slurm` | Throughput test on random 1 kb sequences (no real data). |
+| `setup_delta.sh`, `finetune_delta.slurm` | Delta module-based private Conda setup and A/B/C job. |
+| `regions.py` | DMR-group folds, reciprocal-cross region selection, balanced batches, and strain windows. |
 | `finetune.py`, `finetune.slurm` | Builds the dataset from the processed methylation table, trains A, B, and C, and writes `metrics.json`. |
 
 All paths default to `/ocean/projects/cis260266p/rpandit1/imprintmethyl` and can be changed with `IMPRINT_BASE`. That folder is expected to contain:
 
 - `processed/processed.zip`: Sarah's processed table. The script reads `methylation_cpg_counts_mm9.tsv.gz` from inside the zip. The uncompressed `.tsv` in the zip has only the crick strand.
-- `ref/chromFa.tar.gz`: the UCSC mm9 genome.
+- `ref/mm9_129S1_SvImJ.fa` and `ref/mm9_CAST_EiJ.fa`: SNP-only strain genomes in mm9 coordinates. FASTA indices are created by pyfaidx if missing; the reference directory must then be writable.
 - `ref/xie2012_imprinted_dmrs_mm9.csv`: a copy of `resources/xie2012_imprinted_dmrs_mm9.csv`.
 - `dnabert2/`: these scripts.
 
@@ -28,9 +30,9 @@ mm10-to-mm9 chain, and strain SNP VCFs. It lifts the SNPs from mm10 to mm9 and
 builds `ref/mm9_CAST_EiJ.fa` and `ref/mm9_129S1_SvImJ.fa` against the mm9
 reference, retaining PASS variants. The latter is a proxy for the experiment's
 129X1/SvJ strain. The resulting FASTAs use mm9 coordinates and chromosome names,
-so they align to the methylation table. `finetune.py` still uses the generic
-mm9 reference for both alleles; changing it to select strain-specific sequence
-is a separate step.
+so they align to the methylation table. `finetune.py` selects the appropriate strain window for each cross and parent.
+Override the paths with `FASTA_129` and `FASTA_CAST`. Use SNP-only consensus
+references: indels would invalidate direct mm9-coordinate indexing.
 
 ## Run on Bridges-2
 
@@ -40,7 +42,7 @@ sbatch pilot.slurm       # optional speed check
 sbatch finetune.slurm    # A/B/C fine-tune; output in $IMPRINT_BASE/runs/run_<jobid>/metrics.json
 ```
 
-Knobs, set as environment variables: `WIN` (window length, default 1000), `TRAIN_PCT` (percent of non-test CpGs sampled, default 5), `MAXTRAIN` (default 400000), `MAXTEST` (default 40000), `MINCOV` (minimum reads per allele, default 5), `EPOCHS` (default 1), `BATCH` (default 64).
+Knobs, set as environment variables: `WIN` (window length, default 1000), `TRAIN_PCT` (percent of non-DMR training bins sampled, default 5), `MAXTRAIN` (default 400000), `MAXTEST` (default 40000), `MINCOV` (minimum reads per allele, default 5), `EPOCHS` (default 1), `BATCH` (default 64).
 
 ## Run on NCSA Delta
 
@@ -49,28 +51,36 @@ Knobs, set as environment variables: `WIN` (window length, default 1000), `TRAIN
 for **Delta**, not DeltaAI. Four hours is an initial budget, not a measured Delta
 runtime. Existing training environment variables still apply.
 
-Use an existing CUDA-enabled `dnabert2` Conda environment with
-`transformers==4.29.2`, `einops`, `sentencepiece`, `huggingface_hub`, and
-`accelerate`. The Bridges-2 `setup.sh` assumes a `progen` environment and is not
-a Delta installer. Activate your prepared environment **before** calling `sbatch`;
-the job inherits it and does not load modules or activate Conda again.
+Load `pytorch-conda/2.8` to obtain Conda. `setup_delta.sh` creates a **private**
+Conda environment under `$IMPRINT_BASE/conda/dnabert2`, with Python 3.11,
+PyTorch 2.8.0/CUDA 12.6, `transformers==4.29.2`, and `pyfaidx`. It does not modify
+the shared module environment. A separate Python version keeps the legacy
+DNABERT-2 tokenizer dependencies independent of the module's Python version.
+This setup has not yet been exercised on Delta.
 
-From the repository root on Delta, replace the example data path and account:
+From the repository root on Delta:
 
 ```bash
-conda activate dnabert2
+module load pytorch-conda/2.8
 export IMPRINT_BASE=/absolute/path/to/imprintmethyl
-export HF_HOME="$IMPRINT_BASE/hf_cache"
-# One-time download before the offline job (or transfer an existing complete cache).
-python -c 'from huggingface_hub import snapshot_download; snapshot_download("zhihan1996/DNABERT-2-117M")'
+bash models/dnabert2/setup_delta.sh  # once; downloads packages and model weights
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$IMPRINT_BASE/conda/dnabert2"
 accounts  # use your GPU allocation's Project value below
 sbatch --account=YOUR_DELTA_GPU_ACCOUNT models/dnabert2/finetune_delta.slurm
 ```
 
-Stage the same `processed/processed.zip` and two `ref/` inputs described above
+Export `IMPRINT_CONDA_ENV` before setup and submission to choose another private
+environment path, and activate that path instead. The job inherits the submitted
+environment without running `conda activate` again, and invokes the private
+Python directly. `PYTHON_BIN` can override that executable. `HF_HOME` defaults
+to `$IMPRINT_BASE/hf_cache`; the batch job uses cached model files offline.
+The previous `IMPRINT_VENV` setting is no longer used. The Bridges-2 `setup.sh`
+is separate and unchanged apart from adding the `pyfaidx` dependency.
+
+Stage the same `processed/processed.zip` and strain FASTAs and DMR CSV described above
 under `IMPRINT_BASE`. Code defaults to `$SLURM_SUBMIT_DIR/models/dnabert2`; set
-`IMPRINT_CODE_DIR` before submission if the scripts live elsewhere. Keep all three
-Python modules together. The job checks these inputs and CUDA/bf16 availability,
+`IMPRINT_CODE_DIR` before submission if the scripts live elsewhere. Keep `finetune.py`, `imprinting.py`, `evaluation.py`, and `regions.py` together. The job checks these inputs and CUDA/bf16 availability,
 and uses the cached model offline.
 
 Logs are `imprint-abc-<jobid>.out` and `.err` in the submission directory.
@@ -85,24 +95,72 @@ The training script does not save resumable checkpoints, so use the regular
 partition and allow enough time for all three conditions.
 
 Delta references: [job submission and partitions](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/running_jobs.html)
-and [custom Conda environments](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/software.html).
+and [Python modules and virtual environments](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/software.html).
+The CUDA wheel command follows the [PyTorch version archive](https://pytorch.org/get-started/previous-versions/).
 
-## Data handling in `finetune.py`
+## Region-balanced data and batches
 
-- Uses autosomes only (chr1 to chr19), so chrX, chrY, chrM and the lambda spike-in are excluded.
-- Merges strands per CpG. Coordinates are 1-based mm9: watson positions are the C of the CpG and crick positions are the G, so `crick_pos - 1` is the same CpG.
-- Keeps CpG x cross pairs with at least `MINCOV` reads on both the maternal and the paternal allele. Each pair gives two examples (maternal, paternal).
-- Splits:
-  - **test:** all of chr19.
-  - **dmr:** CpGs inside the 55 imprinted DMRs of Xie et al. 2012 (Table S2). These are held out of training.
-  - **train:** a deterministic `TRAIN_PCT` sample of the remaining autosomes.
-- Uses the mm9 reference sequence for both alleles. The strain-specific (129 / CAST) FASTAs described above are not wired into `finetune.py` yet.
+The pipeline keeps autosomes, merges Watson/Crick counts at 1-based mm9 CpGs
+(`crick_pos - 1`), and requires `MINCOV` reads per parent. Each training unit is
+a **quartet**: maternal and paternal methylation for the same CpG in both F1i
+and F1r. Every batch allocates approximately one third of its quartets to each
+of three categories (remainder rotates across batches):
 
-## Metrics
+| Category | Selection |
+|---|---|
+| Imprinted | CpGs in the supplied Xie DMR annotations, excluding held-out DMR groups. |
+| Strain-associated candidates | Non-DMR bins with opposite maternal-minus-paternal mean differences in F1i/F1r, each with magnitude at least `ASM_DELTA` (0.2). |
+| Background | Non-DMR bins with mean absolute per-CpG parental differences at most `BACKGROUND_DELTA` (0.1) in both crosses. |
 
-- MSE and Pearson r on chr19 and on the DMR set, against a predict-the-training-mean baseline.
-- Correlation between predicted and observed maternal-minus-paternal differences. A predicts identical values for both alleles, so its difference is 0 by construction.
-- At the DMR level: how many DMRs show the published methylated parent in the data, and how many in each condition's predictions.
+Candidate/background bins are `REGION_SIZE=1000` bp and require
+`REGION_MIN_CPGS=3` matched, covered CpGs in both crosses. Differences are
+unweighted means over those same CpGs. Ambiguous bins are excluded. These are
+exploratory strain-associated and low-difference categories, not demonstrated
+sequence causality or proof of absence of imprinting.
+
+Within each category the sampler chooses a region uniformly, then a CpG quartet
+uniformly, with replacement. This prevents long DMRs from dominating and
+oversamples scarce categories deliberately. `BATCH` counts allele examples,
+must be divisible by four, and must be at least 12. `MAXTRAIN` caps the unique
+training pool in complete quartets, with equal category budgets and a
+round-robin region selection. An epoch draws `ceil(pool_size/BATCH)` full batches;
+it is a sampling budget, not a pass over every unique example. All A/B/C models
+receive the same seeded sampling stream. Empty categories raise a diagnostic
+error rather than silently training on fewer strata; increase `TRAIN_PCT` or
+inspect coverage and thresholds.
+
+### Held-out evaluation
+
+- All chr19 records stay out of training. Its annotated DMRs go to `dmr`; other
+  chr19 CpGs go to `test_chr19`. `MAXTEST` preserves maternal/paternal pairs.
+- Nearby DMR annotations within `DMR_GROUP_GAP=1000000` bp are grouped transitively.
+  Groups are deterministically assigned to `DMR_FOLDS=5` folds;
+  `DMR_FOLD=0` is held out by default. Other folds supply training DMRs.
+- Non-DMR bins overlapping a DMR or its `WIN`-base buffer are excluded. Training
+  CpGs also cannot enter held-out groups or their buffers. Both crosses and all
+  parental alleles share the same split.
+- `TRAIN_PCT` now samples whole non-DMR bins by a stable hash, before inspecting
+  methylation targets. Category discovery uses only training chromosomes outside
+  held-out DMR groups. Known training DMRs bypass this bin subsampling.
+
+Run other folds with, for example, `DMR_FOLD=1 sbatch ...`. This is a grouped
+holdout experiment; the script does not automatically launch all folds.
+`regions.json` records DMR folds, candidate-bin differences, retained training
+regions, pool counts, and sequence-filter QC. `metrics.json` records the settings,
+per-allele errors, paired difference metrics, published DMR direction agreement,
+and region-by-cross mean predictions plus equally weighted region-difference MSE.
+Evaluation is not oversampled. Historical results below used a different split
+and should not be compared directly to these runs.
+
+### Strain-specific inputs
+
+F1i uses maternal=129 and paternal=CAST; F1r reverses that mapping. Window
+selection uses the strain FASTA without adding cross/strain identity as a model
+feature. Both strain windows must have a central `CG`, valid bounds, and fewer
+than 10% `N` bases; otherwise the whole CpG is dropped from all records.
+Consequently A can now predict allelic differences from sequence, and the same
+strain sequence can be evaluated under either parent of origin in B/C.
+The 129S1 reference remains a proxy for the experiment's 129X1 strain.
 
 ## Baseline/imprinting condition C
 
@@ -136,13 +194,13 @@ metadata under `config.C_baseline_imprinting`. All conditions use the shared
 
 The existing Slurm entrypoint now runs all three conditions. Allow approximately
 50% more training time than the previous two-condition run; adjust the Slurm time
-limit for your dataset and GPU. Copy `imprinting.py` and `evaluation.py` alongside
+limit for your dataset and GPU. Copy `imprinting.py`, `evaluation.py`, and `regions.py` alongside
 `finetune.py` when deploying the scripts to the cluster.
 
-Known DMRs remain entirely held out, and both alleles still use shared mm9
-windows. Thus the new head still sees little imprinting signal during training;
-this architecture alone does not resolve that limitation or establish causality.
-The historical A/B results below do not include a condition C training run.
+Training now includes annotated DMRs outside the held-out fold, with balanced
+region sampling and strain-specific windows. This provides an imprinting signal
+without treating CpGs from evaluation DMR groups as training examples. The
+historical A/B results below do not include this training design or condition C.
 
 Offline CPU validation from the repository root:
 
@@ -171,11 +229,11 @@ First-pass fine-tune (job 50307501, one L40S, about 32 min of training per condi
 | A: sequence only | 0.035 | 0.78 | 0.138 | 0.38 | 0 / 55 (diff is 0 by construction) |
 | B: + parent of origin | 0.035 | 0.78 | 0.138 | 0.37 | 25 / 55 |
 
-Sequence alone predicts per-allele methylation well on the held-out chromosome. B is no better than A: its predicted maternal-minus-paternal difference is about 0.0015, against 0.44 observed at the DMRs, and 25/55 is chance. The DMRs are held out of training and the rest of the genome has almost no parent effect, so B never sees a parent signal to learn. Next run: strain-specific windows, and hold out DMRs by fold so some imprinted loci are in training.
+Sequence alone predicts per-allele methylation well on the held-out chromosome. B is no better than A: its predicted maternal-minus-paternal difference is about 0.0015, against 0.44 observed at the DMRs, and 25/55 is chance. The DMRs are held out of training and the rest of the genome has almost no parent effect, so B never sees a parent signal to learn. The current pipeline addresses that training design with strain-specific windows and DMR-group folds; new results have not yet been collected.
 
 ## Known limitations
 
-- Both alleles use the mm9 reference sequence, so sequence-dependent allelic effects are invisible to the model.
+- Strain-associated region labels are heuristic; biological replication and variant-level validation are still needed. The 129 reference is a strain proxy.
 - The samples are pooled frontal cortex, one cross per direction, so there are no biological replicates.
 - Bisulfite sequencing does not separate 5mC from 5hmC.
 - Only one held-out test chromosome is used for now.
