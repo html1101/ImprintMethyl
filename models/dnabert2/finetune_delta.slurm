@@ -44,9 +44,12 @@ for input in \
     "$FASTA_CAST" \
     "$IMPRINT_BASE/ref/xie2012_imprinted_dmrs_mm9.csv" \
     "$IMPRINT_CODE_DIR/finetune.py" \
-    "$IMPRINT_CODE_DIR/imprinting.py" \
-    "$IMPRINT_CODE_DIR/evaluation.py" \
-    "$IMPRINT_CODE_DIR/regions.py"; do
+    "$IMPRINT_CODE_DIR/backend.py" \
+    "$IMPRINT_CODE_DIR/../common/training.py" \
+    "$IMPRINT_CODE_DIR/../common/imprinting.py" \
+    "$IMPRINT_CODE_DIR/../common/evaluation.py" \
+    "$IMPRINT_CODE_DIR/../common/monitoring.py" \
+    "$IMPRINT_CODE_DIR/../common/regions.py"; do
     if [[ ! -r "$input" ]]; then
         echo "Missing or unreadable input: $input" >&2
         exit 1

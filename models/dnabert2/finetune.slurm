@@ -19,4 +19,6 @@ conda activate dnabert2
 export IMPRINT_BASE=${IMPRINT_BASE:-/ocean/projects/cis260266p/rpandit1/imprintmethyl}
 export HF_HOME=$IMPRINT_BASE/hf_cache HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 nvidia-smi --query-gpu=name --format=csv,noheader
-python $IMPRINT_BASE/dnabert2/finetune.py
+export IMPRINT_CODE_DIR=${IMPRINT_CODE_DIR:-$IMPRINT_BASE/models/dnabert2}
+# Deploy the models/ directory including common/, not just finetune.py.
+python "$IMPRINT_CODE_DIR/finetune.py"

@@ -12,4 +12,8 @@ Question: Can a pretrained DNA model identify cis sequence differences associate
 ## Data
 1. `processed/ref/mm9-129.fa` - This contains the UCSC mm9 reference genome, modified specifically for the 129 strain.
 2. `processed/ref/mm9-CAST.fa` - This contains the UCSC mm9 reference genome, modified specifically for the CAST strain.
-3. 
+## Training pipelines
+
+- [DNABERT-2 A/B/C](models/dnabert2/README.md)
+- [CNN A/B/C with G/P heads and region-balanced batches](models/cnn/README.md)
+- [Shared model/data/training library](models/common/README.md)
