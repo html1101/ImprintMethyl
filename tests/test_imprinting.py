@@ -101,7 +101,8 @@ class ImprintingTests(unittest.TestCase):
         self.assertEqual(metrics['dmr_pred_direction_matches_published'], 1)
         self.assertAlmostEqual(metrics['mse'], sum((p-r[3])**2 for p, r in zip(predictions, records))/6)
         self.assertAlmostEqual(metrics['mean_abs_obs_diff'], .6)
-        self.assertTrue(all(math.isfinite(v) for v in metrics.values()))
+        self.assertTrue(all(math.isfinite(v) for v in metrics.values() if isinstance(v, (int, float))))
+        self.assertIn("diagnostics", metrics)
         payload = {'config': {CONDITION: ARCHITECTURE}, CONDITION: {'test_chr19': metrics, 'dmr': metrics}}
         self.assertIn('diff_pearson', json.loads(json.dumps(payload))[CONDITION]['dmr'])
 

@@ -92,15 +92,11 @@ class PipelineTests(unittest.TestCase):
             code_dir = Path(__file__).resolve().parents[1]/'models/dnabert2'
             env = dict(IMPRINT_BASE=tmp, OUT=str(base/'out'), WIN='8', TRAIN_PCT='100',
                        BATCH='12', MAXTRAIN='48', MAXTEST='10', MINCOV='5', EPOCHS='1',
-                       REGION_SIZE='1000', REGION_MIN_CPGS='3', DMR_FOLDS='3', DMR_FOLD='0',
+                       DEVICE='cpu', LOG_EVERY='1', REGION_SIZE='1000', REGION_MIN_CPGS='3', DMR_FOLDS='3', DMR_FOLD='0',
                        DMR_GROUP_GAP='100', ASM_DELTA='.2', BACKGROUND_DELTA='.1',
                        FASTA_129=str(base/'ref/mm9_129S1_SvImJ.fa'), FASTA_CAST=str(base/'ref/mm9_CAST_EiJ.fa'))
             with patch.dict(os.environ,env), fake_transformers(transformers), \
                  patch.object(sys,'path',[str(code_dir)]+sys.path), \
-                 patch.object(nn.Module,'cuda',lambda self,*a,**k:self), \
-                 patch.object(torch.Tensor,'cuda',lambda self,*a,**k:self), \
-                 patch.object(torch,'autocast',lambda *a,**k:contextlib.nullcontext()), \
-                 patch.object(torch.cuda,'empty_cache',lambda:None), \
                  contextlib.redirect_stdout(io.StringIO()):
                 runpy.run_path(str(code_dir/'finetune.py'),run_name='__main__')
             metrics = json.loads((base/'out/metrics.json').read_text())
@@ -109,11 +105,81 @@ class PipelineTests(unittest.TestCase):
                 self.assertGreater(metrics[condition]['dmr']['n'],0)
                 self.assertGreater(metrics[condition]['test_chr19']['n'],0)
                 self.assertIn('region_difference_mse',metrics[condition]['dmr'])
+                for split in ('dmr', 'test_chr19'):
+                    diagnostic = metrics[condition][split]['diagnostics']
+                    self.assertTrue(0 <= diagnostic['methylation_accuracy'] <= 1)
+                    self.assertEqual(diagnostic['methylation_n_positive'] + diagnostic['methylation_n_negative'],
+                                     metrics[condition][split]['n'])
             self.assertEqual(set(metrics['config']['region_sampling']['training_pools']),
                              {'imprinted','strain_associated','background'})
             self.assertEqual(metrics['config']['sequence']['mode'],'strain_specific')
             self.assertEqual({r['split'] for r in manifest['dmrs']},{'train','dmr'})
             self.assertEqual(manifest['window_qc']['non_cpg'],0)
+            for condition in ('A_sequence_only','B_sequence_plus_parent','C_baseline_imprinting'):
+                rows = [json.loads(line) for line in (base/'out'/f'{condition}.steps.jsonl').read_text().splitlines()]
+                self.assertEqual([row['step'] for row in rows], list(range(1,rows[-1]['total_steps']+1)))
+                self.assertTrue(all(row['split']=='train_batch' for row in rows))
+                self.assertTrue(all(0 <= row['methylation_accuracy'] <= 1 for row in rows))
+                self.assertTrue(all(row['classification_n_positive']>0 and row['classification_n_negative']>0 for row in rows))
+                self.assertEqual(rows[0]['gp_prediction_source'], 'heads' if condition=='C_baseline_imprinting' else 'implied_logits')
+                self.assertIn('dmr_mae',metrics[condition]['dmr']['diagnostics'])
+                self.assertIsNone(metrics[condition]['dmr']['diagnostics']['imprinting_auroc'])
+            # The real CNN goes through the same entrypoint workflow without a
+            # Transformers stub, and must choose exactly the same data/regions.
+            cnn_dir = code_dir.parent/'cnn'
+            env['OUT'] = str(base/'cnn_out')
+            env['LOG_EVERY'] = '2'
+            with patch.dict(os.environ,env), contextlib.redirect_stdout(io.StringIO()):
+                runpy.run_path(str(cnn_dir/'finetune.py'),run_name='__main__')
+            cnn_metrics = json.loads((base/'cnn_out/metrics.json').read_text())
+            cnn_manifest = json.loads((base/'cnn_out/regions.json').read_text())
+            self.assertEqual(manifest, cnn_manifest)
+            self.assertEqual(cnn_metrics['config']['backend'],'cnn')
+            self.assertEqual(metrics['config']['backend'],'dnabert2')
+            self.assertEqual(cnn_metrics['config']['C_baseline_imprinting']['encoder'],'CNN_legacy')
+            for condition in ('A_sequence_only','B_sequence_plus_parent','C_baseline_imprinting'):
+                self.assertEqual(cnn_metrics[condition]['dmr']['n'],metrics[condition]['dmr']['n'])
+                self.assertTrue((base/'cnn_out'/f'{condition}.pt').is_file())
+                rows = [json.loads(line) for line in (base/'cnn_out'/f'{condition}.steps.jsonl').read_text().splitlines()]
+                self.assertEqual(rows[-1]['step'],rows[-1]['total_steps'])
+                self.assertTrue(all(row['step']%2==0 or row['step']==row['total_steps'] for row in rows))
+                self.assertTrue(all('g_spearman' in row and 'imprinting_auprc' in row for row in rows))
+                self.assertTrue(all(0 <= row['methylation_accuracy'] <= 1 for row in rows))
+                self.assertTrue(0 <= cnn_metrics[condition]['dmr']['diagnostics']['methylation_accuracy'] <= 1)
+            # Saved G/P parameters load into the public CNN inference class.
+            from models.cnn.model import CNNImprintingModel, encode_sequences
+            checkpoint = torch.load(base/'cnn_out/C_baseline_imprinting.pt', weights_only=True)
+            restored = CNNImprintingModel()
+            restored.load_state_dict(checkpoint['model_state_dict'])
+            ids, mask = encode_sequences(['AAACGAAA'])
+            prediction = restored.predict_both(ids,mask)
+            self.assertTrue(torch.isfinite(prediction['maternal']).all())
+            # Run an actual isolated context fold with the same synthetic data.
+            from models.cnn.cross_validate import run_fold
+            with patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()):
+                context_metrics = run_fold(base/'cv', 'context', 0, 3)
+            self.assertEqual(context_metrics['config']['encoder_config']['receptive_field'], 261)
+            self.assertEqual(context_metrics['config']['region_sampling']['dmr_fold'], 0)
+            for condition in ('A_sequence_only', 'B_sequence_plus_parent', 'C_baseline_imprinting'):
+                self.assertGreater(context_metrics[condition]['dmr']['n'], 0)
+            with self.assertRaises(FileExistsError):
+                run_fold(base/'cv', 'context', 0, 3)
+            checkpoint = torch.load(base/'cv/context/fold_0/C_baseline_imprinting.pt', weights_only=True)
+            restored = CNNImprintingModel(**{k: v for k, v in checkpoint['config']['encoder_config'].items()
+                                           if k in ('architecture', 'hidden_size')})
+            restored.load_state_dict(checkpoint['model_state_dict'])
+            # Complete every fold of both architectures and aggregate actual
+            # synthetic training results, not only hand-constructed JSON.
+            from models.cnn.cross_validate import summarize
+            with patch.dict(os.environ, env), contextlib.redirect_stdout(io.StringIO()):
+                for architecture in ('legacy', 'context'):
+                    for fold in range(3):
+                        if architecture == 'context' and fold == 0:
+                            continue
+                        run_fold(base/'cv', architecture, fold, 3)
+            summary = summarize(base/'cv', 3)
+            self.assertEqual(summary['architectures']['context']['C_baseline_imprinting']
+                             ['dmr']['methylation_accuracy']['n_folds'], 3)
 
 
 if __name__ == '__main__':

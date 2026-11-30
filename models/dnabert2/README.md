@@ -15,7 +15,8 @@ The gain of B over A is the predictive information carried by parent of origin b
 | `setup.sh` | Clones the `progen` conda env into `dnabert2`, installs `transformers==4.29.2`, `einops` and friends, and downloads the model weights into `$IMPRINT_BASE/hf_cache`. |
 | `pilot.py`, `pilot.slurm` | Throughput test on random 1 kb sequences (no real data). |
 | `setup_delta.sh`, `finetune_delta.slurm` | Delta module-based private Conda setup and A/B/C job. |
-| `regions.py` | DMR-group folds, reciprocal-cross region selection, balanced batches, and strain windows. |
+| `backend.py` | DNABERT-specific BPE tokenization and pretrained encoder loading, with comments on masks and the attention fallback. |
+| `../common/` | Shared data preparation, G/P heads, DMR batches, training loop, and evaluation for DNABERT and CNN. |
 | `finetune.py`, `finetune.slurm` | Builds the dataset from the processed methylation table, trains A, B, and C, and writes `metrics.json`. |
 
 All paths default to `/ocean/projects/cis260266p/rpandit1/imprintmethyl` and can be changed with `IMPRINT_BASE`. That folder is expected to contain:
@@ -23,7 +24,7 @@ All paths default to `/ocean/projects/cis260266p/rpandit1/imprintmethyl` and can
 - `processed/processed.zip`: Sarah's processed table. The script reads `methylation_cpg_counts_mm9.tsv.gz` from inside the zip. The uncompressed `.tsv` in the zip has only the crick strand.
 - `ref/mm9_129S1_SvImJ.fa` and `ref/mm9_CAST_EiJ.fa`: SNP-only strain genomes in mm9 coordinates. FASTA indices are created by pyfaidx if missing; the reference directory must then be writable.
 - `ref/xie2012_imprinted_dmrs_mm9.csv`: a copy of `resources/xie2012_imprinted_dmrs_mm9.csv`.
-- `dnabert2/`: these scripts.
+- `models/`: deploy this directory with `dnabert2/`, `cnn/`, and `common/` intact, or point `IMPRINT_CODE_DIR` to the `models/dnabert2` directory of a separate checkout.
 
 `resources/download_refs.sh` downloads the UCSC mm9 and mm10 references, an
 mm10-to-mm9 chain, and strain SNP VCFs. It lifts the SNPs from mm10 to mm9 and
@@ -80,7 +81,7 @@ is separate and unchanged apart from adding the `pyfaidx` dependency.
 
 Stage the same `processed/processed.zip` and strain FASTAs and DMR CSV described above
 under `IMPRINT_BASE`. Code defaults to `$SLURM_SUBMIT_DIR/models/dnabert2`; set
-`IMPRINT_CODE_DIR` before submission if the scripts live elsewhere. Keep `finetune.py`, `imprinting.py`, `evaluation.py`, and `regions.py` together. The job checks these inputs and CUDA/bf16 availability,
+`IMPRINT_CODE_DIR` before submission if the scripts live elsewhere. Deploy the complete `models/` tree, including the sibling `common/` directory. The job checks these inputs and CUDA/bf16 availability,
 and uses the cached model offline.
 
 Logs are `imprint-abc-<jobid>.out` and `.err` in the submission directory.
@@ -97,6 +98,22 @@ partition and allow enough time for all three conditions.
 Delta references: [job submission and partitions](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/running_jobs.html)
 and [Python modules and virtual environments](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/software.html).
 The CUDA wheel command follows the [PyTorch version archive](https://pytorch.org/get-started/previous-versions/).
+
+## Implementation guide
+
+`finetune.py` is an import-safe entrypoint into `models/common/training.py`.
+`backend.py` contains the DNABERT-specific adapter: it loads fresh pretrained
+weights per condition, caches BPE token IDs, passes masks into attention, and
+selects the standard attention fallback for this model's remote code. Comments
+in the common library explain strand merging, train/evaluation boundaries,
+reciprocal strain mapping, quartet sampling, masking, and signed logit heads.
+
+The [CNN pipeline](../cnn/README.md) calls the same runner. With the same input
+files and environment settings, both encoders use identical regions and batches.
+Their input representation and encoder learning rates differ. `DEVICE=cpu`
+allows local tests; otherwise CUDA is selected if available. CUDA bf16 is used
+when supported, with float32 as the fallback. DNABERT still writes `metrics.json`
+and `regions.json`; the CNN additionally saves final-weight checkpoints.
 
 ## Region-balanced data and batches
 
@@ -164,7 +181,8 @@ The 129S1 reference remains a proxy for the experiment's 129X1 strain.
 
 ## Baseline/imprinting condition C
 
-`imprinting.py` exposes `BaselineImprintingModel(encoder)`. It reads the encoder's
+`models/common/imprinting.py` exposes `BaselineImprintingModel(encoder)`;
+`models/dnabert2/imprinting.py` re-exports it for compatibility. It reads the encoder's
 configured hidden size and mean-pools token states using the attention mask.
 Two independent MLPs (`hidden_size → 256 → GELU → 1`) produce baseline `b(S)`
 and signed imprinting `p(S)` logits:
@@ -190,12 +208,12 @@ Condition C uses the same per-allele MSE, data, splits, optimizer settings, and
 step budget as A/B. It has no parent embedding or auxiliary loss. Results appear
 under `C_baseline_imprinting` in `metrics.json`, with architecture and sign
 metadata under `config.C_baseline_imprinting`. All conditions use the shared
-`evaluation.py` metrics implementation.
+`models/common/evaluation.py` metrics implementation.
 
 The existing Slurm entrypoint now runs all three conditions. Allow approximately
 50% more training time than the previous two-condition run; adjust the Slurm time
-limit for your dataset and GPU. Copy `imprinting.py`, `evaluation.py`, and `regions.py` alongside
-`finetune.py` when deploying the scripts to the cluster.
+limit for your dataset and GPU. Deploy the repository `models/` directory with its structure intact when
+copying code to the cluster; flat copies of individual scripts are no longer sufficient.
 
 Training now includes annotated DMRs outside the held-out fold, with balanced
 region sampling and strain-specific windows. This provides an imprinting signal
@@ -237,3 +255,17 @@ Sequence alone predicts per-allele methylation well on the held-out chromosome. 
 - The samples are pooled frontal cortex, one cross per direction, so there are no biological replicates.
 - Bisulfite sequencing does not separate 5mC from 5hmC.
 - Only one held-out test chromosome is used for now.
+
+## Step-level progress
+
+Training logs loss, methylation accuracy/balanced accuracy, G/P Spearman
+correlations, imprinting direction accuracy, DMR MAE, and imprinting AUROC/AUPRC
+for all A/B/C conditions. The default is `LOG_EVERY=100`; set `LOG_EVERY=1`
+for every step. The last step is always logged.
+Structured logs are flushed to `OUT/<condition>.steps.jsonl` and printed to
+stdout. Final held-out diagnostics are included in `metrics.json`.
+
+See the [metric definitions and support counts](../common/README.md#per-step-metrics)
+for the same-strain reciprocal G/P targets, classification labels, and null
+values when a batch or evaluation split cannot support a metric. Training-step
+values are not held-out validation scores.
