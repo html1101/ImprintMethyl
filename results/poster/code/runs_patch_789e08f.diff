@@ -1,0 +1,181 @@
+diff --git a/models/dnabert2/evaluation.py b/models/dnabert2/evaluation.py
+index fca84bb..21c0ec5 100644
+--- a/models/dnabert2/evaluation.py
++++ b/models/dnabert2/evaluation.py
+@@ -8,14 +8,15 @@ def pearson(a, b):
+     a = a - a.mean(); b = b - b.mean()
+     return float((a * b).sum() / (a.norm() * b.norm() + 1e-12))
+ 
+-def evaluate(model, rs, batches, device_type="cuda"):
++def evaluate(model, rs, batches, device_type="cuda", amp_dtype=torch.bfloat16):
+     if not rs:
+         raise ValueError("Cannot evaluate an empty dataset")
+     was_training = model.training
+     model.eval(); preds = []
+     with torch.no_grad():
+         for ids, am, par, y, b in batches(rs, 256, False):
+-            with torch.autocast(device_type, dtype=torch.bfloat16, enabled=device_type == "cuda"):
++            with torch.autocast(device_type, dtype=amp_dtype or torch.float32,
++                                enabled=device_type == "cuda" and amp_dtype is not None):
+                 p = model(ids, am, par)
+             preds += p.float().cpu().tolist()
+     model.train(was_training)
+diff --git a/models/dnabert2/finetune.py b/models/dnabert2/finetune.py
+index 802ed08..669da6e 100644
+--- a/models/dnabert2/finetune.py
++++ b/models/dnabert2/finetune.py
+@@ -3,7 +3,7 @@
+ import os, sys, io, csv, gzip, json, math, random, time, zipfile
+ sys.modules["triton"] = None  # DNABERT-2's Triton attention does not compile here; use plain attention
+ import torch, torch.nn as nn
+-from transformers import AutoTokenizer, AutoModel
++from transformers import AutoTokenizer, AutoModel, AutoConfig
+ from imprinting import ARCHITECTURE, CONDITION, BaselineImprintingModel
+ from evaluation import evaluate
+ from regions import (RegionLayout, RegionBatchSampler, keep_site, build_records,
+@@ -19,9 +19,23 @@ MAXTEST = int(os.environ.get("MAXTEST", "40000"))
+ MINCOV = int(os.environ.get("MINCOV", "5"))
+ EPOCHS = float(os.environ.get("EPOCHS", "1"))
+ BATCH = int(os.environ.get("BATCH", "64"))
++MICRO = int(os.environ.get("MICRO", "1"))  # gradient-accumulation chunks per batch (for small GPUs)
++EVAL_BATCH = int(os.environ.get("EVAL_BATCH", "256"))
++# Mixed precision: bf16 (default; A100/H100/L40S/A10G), fp16 with loss scaling (T4/V100), or fp32.
++AMP = os.environ.get("AMP", "bf16")
++AMP_DTYPE = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": None}[AMP]
++# Conditions to run, e.g. CONDS=A to run one condition per GPU.
++CONDS = set(os.environ.get("CONDS", "A,B,C").split(","))
++# SEED varies model initialisation and batch order; the data selection stays fixed.
++SEED = int(os.environ.get("SEED", "0"))
++# SHUFFLE_PARENT=1 permutes parent labels within each training batch (control for B/C).
++SHUFFLE_PARENT = os.environ.get("SHUFFLE_PARENT", "0") == "1"
++# PRETRAINED=0 trains DNABERT-2 from random weights; FREEZE=1 trains only the heads.
++PRETRAINED = os.environ.get("PRETRAINED", "1") == "1"
++FREEZE = os.environ.get("FREEZE", "0") == "1"
+ TEST_CHROM = "chr19"
+ AUTOS = {"chr%d" % i for i in range(1, 20)}
+-random.seed(0); torch.manual_seed(0)
++random.seed(SEED); torch.manual_seed(SEED)
+ 
+ def log(*a):
+     print(time.strftime("%H:%M:%S"), *a, flush=True)
+@@ -83,6 +97,17 @@ log("extracting strain-specific windows", fasta_paths)
+ windows, window_qc = extract_strain_windows(
+     {k: v for k, v in cpgs.items() if v in used_cpgs}, fasta_paths, WIN)
+ train, test, dmr = [[r for r in rs if (r[0], "129") in windows] for rs in (train, test, dmr)]
++# In-sample check: can B/C fit the parent effect at the training DMRs?
++train_imp = [r for r in train if r[7] == "imprinted"]
++# For per-CpG prediction dumps: CpG coordinates and 129-vs-CAST window differences (SNPs).
++pos_of_cpg, snp_n = {}, {}
++try:
++    pos_of_cpg = {i: cp for cp, i in cpgs.items() if i in used_cpgs}
++    for (i, strain), s in windows.items():
++        if strain == "129" and (i, "CAST") in windows:
++            snp_n[i] = sum(a != b for a, b in zip(s, windows[(i, "CAST")]))
++except Exception as e:
++    log("prediction metadata failed:", repr(e))
+ # Validate after sequence filtering; never silently drop a category from balanced batches.
+ sampler = RegionBatchSampler(train, BATCH)
+ if not test or not dmr:
+@@ -114,16 +139,22 @@ def batches(rs, bs, shuffle):
+             raise ValueError("Balanced sampling is only valid for the configured training set")
+         record_batches = sampler.batches()
+     else:
++        bs = min(bs, EVAL_BATCH)  # evaluation batch cap (lower it for long windows on small GPUs)
+         record_batches = (rs[i:i + bs] for i in range(0, len(rs), bs))
+     for b in record_batches:
+         k = torch.tensor([pos_of[(r[0], strain_for(r[1], r[2]))] for r in b])
+         yield (IDS[k].cuda(non_blocking=True), AM[k].cuda(non_blocking=True),
+                torch.tensor([r[2] for r in b]).cuda(), torch.tensor([r[3] for r in b], dtype=torch.float32).cuda(), b)
+ 
++def load_backbone():
++    if PRETRAINED:
++        return AutoModel.from_pretrained(name, trust_remote_code=True)
++    return AutoModel.from_config(AutoConfig.from_pretrained(name, trust_remote_code=True), trust_remote_code=True)
++
+ class Net(nn.Module):
+     def __init__(self, use_parent):
+         super().__init__()
+-        self.b = AutoModel.from_pretrained(name, trust_remote_code=True)
++        self.b = load_backbone()
+         self.use = use_parent
+         self.pe = nn.Embedding(2, 32)
+         self.head = nn.Sequential(nn.Linear(768 + (32 if use_parent else 0), 256), nn.GELU(), nn.Linear(256, 1))
+@@ -135,6 +166,15 @@ class Net(nn.Module):
+         return torch.sigmoid(self.head(x)).squeeze(-1)
+ 
+ 
++def save_predictions(cond, sets):
++    with gzip.open(f"{OUT}/predictions_{cond}.tsv.gz", "wt") as f:
++        f.write("set\tcpg\tchrom\tpos\tcross\tparent\ty\tpred\tcategory\tdmr_parent\tlocus\tregion\tn_snp_window\n")
++        for name, rs, preds in sets:
++            for r, p in zip(rs, preds):
++                chrom, pos = pos_of_cpg.get(r[0], ("", -1))
++                f.write(f"{name}\t{r[0]}\t{chrom}\t{pos}\t{r[1]}\t{r[2]}\t{r[3]:.4f}\t{p:.4f}\t"
++                        f"{r[7]}\t{r[5]}\t{r[6]}\t{r[8]}\t{snp_n.get(r[0], -1)}\n")
++
+ ymean = sum(r[3] for r in train) / len(train)
+ results = {"config": dict(win=WIN, train_pct=TRAIN_PCT, mincov=MINCOV, epochs=EPOCHS, batch=BATCH, n_train=len(train), n_test=len(test), n_dmr=len(dmr)),
+            "baseline_predict_train_mean": {"test_mse": sum((ymean - r[3]) ** 2 for r in test) / len(test), "dmr_mse": sum((ymean - r[3]) ** 2 for r in dmr) / max(len(dmr), 1)}}
+@@ -149,35 +189,53 @@ results["config"]["region_sampling"] = dict(
+     training_pools=sampler.summary(), window_qc=window_qc)
+ results["config"]["sequence"] = dict(mode="strain_specific", fasta_paths=fasta_paths,
+     cross_mapping={"F1i": ["129", "CAST"], "F1r": ["CAST", "129"]})
++results["config"].update(seed=SEED, shuffle_parent=SHUFFLE_PARENT, amp=AMP, pretrained=PRETRAINED, freeze=FREEZE)
+ 
+ for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", True), (CONDITION, None)):
+-    torch.manual_seed(0); random.seed(0)
+-    sampler = RegionBatchSampler(train, BATCH, seed=0)
++    if cond[0] not in CONDS:
++        continue
++    torch.manual_seed(SEED); random.seed(SEED)
++    sampler = RegionBatchSampler(train, BATCH, seed=SEED)
+     if cond == CONDITION:
+-        model = BaselineImprintingModel(AutoModel.from_pretrained(name, trust_remote_code=True)).cuda()
++        model = BaselineImprintingModel(load_backbone()).cuda()
+         head_params = list(model.head_parameters())
+     else:
+         model = Net(use_parent).cuda()
+         head_params = list(model.head.parameters()) + list(model.pe.parameters())
++    if FREEZE:
++        model.b.requires_grad_(False)
+     opt = torch.optim.AdamW([{"params": model.b.parameters(), "lr": 3e-5},
+                              {"params": head_params, "lr": 1e-3}], weight_decay=0.01)
+     steps = max(1, math.ceil(sampler.steps_per_epoch * EPOCHS))
+     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[3e-5, 1e-3], total_steps=steps, pct_start=0.05)
+-    log(cond, "training", steps, "steps")
++    scaler = torch.amp.GradScaler("cuda", enabled=AMP == "fp16")
++    log(cond, "training", steps, "steps", "amp", AMP)
+     t0 = time.time(); step = 0; run = 0.0
+     while step < steps:
+         for ids, am, par, y, _ in batches(train, BATCH, True):
+-            with torch.autocast("cuda", dtype=torch.bfloat16):
+-                loss = nn.functional.mse_loss(model(ids, am, par), y)
+-            opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
++            if SHUFFLE_PARENT:
++                par = par[torch.randperm(len(par), device=par.device)]
++            # MICRO > 1 splits the batch into chunks and sums their gradients (same update, less GPU memory).
++            opt.zero_grad(set_to_none=True); loss = 0.0
++            for sl in torch.arange(len(y), device=y.device).chunk(MICRO):
++                with torch.autocast("cuda", dtype=AMP_DTYPE or torch.float32, enabled=AMP_DTYPE is not None):
++                    part = nn.functional.mse_loss(model(ids[sl], am[sl], par[sl]), y[sl]) * (len(sl) / len(y))
++                scaler.scale(part).backward(); loss = loss + part.detach()
++            scaler.step(opt); scaler.update(); sched.step()
+             run = 0.98 * run + 0.02 * loss.item(); step += 1
+             if step % 500 == 0:
+                 log(cond, "step", step, "loss(ema) %.4f" % run, "%.1f ex/s" % (step * BATCH / (time.time() - t0)))
+             if step >= steps:
+                 break
+     res = {"train_minutes": (time.time() - t0) / 60}
+-    res["test_chr19"], _ = evaluate(model, test, batches)
+-    res["dmr"], _ = evaluate(model, dmr, batches)
++    res["test_chr19"], p_test = evaluate(model, test, batches, amp_dtype=AMP_DTYPE)
++    res["dmr"], p_dmr = evaluate(model, dmr, batches, amp_dtype=AMP_DTYPE)
++    try:
++        res["train_imprinted"], p_timp = evaluate(model, train_imp, batches, amp_dtype=AMP_DTYPE)
++        save_predictions(cond, (("test_chr19", test, p_test), ("dmr", dmr, p_dmr),
++                                ("train_imprinted", train_imp, p_timp)))
++    except Exception as e:
++        log(cond, "extra evaluation or prediction dump failed:", repr(e))
+     results[cond] = res
+     log(cond, json.dumps(res))
+     del model, opt, sched, head_params; torch.cuda.empty_cache()
