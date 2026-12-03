@@ -269,3 +269,31 @@ See the [metric definitions and support counts](../common/README.md#per-step-met
 for the same-strain reciprocal G/P targets, classification labels, and null
 values when a batch or evaluation split cannot support a metric. Training-step
 values are not held-out validation scores.
+
+## Negative controls and class-imbalance metrics
+
+The shared runner also supports held-out empirical chr19 negative controls in
+`imprinting_detection`, methylation/imprinting F1, macro-F1, precision, recall,
+MCC and false-positive rate. `LOW_METHYLATION_WEIGHT=2` enables a normalized
+weighted MSE that emphasizes observed methylation below 0.5; the default 1
+preserves unweighted MSE. Evaluation remains unweighted. See the
+[shared definitions, selection rules and experimental limitations](../common/README.md#held-out-negative-controls-and-imbalance-experiments).
+
+## Inner validation and performance controls
+
+New runs enable group-held-out inner validation and direction-balanced
+imprinted sampling. The same shared implementation as the CNN supports best
+checkpoint restoration/early stopping, configurable head width/dropout and
+weight decay, same-strain reciprocal contrast loss, validation-only threshold
+selection, and methylation error strata. See the complete
+[selection protocol and defaults](../common/README.md#validation-and-performance-experiments).
+For example, `HEAD_WIDTH=64 HEAD_DROPOUT=.2 CONTRAST_WEIGHT=.25` enables a
+smaller regularized head and contrast penalty; test these changes separately
+before combining them. `VALIDATION=0 BALANCE_DIRECTION=0` restores the previous
+training protocol. Neither setting changes which outer DMR fold is tested.
+
+These are shared training changes, not the CNN-specific pooling experiment.
+DNABERT continues to use attention-mask-weighted mean token embeddings. Its
+existing Slurm entrypoint still runs A/B/C, now with validation inference and
+CPU snapshots of the selected model, increasing runtime and host memory use.
+No new full DNABERT training results are claimed.

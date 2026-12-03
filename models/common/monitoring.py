@@ -13,6 +13,7 @@ from .regions import CROSSES, strain_for
 
 LOGIT_EPS = 1e-4
 METHYLATION_THRESHOLD = 0.5
+IMPRINTING_THRESHOLD = 0.1  # Absolute reciprocal parental fraction contrast; fixed before evaluation.
 
 
 def mean(values):
@@ -100,7 +101,18 @@ def methylation_accuracy(actual, predicted):
         fn += int(high and not called)
     n = len(actual)
     positives, negatives = tp + fn, tn + fp
+    f1_high = 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 0.
+    f1_low = 2 * tn / (2 * tn + fp + fn) if 2 * tn + fp + fn else 0.
+    mcc_denominator = math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
     return dict(
+        methylation_precision=tp / (tp + fp) if tp + fp else None,
+        methylation_recall=tp / positives if positives else None,
+        methylation_specificity=tn / negatives if negatives else None,
+        methylation_false_positive_rate=fp / negatives if negatives else None,
+        methylation_f1=f1_high if n else None,
+        methylation_f1_low=f1_low if n else None,
+        methylation_macro_f1=(f1_high + f1_low) / 2 if positives and negatives else None,
+        methylation_mcc=(tp * tn - fp * fn) / mcc_denominator if mcc_denominator else None,
         methylation_accuracy=(tp + tn) / n if n else None,
         methylation_balanced_accuracy=(tp / positives + tn / negatives) / 2
         if positives and negatives else None,
@@ -170,6 +182,7 @@ def diagnostics(records, predictions, components=None):
             for parent in (0, 1):
                 locus['cells'][(cross, parent)].append((observed[parent], predicted[parent]))
     maes, difference_maes, directions = [], [], []
+    direction_by_parent = defaultdict(list)
     for locus in loci.values():
         cells = {k: (mean([v[0] for v in values]), mean([v[1] for v in values]))
                  for k, values in locus['cells'].items()}
@@ -182,30 +195,32 @@ def diagnostics(records, predictions, components=None):
         difference_maes.append(mean([abs(a - p) for a, p in zip(od, pd)]))
         # A zero predicted difference is not credited as a correct direction.
         directions.append(mean(pd) > 0 if locus['parent'] == 'maternal' else mean(pd) < 0)
+        direction_by_parent[locus['parent']].append(directions[-1])
 
     # Region classification uses only explicit imprinted/strain/background
     # labels, not unannotated chr19 CpGs assumed to be negative. Averaging the
     # reciprocal contrasts cancels a pure strain effect before taking abs().
-    regions = {}
-    for crosses in reciprocal.values():
-        if not all(c in crosses for c in CROSSES):
-            continue
-        r = crosses['F1i'][1]
-        if len(r) < 9 or r[7] not in ('imprinted', 'strain_associated', 'background'):
-            continue
-        region = regions.setdefault(r[8], dict(label=int(r[7] == 'imprinted'), scores=[]))
-        region['scores'].append(abs(mean([crosses[c][0] for c in CROSSES])))
-    labels = [r['label'] for r in regions.values()]
-    auc, ap = binary_ranking(labels, [mean(r['scores']) for r in regions.values()])
+    from .selection import region_scores
+    regions = region_scores(records, predictions)
+    labels = [r['label'] for r in regions]
+    scores = [r['score'] for r in regions]
+    auc, ap = binary_ranking(labels, scores)
+    classification = {key.replace('methylation_', 'imprinting_'): value
+                      for key, value in methylation_accuracy(
+                          labels, [int(score >= IMPRINTING_THRESHOLD) for score in scores]).items()}
     return dict(
         **methylation_accuracy([e['record'][3] for e in obs.values()],
                                [e['predicted'] for e in obs.values()]),
+        **classification,
         g_spearman=spearman(actual_g, predicted_g), p_spearman=spearman(actual_p, predicted_p),
         gp_n_strains=len(actual_g), gp_prediction_source='heads' if components is not None else 'implied_logits',
         imprinting_direction_accuracy=mean(directions) if directions else None,
+        imprinting_direction_by_parent={p: dict(n=len(v), accuracy=mean(v)) for p,v in direction_by_parent.items()},
+        imprinting_direction_balanced_accuracy=mean([mean(v) for v in direction_by_parent.values()]) if len(direction_by_parent)==2 else None,
         dmr_mae=mean(maes) if maes else None,
         dmr_difference_mae=mean(difference_maes) if difference_maes else None,
         dmr_n_loci=len(loci), imprinting_auroc=auc, imprinting_auprc=ap,
+        classification_positive_fraction=mean(labels) if labels else None,
         classification_n_regions=len(labels), classification_n_positive=sum(labels),
         classification_n_negative=len(labels)-sum(labels), n_unique_examples=len(obs))
 

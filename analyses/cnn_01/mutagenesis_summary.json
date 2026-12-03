@@ -1,0 +1,1948 @@
+[
+  {
+    "name": "Impact_129",
+    "locus": "Impact",
+    "fold": 0,
+    "strain": "129",
+    "chrom": "chr18",
+    "pos": 13132114,
+    "reference": {
+      "baseline": -1.1825828552246094,
+      "imprinting": 1.5584295988082886,
+      "maternal": 0.5928710103034973,
+      "paternal": 0.06059623882174492
+    },
+    "max_abs_contrast_change": 0.2397533468902111,
+    "max_abs_maternal_change": 0.22077518701553345,
+    "max_abs_paternal_change": 0.0370633639395237,
+    "fraction_positions_effect_gt_001": 0.572,
+    "top_sites": [
+      {
+        "offset": -452,
+        "genomic_pos": 13131662,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.2397533468902111,
+        "context": "CACACTACGTA"
+      },
+      {
+        "offset": -454,
+        "genomic_pos": 13131660,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": -0.23049050942063332,
+        "context": "ATCACACTACG"
+      },
+      {
+        "offset": -451,
+        "genomic_pos": 13131663,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.1923053078353405,
+        "context": "ACACTACGTAG"
+      },
+      {
+        "offset": -457,
+        "genomic_pos": 13131657,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.18202494457364082,
+        "context": "AGCATCACACT"
+      },
+      {
+        "offset": -449,
+        "genomic_pos": 13131665,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": -0.18171143904328346,
+        "context": "ACTACGTAGCA"
+      },
+      {
+        "offset": -450,
+        "genomic_pos": 13131664,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.18171143904328346,
+        "context": "CACTACGTAGC"
+      },
+      {
+        "offset": -455,
+        "genomic_pos": 13131659,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.18097251281142235,
+        "context": "CATCACACTAC"
+      },
+      {
+        "offset": 74,
+        "genomic_pos": 13132188,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.17682324722409248,
+        "context": "CCCGCTCGGCT"
+      },
+      {
+        "offset": -456,
+        "genomic_pos": 13131658,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.16459819301962852,
+        "context": "GCATCACACTA"
+      },
+      {
+        "offset": -453,
+        "genomic_pos": 13131661,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.15887590125203133,
+        "context": "TCACACTACGT"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -463,
+        "channels": 2
+      },
+      {
+        "offset": -49,
+        "channels": 2
+      },
+      {
+        "offset": 135,
+        "channels": 2
+      },
+      {
+        "offset": -162,
+        "channels": 1
+      },
+      {
+        "offset": -314,
+        "channels": 1
+      },
+      {
+        "offset": 297,
+        "channels": 1
+      },
+      {
+        "offset": -460,
+        "channels": 1
+      },
+      {
+        "offset": 169,
+        "channels": 1
+      },
+      {
+        "offset": -452,
+        "channels": 1
+      },
+      {
+        "offset": -417,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 50,
+      "fraction_mutations_negligible": 0.37742150968603877,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.0911064363753175,
+      "fraction_sensitivity_outside_central_101bp": 0.9063887081955502,
+      "baseline_logit_rms_change": 0.07512363885472023,
+      "imprinting_logit_rms_change": 0.06505698654387156,
+      "zfp57_exact_hit_offsets": [
+        -411,
+        -258,
+        11,
+        111
+      ],
+      "zfp57_max_abs_contrast_change": 0.057844195514917374,
+      "zfp57_mean_position_sensitivity": 0.020139515089492004,
+      "non_zfp57_mean_position_sensitivity": 0.02075160981812438,
+      "gc_fraction": 0.626,
+      "cpg_count": 77
+    }
+  },
+  {
+    "name": "Impact_CAST",
+    "locus": "Impact",
+    "fold": 0,
+    "strain": "CAST",
+    "chrom": "chr18",
+    "pos": 13132114,
+    "reference": {
+      "baseline": -1.1765973567962646,
+      "imprinting": 1.5436550378799438,
+      "maternal": 0.5907477736473083,
+      "paternal": 0.06178882345557213
+    },
+    "max_abs_contrast_change": 0.23984050378203392,
+    "max_abs_maternal_change": 0.2205950915813446,
+    "max_abs_paternal_change": 0.037623655050992966,
+    "fraction_positions_effect_gt_001": 0.576,
+    "top_sites": [
+      {
+        "offset": -452,
+        "genomic_pos": 13131662,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.23984050378203392,
+        "context": "CACACTACGTA"
+      },
+      {
+        "offset": -454,
+        "genomic_pos": 13131660,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": -0.2308049611747265,
+        "context": "ATCACACTACG"
+      },
+      {
+        "offset": -451,
+        "genomic_pos": 13131663,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.1925598420202732,
+        "context": "ACACTACGTAG"
+      },
+      {
+        "offset": -457,
+        "genomic_pos": 13131657,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.18235037848353386,
+        "context": "AGCATCACACT"
+      },
+      {
+        "offset": -450,
+        "genomic_pos": 13131664,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.1820194162428379,
+        "context": "CACTACGTAGC"
+      },
+      {
+        "offset": -449,
+        "genomic_pos": 13131665,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": -0.1820194162428379,
+        "context": "ACTACGTAGCA"
+      },
+      {
+        "offset": -455,
+        "genomic_pos": 13131659,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.18127308413386345,
+        "context": "CATCACACTAC"
+      },
+      {
+        "offset": 74,
+        "genomic_pos": 13132188,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.17654218897223473,
+        "context": "CCCGCTCGGCT"
+      },
+      {
+        "offset": -456,
+        "genomic_pos": 13131658,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.16479754075407982,
+        "context": "GCATCACACTA"
+      },
+      {
+        "offset": -453,
+        "genomic_pos": 13131661,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.15916378423571587,
+        "context": "TCACACTACGT"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -463,
+        "channels": 2
+      },
+      {
+        "offset": -49,
+        "channels": 2
+      },
+      {
+        "offset": 135,
+        "channels": 2
+      },
+      {
+        "offset": -162,
+        "channels": 1
+      },
+      {
+        "offset": -314,
+        "channels": 1
+      },
+      {
+        "offset": 297,
+        "channels": 1
+      },
+      {
+        "offset": -460,
+        "channels": 1
+      },
+      {
+        "offset": -452,
+        "channels": 1
+      },
+      {
+        "offset": -417,
+        "channels": 1
+      },
+      {
+        "offset": -325,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 49,
+      "fraction_mutations_negligible": 0.3784235136940548,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.09137701297207186,
+      "fraction_sensitivity_outside_central_101bp": 0.9053890644950392,
+      "baseline_logit_rms_change": 0.07498728111609072,
+      "imprinting_logit_rms_change": 0.0647206942995667,
+      "zfp57_exact_hit_offsets": [
+        -411,
+        -258,
+        11,
+        111
+      ],
+      "zfp57_max_abs_contrast_change": 0.05790427699685097,
+      "zfp57_mean_position_sensitivity": 0.020261729912211496,
+      "non_zfp57_mean_position_sensitivity": 0.02070928524538386,
+      "gc_fraction": 0.626,
+      "cpg_count": 79
+    }
+  },
+  {
+    "name": "H19_ICR_129",
+    "locus": "H19 ICR",
+    "fold": 0,
+    "strain": "129",
+    "chrom": "chr7",
+    "pos": 149766863,
+    "reference": {
+      "baseline": -0.03735026344656944,
+      "imprinting": 0.49131953716278076,
+      "maternal": 0.6115825176239014,
+      "paternal": 0.37082719802856445
+    },
+    "max_abs_contrast_change": 0.17080992460250854,
+    "max_abs_maternal_change": 0.20958882570266724,
+    "max_abs_paternal_change": 0.32695454359054565,
+    "fraction_positions_effect_gt_001": 0.472,
+    "top_sites": [
+      {
+        "offset": -182,
+        "genomic_pos": 149766681,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.17080992460250854,
+        "context": "CGCGCGGTAGC"
+      },
+      {
+        "offset": -187,
+        "genomic_pos": 149766676,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.1702136993408203,
+        "context": "GCCACCGCGCG"
+      },
+      {
+        "offset": 111,
+        "genomic_pos": 149766974,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": 0.16202911734580994,
+        "context": "CTCACAACGGC"
+      },
+      {
+        "offset": -186,
+        "genomic_pos": 149766677,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": -0.14608269929885864,
+        "context": "CCACCGCGCGG"
+      },
+      {
+        "offset": -183,
+        "genomic_pos": 149766680,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.1293705701828003,
+        "context": "CCGCGCGGTAG"
+      },
+      {
+        "offset": -181,
+        "genomic_pos": 149766682,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.1251887083053589,
+        "context": "GCGCGGTAGCA"
+      },
+      {
+        "offset": -179,
+        "genomic_pos": 149766684,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.11475643515586853,
+        "context": "GCGGTAGCATC"
+      },
+      {
+        "offset": -185,
+        "genomic_pos": 149766678,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.11439406871795654,
+        "context": "CACCGCGCGGT"
+      },
+      {
+        "offset": -81,
+        "genomic_pos": 149766782,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.10428452491760254,
+        "context": "CCTCCAGAAAC"
+      },
+      {
+        "offset": -397,
+        "genomic_pos": 149766466,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.10246765613555908,
+        "context": "GCAACTTCGGT"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -184,
+        "channels": 2
+      },
+      {
+        "offset": 170,
+        "channels": 2
+      },
+      {
+        "offset": -34,
+        "channels": 2
+      },
+      {
+        "offset": -186,
+        "channels": 2
+      },
+      {
+        "offset": -429,
+        "channels": 1
+      },
+      {
+        "offset": 424,
+        "channels": 1
+      },
+      {
+        "offset": -153,
+        "channels": 1
+      },
+      {
+        "offset": -7,
+        "channels": 1
+      },
+      {
+        "offset": -375,
+        "channels": 1
+      },
+      {
+        "offset": 20,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 59,
+      "fraction_mutations_negligible": 0.43587174348697394,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.08017244482184137,
+      "fraction_sensitivity_outside_central_101bp": 0.8607675027762848,
+      "baseline_logit_rms_change": 0.08538387492884239,
+      "imprinting_logit_rms_change": 0.04042790523222831,
+      "zfp57_exact_hit_offsets": [],
+      "zfp57_max_abs_contrast_change": null,
+      "zfp57_mean_position_sensitivity": null,
+      "non_zfp57_mean_position_sensitivity": 0.016708950400352477,
+      "gc_fraction": 0.505,
+      "cpg_count": 28
+    }
+  },
+  {
+    "name": "H19_ICR_CAST",
+    "locus": "H19 ICR",
+    "fold": 0,
+    "strain": "CAST",
+    "chrom": "chr7",
+    "pos": 149766863,
+    "reference": {
+      "baseline": -0.017813820391893387,
+      "imprinting": 0.42558467388153076,
+      "maternal": 0.6005532145500183,
+      "paternal": 0.39093148708343506
+    },
+    "max_abs_contrast_change": 0.16594386100769043,
+    "max_abs_maternal_change": 0.2210625410079956,
+    "max_abs_paternal_change": 0.3253917694091797,
+    "fraction_positions_effect_gt_001": 0.482,
+    "top_sites": [
+      {
+        "offset": -187,
+        "genomic_pos": 149766676,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.16594386100769043,
+        "context": "GCCACCGCGCG"
+      },
+      {
+        "offset": 111,
+        "genomic_pos": 149766974,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": 0.1617187261581421,
+        "context": "CTCACAACGGC"
+      },
+      {
+        "offset": -182,
+        "genomic_pos": 149766681,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.1606852114200592,
+        "context": "CGCGCGGTAGC"
+      },
+      {
+        "offset": -186,
+        "genomic_pos": 149766677,
+        "ref": "G",
+        "alt": "T",
+        "delta_contrast": -0.1328648328781128,
+        "context": "CCACCGCGCGG"
+      },
+      {
+        "offset": -181,
+        "genomic_pos": 149766682,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.12280106544494629,
+        "context": "GCGCGGTAGCA"
+      },
+      {
+        "offset": -183,
+        "genomic_pos": 149766680,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.12152963876724243,
+        "context": "CCGCGCGGTAG"
+      },
+      {
+        "offset": -179,
+        "genomic_pos": 149766684,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.11275675892829895,
+        "context": "GCGGTAGCATC"
+      },
+      {
+        "offset": -185,
+        "genomic_pos": 149766678,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.10778594017028809,
+        "context": "CACCGCGCGGT"
+      },
+      {
+        "offset": -81,
+        "genomic_pos": 149766782,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.1035398542881012,
+        "context": "CCTCCAGAAAC"
+      },
+      {
+        "offset": -397,
+        "genomic_pos": 149766466,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.1032441258430481,
+        "context": "GCAACTTCGGT"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -31,
+        "channels": 2
+      },
+      {
+        "offset": -184,
+        "channels": 2
+      },
+      {
+        "offset": -480,
+        "channels": 2
+      },
+      {
+        "offset": -34,
+        "channels": 2
+      },
+      {
+        "offset": -186,
+        "channels": 2
+      },
+      {
+        "offset": -429,
+        "channels": 1
+      },
+      {
+        "offset": -48,
+        "channels": 1
+      },
+      {
+        "offset": -153,
+        "channels": 1
+      },
+      {
+        "offset": -7,
+        "channels": 1
+      },
+      {
+        "offset": -375,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 59,
+      "fraction_mutations_negligible": 0.42985971943887774,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.07895839095102564,
+      "fraction_sensitivity_outside_central_101bp": 0.8511532374707073,
+      "baseline_logit_rms_change": 0.0820288460570878,
+      "imprinting_logit_rms_change": 0.038566105954621094,
+      "zfp57_exact_hit_offsets": [],
+      "zfp57_max_abs_contrast_change": null,
+      "zfp57_mean_position_sensitivity": null,
+      "non_zfp57_mean_position_sensitivity": 0.01637406739592552,
+      "gc_fraction": 0.502,
+      "cpg_count": 26
+    }
+  },
+  {
+    "name": "Kcnq1ot1_129",
+    "locus": "Kcnq1ot1",
+    "fold": 0,
+    "strain": "129",
+    "chrom": "chr7",
+    "pos": 150481526,
+    "reference": {
+      "baseline": -0.6117223501205444,
+      "imprinting": 0.793095588684082,
+      "maternal": 0.5452194213867188,
+      "paternal": 0.19705268740653992
+    },
+    "max_abs_contrast_change": 0.2729264870285988,
+    "max_abs_maternal_change": 0.19376403093338013,
+    "max_abs_paternal_change": 0.09239795804023743,
+    "fraction_positions_effect_gt_001": 0.49,
+    "top_sites": [
+      {
+        "offset": 380,
+        "genomic_pos": 150481906,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": 0.2729264870285988,
+        "context": "CGCGCCAAGGC"
+      },
+      {
+        "offset": -181,
+        "genomic_pos": 150481345,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.1529998779296875,
+        "context": "CTCGGCCCGGG"
+      },
+      {
+        "offset": 236,
+        "genomic_pos": 150481762,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.11745360493659973,
+        "context": "CCATGCCGAGA"
+      },
+      {
+        "offset": -61,
+        "genomic_pos": 150481465,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": -0.11537769436836243,
+        "context": "CCACAAAGATG"
+      },
+      {
+        "offset": 221,
+        "genomic_pos": 150481747,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.11180081963539124,
+        "context": "CCATACCTAGG"
+      },
+      {
+        "offset": 206,
+        "genomic_pos": 150481732,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": 0.10797539353370667,
+        "context": "GCGCTGAGAAA"
+      },
+      {
+        "offset": -157,
+        "genomic_pos": 150481369,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.10463966429233551,
+        "context": "AGGCCTGAGCC"
+      },
+      {
+        "offset": 209,
+        "genomic_pos": 150481735,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": 0.09859766066074371,
+        "context": "CTGAGAAAAAA"
+      },
+      {
+        "offset": -156,
+        "genomic_pos": 150481370,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.09854856133460999,
+        "context": "GGCCTGAGCCG"
+      },
+      {
+        "offset": 296,
+        "genomic_pos": 150481822,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.09781476855278015,
+        "context": "TCACACAGAGG"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": 205,
+        "channels": 2
+      },
+      {
+        "offset": 119,
+        "channels": 1
+      },
+      {
+        "offset": -96,
+        "channels": 1
+      },
+      {
+        "offset": -104,
+        "channels": 1
+      },
+      {
+        "offset": -67,
+        "channels": 1
+      },
+      {
+        "offset": -93,
+        "channels": 1
+      },
+      {
+        "offset": -475,
+        "channels": 1
+      },
+      {
+        "offset": 83,
+        "channels": 1
+      },
+      {
+        "offset": 36,
+        "channels": 1
+      },
+      {
+        "offset": -174,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 54,
+      "fraction_mutations_negligible": 0.39345357381429524,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.07869482093111219,
+      "fraction_sensitivity_outside_central_101bp": 0.9376089791781025,
+      "baseline_logit_rms_change": 0.05380289885939317,
+      "imprinting_logit_rms_change": 0.04518391521486696,
+      "zfp57_exact_hit_offsets": [
+        48,
+        83,
+        120
+      ],
+      "zfp57_max_abs_contrast_change": 0.06847290694713593,
+      "zfp57_mean_position_sensitivity": 0.012289867632918887,
+      "non_zfp57_mean_position_sensitivity": 0.01631409620255414,
+      "gc_fraction": 0.558,
+      "cpg_count": 69
+    }
+  },
+  {
+    "name": "Kcnq1ot1_CAST",
+    "locus": "Kcnq1ot1",
+    "fold": 0,
+    "strain": "CAST",
+    "chrom": "chr7",
+    "pos": 150481526,
+    "reference": {
+      "baseline": -0.7095061540603638,
+      "imprinting": 0.6573814153671265,
+      "maternal": 0.48697176575660706,
+      "paternal": 0.20312316715717316
+    },
+    "max_abs_contrast_change": 0.28439828008413315,
+    "max_abs_maternal_change": 0.20212557911872864,
+    "max_abs_paternal_change": 0.09145572781562805,
+    "fraction_positions_effect_gt_001": 0.495,
+    "top_sites": [
+      {
+        "offset": 380,
+        "genomic_pos": 150481906,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": 0.28439828008413315,
+        "context": "CGCGCCAAGGC"
+      },
+      {
+        "offset": -181,
+        "genomic_pos": 150481345,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.15154632925987244,
+        "context": "CTCGGCCCGGG"
+      },
+      {
+        "offset": 206,
+        "genomic_pos": 150481732,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": 0.11124709248542786,
+        "context": "GCGCTGAGAAA"
+      },
+      {
+        "offset": -156,
+        "genomic_pos": 150481370,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.10139934718608856,
+        "context": "GGCCTGAGCCG"
+      },
+      {
+        "offset": -157,
+        "genomic_pos": 150481369,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.10017469525337219,
+        "context": "AGGCCTGAGCC"
+      },
+      {
+        "offset": 209,
+        "genomic_pos": 150481735,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": 0.10000570118427277,
+        "context": "CTGAGAAAAAA"
+      },
+      {
+        "offset": 236,
+        "genomic_pos": 150481762,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": -0.09913016855716705,
+        "context": "CCATGCCGAGA"
+      },
+      {
+        "offset": 413,
+        "genomic_pos": 150481939,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.09713838994503021,
+        "context": "CGTGCTGAAAC"
+      },
+      {
+        "offset": 205,
+        "genomic_pos": 150481731,
+        "ref": "T",
+        "alt": "C",
+        "delta_contrast": -0.09675657749176025,
+        "context": "CGCGCTGAGAA"
+      },
+      {
+        "offset": 467,
+        "genomic_pos": 150481993,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": 0.09424260258674622,
+        "context": "TATCGCCGACC"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": 205,
+        "channels": 2
+      },
+      {
+        "offset": 119,
+        "channels": 1
+      },
+      {
+        "offset": -96,
+        "channels": 1
+      },
+      {
+        "offset": -104,
+        "channels": 1
+      },
+      {
+        "offset": -67,
+        "channels": 1
+      },
+      {
+        "offset": -93,
+        "channels": 1
+      },
+      {
+        "offset": -475,
+        "channels": 1
+      },
+      {
+        "offset": 83,
+        "channels": 1
+      },
+      {
+        "offset": 36,
+        "channels": 1
+      },
+      {
+        "offset": -174,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 53,
+      "fraction_mutations_negligible": 0.3997995991983968,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.0764434101419962,
+      "fraction_sensitivity_outside_central_101bp": 0.9192910107562224,
+      "baseline_logit_rms_change": 0.054547655329016315,
+      "imprinting_logit_rms_change": 0.04478388670078315,
+      "zfp57_exact_hit_offsets": [
+        48,
+        83,
+        120
+      ],
+      "zfp57_max_abs_contrast_change": 0.06858940422534943,
+      "zfp57_mean_position_sensitivity": 0.012282677822642855,
+      "non_zfp57_mean_position_sensitivity": 0.016240578213073086,
+      "gc_fraction": 0.56,
+      "cpg_count": 70
+    }
+  },
+  {
+    "name": "Snurf_Snrpn_129",
+    "locus": "Snurf/Snrpn",
+    "fold": 1,
+    "strain": "129",
+    "chrom": "chr7",
+    "pos": 67149635,
+    "reference": {
+      "baseline": -0.4190630614757538,
+      "imprinting": 0.4981423318386078,
+      "maternal": 0.5197595357894897,
+      "paternal": 0.28552767634391785
+    },
+    "max_abs_contrast_change": 0.13971424102783203,
+    "max_abs_maternal_change": 0.18719792366027832,
+    "max_abs_paternal_change": 0.16251254826784134,
+    "fraction_positions_effect_gt_001": 0.513,
+    "top_sites": [
+      {
+        "offset": 235,
+        "genomic_pos": 67149870,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.13971424102783203,
+        "context": "AATGTTTTGGT"
+      },
+      {
+        "offset": 288,
+        "genomic_pos": 67149923,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.13792283833026886,
+        "context": "TGACCTTCCTC"
+      },
+      {
+        "offset": 498,
+        "genomic_pos": 67150133,
+        "ref": "G",
+        "alt": "T",
+        "delta_contrast": 0.13139744102954865,
+        "context": "AAAAGGC"
+      },
+      {
+        "offset": 397,
+        "genomic_pos": 67150032,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": 0.13102436065673828,
+        "context": "TCGCGCGGCTC"
+      },
+      {
+        "offset": 231,
+        "genomic_pos": 67149866,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.12789800763130188,
+        "context": "CTAGAATGTTT"
+      },
+      {
+        "offset": 289,
+        "genomic_pos": 67149924,
+        "ref": "T",
+        "alt": "A",
+        "delta_contrast": 0.11634351313114166,
+        "context": "GACCTTCCTCG"
+      },
+      {
+        "offset": -246,
+        "genomic_pos": 67149389,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": 0.10824260115623474,
+        "context": "CAGCCCCGTAG"
+      },
+      {
+        "offset": 453,
+        "genomic_pos": 67150088,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": -0.10817787051200867,
+        "context": "GCCGCAATGCA"
+      },
+      {
+        "offset": -167,
+        "genomic_pos": 67149468,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": 0.10596808791160583,
+        "context": "TCCCGGACTCT"
+      },
+      {
+        "offset": 193,
+        "genomic_pos": 67149828,
+        "ref": "T",
+        "alt": "C",
+        "delta_contrast": 0.10573597252368927,
+        "context": "AGGTATCTGGG"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -154,
+        "channels": 2
+      },
+      {
+        "offset": 398,
+        "channels": 2
+      },
+      {
+        "offset": 128,
+        "channels": 2
+      },
+      {
+        "offset": 232,
+        "channels": 1
+      },
+      {
+        "offset": 448,
+        "channels": 1
+      },
+      {
+        "offset": -136,
+        "channels": 1
+      },
+      {
+        "offset": -113,
+        "channels": 1
+      },
+      {
+        "offset": 366,
+        "channels": 1
+      },
+      {
+        "offset": 38,
+        "channels": 1
+      },
+      {
+        "offset": 383,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 52,
+      "fraction_mutations_negligible": 0.3914495657982632,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.059314186727966976,
+      "fraction_sensitivity_outside_central_101bp": 0.8900238337779105,
+      "baseline_logit_rms_change": 0.05722758915086432,
+      "imprinting_logit_rms_change": 0.050570060862426734,
+      "zfp57_exact_hit_offsets": [
+        -391,
+        -328,
+        -230,
+        -148,
+        -37,
+        39,
+        118,
+        371,
+        447
+      ],
+      "zfp57_max_abs_contrast_change": 0.10448795557022095,
+      "zfp57_mean_position_sensitivity": 0.03185636357024864,
+      "non_zfp57_mean_position_sensitivity": 0.0197890915417646,
+      "gc_fraction": 0.572,
+      "cpg_count": 42
+    }
+  },
+  {
+    "name": "Snurf_Snrpn_CAST",
+    "locus": "Snurf/Snrpn",
+    "fold": 1,
+    "strain": "CAST",
+    "chrom": "chr7",
+    "pos": 67149635,
+    "reference": {
+      "baseline": -0.8369923830032349,
+      "imprinting": 0.4098384380340576,
+      "maternal": 0.3948061466217041,
+      "paternal": 0.22324924170970917
+    },
+    "max_abs_contrast_change": 0.19394990801811218,
+    "max_abs_maternal_change": 0.18562978506088257,
+    "max_abs_paternal_change": 0.11668442189693451,
+    "fraction_positions_effect_gt_001": 0.513,
+    "top_sites": [
+      {
+        "offset": 235,
+        "genomic_pos": 67149870,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.19394990801811218,
+        "context": "AATGTTTTGGT"
+      },
+      {
+        "offset": 397,
+        "genomic_pos": 67150032,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": 0.1367153376340866,
+        "context": "TCGCGCGGCTC"
+      },
+      {
+        "offset": 288,
+        "genomic_pos": 67149923,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.12843304872512817,
+        "context": "TGACCTTCCTC"
+      },
+      {
+        "offset": 498,
+        "genomic_pos": 67150133,
+        "ref": "G",
+        "alt": "T",
+        "delta_contrast": 0.1220700740814209,
+        "context": "AAAAGGC"
+      },
+      {
+        "offset": 231,
+        "genomic_pos": 67149866,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.11694853007793427,
+        "context": "CTAGAATGTTT"
+      },
+      {
+        "offset": 470,
+        "genomic_pos": 67150105,
+        "ref": "C",
+        "alt": "T",
+        "delta_contrast": 0.11523199081420898,
+        "context": "TATGTCCCTCT"
+      },
+      {
+        "offset": 289,
+        "genomic_pos": 67149924,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": 0.11182776093482971,
+        "context": "GACCTTCCTCG"
+      },
+      {
+        "offset": -333,
+        "genomic_pos": 67149302,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": 0.10903972387313843,
+        "context": "CTGCGACACTG"
+      },
+      {
+        "offset": -246,
+        "genomic_pos": 67149389,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": 0.10219819843769073,
+        "context": "CAGCCCCGTAG"
+      },
+      {
+        "offset": 210,
+        "genomic_pos": 67149845,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": 0.10080447793006897,
+        "context": "AAAATCTTAAT"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": 128,
+        "channels": 2
+      },
+      {
+        "offset": 465,
+        "channels": 1
+      },
+      {
+        "offset": 41,
+        "channels": 1
+      },
+      {
+        "offset": 232,
+        "channels": 1
+      },
+      {
+        "offset": 448,
+        "channels": 1
+      },
+      {
+        "offset": -136,
+        "channels": 1
+      },
+      {
+        "offset": -113,
+        "channels": 1
+      },
+      {
+        "offset": 366,
+        "channels": 1
+      },
+      {
+        "offset": -353,
+        "channels": 1
+      },
+      {
+        "offset": 383,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 53,
+      "fraction_mutations_negligible": 0.39779559118236474,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.06221764114784829,
+      "fraction_sensitivity_outside_central_101bp": 0.9136914123834629,
+      "baseline_logit_rms_change": 0.05833888284708498,
+      "imprinting_logit_rms_change": 0.0526027390772062,
+      "zfp57_exact_hit_offsets": [
+        -391,
+        -328,
+        -230,
+        -148,
+        -37,
+        39,
+        118,
+        371,
+        447
+      ],
+      "zfp57_max_abs_contrast_change": 0.09638641774654388,
+      "zfp57_mean_position_sensitivity": 0.029645882546901703,
+      "non_zfp57_mean_position_sensitivity": 0.019328186032509954,
+      "gc_fraction": 0.573,
+      "cpg_count": 42
+    }
+  },
+  {
+    "name": "Plagl1_129",
+    "locus": "Plagl1",
+    "fold": 2,
+    "strain": "129",
+    "chrom": "chr10",
+    "pos": 12811021,
+    "reference": {
+      "baseline": -1.631108045578003,
+      "imprinting": 0.45280081033706665,
+      "maternal": 0.23535670340061188,
+      "paternal": 0.11067066341638565
+    },
+    "max_abs_contrast_change": 0.17358141764998436,
+    "max_abs_maternal_change": 0.13642427325248718,
+    "max_abs_paternal_change": 0.05975906923413277,
+    "fraction_positions_effect_gt_001": 0.469,
+    "top_sites": [
+      {
+        "offset": -192,
+        "genomic_pos": 12810829,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": 0.17358141764998436,
+        "context": "AGGGTAGGTAA"
+      },
+      {
+        "offset": 34,
+        "genomic_pos": 12811055,
+        "ref": "T",
+        "alt": "A",
+        "delta_contrast": 0.12064037472009659,
+        "context": "TGTGCTATGCG"
+      },
+      {
+        "offset": 382,
+        "genomic_pos": 12811403,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": 0.09997665882110596,
+        "context": "TTAGGAATCGA"
+      },
+      {
+        "offset": 400,
+        "genomic_pos": 12811421,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.08840847760438919,
+        "context": "TTAAAAATAGA"
+      },
+      {
+        "offset": -468,
+        "genomic_pos": 12810553,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.08751007169485092,
+        "context": "GCGGCAAAGCC"
+      },
+      {
+        "offset": 380,
+        "genomic_pos": 12811401,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": 0.08063510060310364,
+        "context": "TTTTAGGAATC"
+      },
+      {
+        "offset": -474,
+        "genomic_pos": 12810547,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.07992500811815262,
+        "context": "TGTTGCGCGGC"
+      },
+      {
+        "offset": -469,
+        "genomic_pos": 12810552,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.07938078790903091,
+        "context": "CGCGGCAAAGC"
+      },
+      {
+        "offset": -471,
+        "genomic_pos": 12810550,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.07769113034009933,
+        "context": "TGCGCGGCAAA"
+      },
+      {
+        "offset": -465,
+        "genomic_pos": 12810556,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": -0.07729484885931015,
+        "context": "GCAAAGCCCAC"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -90,
+        "channels": 2
+      },
+      {
+        "offset": 86,
+        "channels": 2
+      },
+      {
+        "offset": 400,
+        "channels": 2
+      },
+      {
+        "offset": -44,
+        "channels": 1
+      },
+      {
+        "offset": -500,
+        "channels": 1
+      },
+      {
+        "offset": -198,
+        "channels": 1
+      },
+      {
+        "offset": 32,
+        "channels": 1
+      },
+      {
+        "offset": 191,
+        "channels": 1
+      },
+      {
+        "offset": 109,
+        "channels": 1
+      },
+      {
+        "offset": -275,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 59,
+      "fraction_mutations_negligible": 0.36907147628590514,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.0685242486558311,
+      "fraction_sensitivity_outside_central_101bp": 0.8907076559702627,
+      "baseline_logit_rms_change": 0.06175500335669079,
+      "imprinting_logit_rms_change": 0.05382389943082887,
+      "zfp57_exact_hit_offsets": [
+        -473,
+        -151,
+        -133,
+        -3,
+        37
+      ],
+      "zfp57_max_abs_contrast_change": 0.08751007169485092,
+      "zfp57_mean_position_sensitivity": 0.02817526422441006,
+      "non_zfp57_mean_position_sensitivity": 0.013647410768977146,
+      "gc_fraction": 0.567,
+      "cpg_count": 71
+    }
+  },
+  {
+    "name": "Plagl1_CAST",
+    "locus": "Plagl1",
+    "fold": 2,
+    "strain": "CAST",
+    "chrom": "chr10",
+    "pos": 12811021,
+    "reference": {
+      "baseline": -1.6712226867675781,
+      "imprinting": 0.4757315516471863,
+      "maternal": 0.23227830231189728,
+      "paternal": 0.104616180062294
+    },
+    "max_abs_contrast_change": 0.17056383565068245,
+    "max_abs_maternal_change": 0.13477195799350739,
+    "max_abs_paternal_change": 0.05670972540974617,
+    "fraction_positions_effect_gt_001": 0.476,
+    "top_sites": [
+      {
+        "offset": -192,
+        "genomic_pos": 12810829,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": 0.17056383565068245,
+        "context": "AGGGTAGGTAA"
+      },
+      {
+        "offset": 34,
+        "genomic_pos": 12811055,
+        "ref": "T",
+        "alt": "A",
+        "delta_contrast": 0.11929953098297119,
+        "context": "TGTGCTATGCG"
+      },
+      {
+        "offset": 382,
+        "genomic_pos": 12811403,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": 0.0990096926689148,
+        "context": "TTAGGAATCGA"
+      },
+      {
+        "offset": 400,
+        "genomic_pos": 12811421,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.08687669038772583,
+        "context": "TTAAAAATAGA"
+      },
+      {
+        "offset": -468,
+        "genomic_pos": 12810553,
+        "ref": "A",
+        "alt": "G",
+        "delta_contrast": -0.08608025312423706,
+        "context": "GCGGCAAAGCC"
+      },
+      {
+        "offset": 380,
+        "genomic_pos": 12811401,
+        "ref": "G",
+        "alt": "A",
+        "delta_contrast": 0.07977249473333359,
+        "context": "TTTTAGGAATC"
+      },
+      {
+        "offset": -151,
+        "genomic_pos": 12810870,
+        "ref": "T",
+        "alt": "C",
+        "delta_contrast": -0.07806223258376122,
+        "context": "AGCCGTGCCGC"
+      },
+      {
+        "offset": -474,
+        "genomic_pos": 12810547,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.0780540257692337,
+        "context": "TGTTGCGCGGC"
+      },
+      {
+        "offset": -469,
+        "genomic_pos": 12810552,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.07770276069641113,
+        "context": "CGCGGCAAAGC"
+      },
+      {
+        "offset": -471,
+        "genomic_pos": 12810550,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.07629138231277466,
+        "context": "TGCGCGGCAAA"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -90,
+        "channels": 2
+      },
+      {
+        "offset": 400,
+        "channels": 2
+      },
+      {
+        "offset": -44,
+        "channels": 1
+      },
+      {
+        "offset": -500,
+        "channels": 1
+      },
+      {
+        "offset": -198,
+        "channels": 1
+      },
+      {
+        "offset": 32,
+        "channels": 1
+      },
+      {
+        "offset": 191,
+        "channels": 1
+      },
+      {
+        "offset": 109,
+        "channels": 1
+      },
+      {
+        "offset": -275,
+        "channels": 1
+      },
+      {
+        "offset": -469,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 58,
+      "fraction_mutations_negligible": 0.36172344689378755,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.06739760353780276,
+      "fraction_sensitivity_outside_central_101bp": 0.8888432742523104,
+      "baseline_logit_rms_change": 0.06178237903274856,
+      "imprinting_logit_rms_change": 0.05429706492643607,
+      "zfp57_exact_hit_offsets": [
+        -473,
+        -151,
+        -133,
+        -3,
+        37
+      ],
+      "zfp57_max_abs_contrast_change": 0.08608025312423706,
+      "zfp57_mean_position_sensitivity": 0.027924568578600883,
+      "non_zfp57_mean_position_sensitivity": 0.013693953032806976,
+      "gc_fraction": 0.567,
+      "cpg_count": 71
+    }
+  },
+  {
+    "name": "Airn_Igf2r_129",
+    "locus": "Airn/Igf2r",
+    "fold": 4,
+    "strain": "129",
+    "chrom": "chr17",
+    "pos": 12935223,
+    "reference": {
+      "baseline": -1.4157198667526245,
+      "imprinting": -0.07298702746629715,
+      "maternal": 0.18411588668823242,
+      "paternal": 0.2070610076189041
+    },
+    "max_abs_contrast_change": 0.1127980500459671,
+    "max_abs_maternal_change": 0.08292266726493835,
+    "max_abs_paternal_change": 0.09782011806964874,
+    "fraction_positions_effect_gt_001": 0.466,
+    "top_sites": [
+      {
+        "offset": -331,
+        "genomic_pos": 12934892,
+        "ref": "T",
+        "alt": "C",
+        "delta_contrast": 0.1127980500459671,
+        "context": "GGCACTGCGCG"
+      },
+      {
+        "offset": -21,
+        "genomic_pos": 12935202,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": 0.11184900999069214,
+        "context": "GCACAAGGGCA"
+      },
+      {
+        "offset": -150,
+        "genomic_pos": 12935073,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.10953697562217712,
+        "context": "CGCCGCAGTGC"
+      },
+      {
+        "offset": 64,
+        "genomic_pos": 12935287,
+        "ref": "G",
+        "alt": "T",
+        "delta_contrast": -0.10693933069705963,
+        "context": "ATTCCGGTTGG"
+      },
+      {
+        "offset": -147,
+        "genomic_pos": 12935076,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.10648062825202942,
+        "context": "CGCAGTGCTGC"
+      },
+      {
+        "offset": 325,
+        "genomic_pos": 12935548,
+        "ref": "T",
+        "alt": "A",
+        "delta_contrast": 0.10548301041126251,
+        "context": "ATGCATGAGGG"
+      },
+      {
+        "offset": -151,
+        "genomic_pos": 12935072,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.1051141768693924,
+        "context": "GCGCCGCAGTG"
+      },
+      {
+        "offset": -145,
+        "genomic_pos": 12935078,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.10509088635444641,
+        "context": "CAGTGCTGCCC"
+      },
+      {
+        "offset": -149,
+        "genomic_pos": 12935074,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": -0.10439691692590714,
+        "context": "GCCGCAGTGCT"
+      },
+      {
+        "offset": 160,
+        "genomic_pos": 12935383,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": 0.10362043976783752,
+        "context": "GCACAAGGGGA"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -429,
+        "channels": 2
+      },
+      {
+        "offset": 207,
+        "channels": 1
+      },
+      {
+        "offset": 457,
+        "channels": 1
+      },
+      {
+        "offset": -314,
+        "channels": 1
+      },
+      {
+        "offset": -358,
+        "channels": 1
+      },
+      {
+        "offset": -20,
+        "channels": 1
+      },
+      {
+        "offset": 440,
+        "channels": 1
+      },
+      {
+        "offset": 353,
+        "channels": 1
+      },
+      {
+        "offset": -286,
+        "channels": 1
+      },
+      {
+        "offset": 446,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 57,
+      "fraction_mutations_negligible": 0.3724114896459586,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.0717428624334424,
+      "fraction_sensitivity_outside_central_101bp": 0.9103522779260844,
+      "baseline_logit_rms_change": 0.05765718783871568,
+      "imprinting_logit_rms_change": 0.056870400882320093,
+      "zfp57_exact_hit_offsets": [
+        -338,
+        -164,
+        1,
+        22,
+        268
+      ],
+      "zfp57_max_abs_contrast_change": 0.04370597004890442,
+      "zfp57_mean_position_sensitivity": 0.013294253249963124,
+      "non_zfp57_mean_position_sensitivity": 0.014983298644884345,
+      "gc_fraction": 0.602,
+      "cpg_count": 60
+    }
+  },
+  {
+    "name": "Airn_Igf2r_CAST",
+    "locus": "Airn/Igf2r",
+    "fold": 4,
+    "strain": "CAST",
+    "chrom": "chr17",
+    "pos": 12935223,
+    "reference": {
+      "baseline": -1.475236415863037,
+      "imprinting": -0.13170579075813293,
+      "maternal": 0.16701358556747437,
+      "paternal": 0.2069300413131714
+    },
+    "max_abs_contrast_change": 0.11082147806882858,
+    "max_abs_maternal_change": 0.07778199017047882,
+    "max_abs_paternal_change": 0.0957646369934082,
+    "fraction_positions_effect_gt_001": 0.441,
+    "top_sites": [
+      {
+        "offset": -331,
+        "genomic_pos": 12934892,
+        "ref": "T",
+        "alt": "C",
+        "delta_contrast": 0.11082147806882858,
+        "context": "GGCACTGCGCG"
+      },
+      {
+        "offset": -21,
+        "genomic_pos": 12935202,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": 0.10674683749675751,
+        "context": "GCACAAGGGCA"
+      },
+      {
+        "offset": 64,
+        "genomic_pos": 12935287,
+        "ref": "G",
+        "alt": "T",
+        "delta_contrast": -0.10606865584850311,
+        "context": "ATTCCGGTTGG"
+      },
+      {
+        "offset": -150,
+        "genomic_pos": 12935073,
+        "ref": "C",
+        "alt": "A",
+        "delta_contrast": -0.10546179115772247,
+        "context": "CGCCGCAGTGC"
+      },
+      {
+        "offset": -147,
+        "genomic_pos": 12935076,
+        "ref": "T",
+        "alt": "G",
+        "delta_contrast": -0.10199488699436188,
+        "context": "CGCAGTGCTGC"
+      },
+      {
+        "offset": -145,
+        "genomic_pos": 12935078,
+        "ref": "C",
+        "alt": "G",
+        "delta_contrast": -0.10199020057916641,
+        "context": "CAGTGCTGCCC"
+      },
+      {
+        "offset": 325,
+        "genomic_pos": 12935548,
+        "ref": "T",
+        "alt": "A",
+        "delta_contrast": 0.10146445035934448,
+        "context": "ATGCATGAGGG"
+      },
+      {
+        "offset": -149,
+        "genomic_pos": 12935074,
+        "ref": "A",
+        "alt": "C",
+        "delta_contrast": -0.10028095543384552,
+        "context": "GCCGCAGTGCT"
+      },
+      {
+        "offset": -151,
+        "genomic_pos": 12935072,
+        "ref": "G",
+        "alt": "C",
+        "delta_contrast": -0.10011467337608337,
+        "context": "GCGCCGCAGTG"
+      },
+      {
+        "offset": 160,
+        "genomic_pos": 12935383,
+        "ref": "A",
+        "alt": "T",
+        "delta_contrast": 0.09901374578475952,
+        "context": "GCACAAGGGGA"
+      }
+    ],
+    "max_pool_winners": [
+      {
+        "offset": -429,
+        "channels": 2
+      },
+      {
+        "offset": 207,
+        "channels": 1
+      },
+      {
+        "offset": 457,
+        "channels": 1
+      },
+      {
+        "offset": -314,
+        "channels": 1
+      },
+      {
+        "offset": 220,
+        "channels": 1
+      },
+      {
+        "offset": -20,
+        "channels": 1
+      },
+      {
+        "offset": 440,
+        "channels": 1
+      },
+      {
+        "offset": 353,
+        "channels": 1
+      },
+      {
+        "offset": -286,
+        "channels": 1
+      },
+      {
+        "offset": 446,
+        "channels": 1
+      }
+    ],
+    "sensitivity": {
+      "n_valid_mutations": 2994,
+      "active_channels": 57,
+      "fraction_mutations_negligible": 0.3620574482297929,
+      "fraction_contrast_sensitivity_top_1pct_positions": 0.07343977730788433,
+      "fraction_sensitivity_outside_central_101bp": 0.9058527921612509,
+      "baseline_logit_rms_change": 0.05583314872422173,
+      "imprinting_logit_rms_change": 0.05632525901541039,
+      "zfp57_exact_hit_offsets": [
+        -338,
+        -164,
+        1,
+        22,
+        268
+      ],
+      "zfp57_max_abs_contrast_change": 0.04918724298477173,
+      "zfp57_mean_position_sensitivity": 0.013136007140080135,
+      "non_zfp57_mean_position_sensitivity": 0.014108151397139756,
+      "gc_fraction": 0.601,
+      "cpg_count": 60
+    }
+  }
+]

@@ -1,0 +1,5518 @@
+{
+  "source_root": "runs/cnn_context_cv_local_01",
+  "paired_folds": [
+    0,
+    1,
+    2
+  ],
+  "excluded": "context fold 3 is incomplete; context fold 4 absent",
+  "aggregation": "equal-fold mean; sample SD is not a confidence interval; chr19 repeated",
+  "matched_config_and_region_manifests": true,
+  "sources": {
+    "runs/cnn_context_cv_local_01/legacy/fold_0/metrics.json": {
+      "sha256": "30f70f40b54f9ab54d17392f10610ee789c6a98f067b716e87536ccae5ea9555",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 149308,
+        "n_test": 39358,
+        "n_dmr": 4672,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "legacy",
+          "hidden_size": 32,
+          "receptive_field": 11,
+          "spatial_bins": 0
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_legacy",
+          "pooling": "global_max",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 0,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 22,
+              "quartets": 1771
+            },
+            "strain_associated": {
+              "regions": 547,
+              "quartets": 2327
+            },
+            "background": {
+              "regions": 9919,
+              "quartets": 33229
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58422,
+            "kept_cpgs": 57767,
+            "non_cpg": 646,
+            "invalid_window": 9
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/legacy/fold_1/metrics.json": {
+      "sha256": "2fc6ac6730ae00479a3361ab87b82debbe27d20607c283204bab042150b2771b",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 149140,
+        "n_test": 39358,
+        "n_dmr": 5006,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "legacy",
+          "hidden_size": 32,
+          "receptive_field": 11,
+          "spatial_bins": 0
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_legacy",
+          "pooling": "global_max",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 1,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 22,
+              "quartets": 1718
+            },
+            "strain_associated": {
+              "regions": 546,
+              "quartets": 2322
+            },
+            "background": {
+              "regions": 9927,
+              "quartets": 33245
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58478,
+            "kept_cpgs": 57839,
+            "non_cpg": 632,
+            "invalid_window": 7
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/legacy/fold_2/metrics.json": {
+      "sha256": "5d280b73680956585d15fe047466c9c3603ec8cd5edbc86baa537e9c92f88dc6",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 152904,
+        "n_test": 39358,
+        "n_dmr": 860,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "legacy",
+          "hidden_size": 32,
+          "receptive_field": 11,
+          "spatial_bins": 0
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_legacy",
+          "pooling": "global_max",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 2,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 22,
+              "quartets": 2659
+            },
+            "strain_associated": {
+              "regions": 547,
+              "quartets": 2327
+            },
+            "background": {
+              "regions": 9928,
+              "quartets": 33240
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58292,
+            "kept_cpgs": 57648,
+            "non_cpg": 636,
+            "invalid_window": 8
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/legacy/fold_3/metrics.json": {
+      "sha256": "c597a2fd1d1330bd2b64e69ed0a2b53eec7c30a7f2400045ae357329a28351b7",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 153032,
+        "n_test": 39358,
+        "n_dmr": 776,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "legacy",
+          "hidden_size": 32,
+          "receptive_field": 11,
+          "spatial_bins": 0
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_legacy",
+          "pooling": "global_max",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 3,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 23,
+              "quartets": 2681
+            },
+            "strain_associated": {
+              "regions": 547,
+              "quartets": 2327
+            },
+            "background": {
+              "regions": 9927,
+              "quartets": 33250
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58294,
+            "kept_cpgs": 57660,
+            "non_cpg": 627,
+            "invalid_window": 7
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/legacy/fold_4/metrics.json": {
+      "sha256": "9937dc6bb6dcdc03b55e1ea515e5e154bc8a0108d98c6d0cf2b08263b2730d43",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 152720,
+        "n_test": 39358,
+        "n_dmr": 1106,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "legacy",
+          "hidden_size": 32,
+          "receptive_field": 11,
+          "spatial_bins": 0
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_legacy",
+          "pooling": "global_max",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 4,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 23,
+              "quartets": 2615
+            },
+            "strain_associated": {
+              "regions": 547,
+              "quartets": 2327
+            },
+            "background": {
+              "regions": 9926,
+              "quartets": 33238
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58327,
+            "kept_cpgs": 57681,
+            "non_cpg": 637,
+            "invalid_window": 9
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/context/fold_0/metrics.json": {
+      "sha256": "3b9bd81790d201790b3106c9bc585e10af5ccadf0cb7ff1296309317731b72d1",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 149308,
+        "n_test": 39358,
+        "n_dmr": 4672,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "context",
+          "hidden_size": 32,
+          "receptive_field": 261,
+          "spatial_bins": 8
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_context",
+          "pooling": "center_and_ordered_bins",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 0,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 22,
+              "quartets": 1771
+            },
+            "strain_associated": {
+              "regions": 547,
+              "quartets": 2327
+            },
+            "background": {
+              "regions": 9919,
+              "quartets": 33229
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58422,
+            "kept_cpgs": 57767,
+            "non_cpg": 646,
+            "invalid_window": 9
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/context/fold_1/metrics.json": {
+      "sha256": "61721796a145d43ad8d7b8b6c68bd13fd4793554b410e24b413ff319a49b1434",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 149140,
+        "n_test": 39358,
+        "n_dmr": 5006,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "context",
+          "hidden_size": 32,
+          "receptive_field": 261,
+          "spatial_bins": 8
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_context",
+          "pooling": "center_and_ordered_bins",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 1,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 22,
+              "quartets": 1718
+            },
+            "strain_associated": {
+              "regions": 546,
+              "quartets": 2322
+            },
+            "background": {
+              "regions": 9927,
+              "quartets": 33245
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58478,
+            "kept_cpgs": 57839,
+            "non_cpg": 632,
+            "invalid_window": 7
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    },
+    "runs/cnn_context_cv_local_01/context/fold_2/metrics.json": {
+      "sha256": "89c900565cd83fa7f18bdc6925702d128a7d3ad413f4fbde3be82502a332958b",
+      "config": {
+        "win": 1000,
+        "train_pct": 5,
+        "mincov": 5,
+        "epochs": 1.0,
+        "batch": 64,
+        "n_train": 152904,
+        "n_test": 39358,
+        "n_dmr": 860,
+        "backend": "cnn",
+        "encoder_config": {
+          "architecture": "context",
+          "hidden_size": 32,
+          "receptive_field": 261,
+          "spatial_bins": 8
+        },
+        "device": "cpu",
+        "loss": "per_allele_mse",
+        "monitoring": {
+          "log_every": 100,
+          "logit_clip": 0.0001,
+          "scope": "train_batch_pre_update",
+          "methylation_threshold": 0.5,
+          "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+          "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+          "g_target": "same-strain reciprocal mean logit",
+          "p_target": "same-strain reciprocal half logit difference",
+          "direction_target": "published methylated parent per locus",
+          "dmr_mae": "mean parental fraction per locus/cross",
+          "positive_class": "annotated imprinted region",
+          "negative_classes": [
+            "strain_associated",
+            "background"
+          ],
+          "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+          "auprc_method": "non-interpolated average precision",
+          "duplicate_policy": "average predictions per unique observation"
+        },
+        "encoder_lr": 0.001,
+        "head_lr": 0.001,
+        "C_baseline_imprinting": {
+          "encoder": "CNN_context",
+          "pooling": "center_and_ordered_bins",
+          "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+          "maternal": "sigmoid(b(S) + p(S))",
+          "paternal": "sigmoid(b(S) - p(S))",
+          "parent_index": {
+            "maternal": 0,
+            "paternal": 1
+          },
+          "imprinting_sign": "positive means higher maternal methylation",
+          "imprinting_scale": "half the maternal-minus-paternal logit difference"
+        },
+        "region_sampling": {
+          "region_size": 1000,
+          "min_cpgs": 3,
+          "asm_delta": 0.2,
+          "background_delta": 0.1,
+          "dmr_folds": 5,
+          "dmr_fold": 2,
+          "dmr_group_gap": 1000000,
+          "train_pct_unit": "genomic_bins",
+          "seed": 0,
+          "categories": "equal quartet allocation with rotating remainder",
+          "training_pools": {
+            "imprinted": {
+              "regions": 22,
+              "quartets": 2659
+            },
+            "strain_associated": {
+              "regions": 547,
+              "quartets": 2327
+            },
+            "background": {
+              "regions": 9928,
+              "quartets": 33240
+            }
+          },
+          "window_qc": {
+            "total_cpgs": 58292,
+            "kept_cpgs": 57648,
+            "non_cpg": 636,
+            "invalid_window": 8
+          }
+        },
+        "sequence": {
+          "mode": "strain_specific",
+          "fasta_paths": {
+            "129": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_129S1_SvImJ.fa",
+            "CAST": "/home/html1101/projects/genai/ImprintMethyl/genetic_data/ref/mm9_CAST_EiJ.fa"
+          },
+          "cross_mapping": {
+            "F1i": [
+              "129",
+              "CAST"
+            ],
+            "F1r": [
+              "CAST",
+              "129"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "paired": {
+      "folds": [
+        0,
+        1,
+        2
+      ],
+      "results": {
+        "legacy": {
+          "A_sequence_only": {
+            "training_minutes": [
+              1.1443741997083028,
+              1.108176310857137,
+              1.1965183337529501
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.6226455479452054,
+                  0.7271274470635237,
+                  0.5453488372093023
+                ],
+                "mean": 0.6317072774060105,
+                "sample_sd": 0.09122747368939321
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.5946806384156467,
+                  0.6162764181369759,
+                  0.5416170901721731
+                ],
+                "mean": 0.5841913822415985,
+                "sample_sd": 0.038419034141328974
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582
+                ],
+                "mean": 0.6135862164510584,
+                "sample_sd": 0.0828676870739006
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401
+                ],
+                "mean": 2247,
+                "sample_sd": 1632.3869026673792
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459
+                ],
+                "mean": 1265.6666666666667,
+                "sample_sd": 717.3578837186731
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2057,
+                  3131,
+                  195
+                ],
+                "mean": 1794.3333333333333,
+                "sample_sd": 1485.5198865492623
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  852,
+                  509,
+                  274
+                ],
+                "mean": 545,
+                "sample_sd": 290.6767964595729
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  980,
+                  997,
+                  185
+                ],
+                "mean": 720.6666666666666,
+                "sample_sd": 463.97880698727323
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  783,
+                  369,
+                  206
+                ],
+                "mean": 452.6666666666667,
+                "sample_sd": 297.45980120569794
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.48974496678375473,
+                  0.4152747801575803,
+                  0.4291935500084217
+                ],
+                "mean": 0.4447377656499189,
+                "sample_sd": 0.03959380196402383
+              },
+              "p_spearman": {
+                "per_fold": [
+                  null,
+                  -0.03293727984070221,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404
+                ],
+                "mean": 1623.3333333333333,
+                "sample_sd": 1057.3028579046465
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.3076923076923077,
+                  0.23809523809523808,
+                  0.375
+                ],
+                "mean": 0.30692918192918195,
+                "sample_sd": 0.06845557120313618
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.3264013204952111,
+                  0.2672845714191531,
+                  0.2762539725168271
+                ],
+                "mean": 0.2899799548103971,
+                "sample_sd": 0.0318590559774289
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.5785564757067687,
+                  0.4573626520891291,
+                  0.5259236940076415
+                ],
+                "mean": 0.5206142739345131,
+                "sample_sd": 0.060771113013508245
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8
+                ],
+                "mean": 14,
+                "sample_sd": 6.557438524302
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860
+                ],
+                "mean": 3512.6666666666665,
+                "sample_sd": 2303.3387361248742
+              },
+              "mse": {
+                "per_fold": [
+                  0.1333643021272917,
+                  0.08005629542782129,
+                  0.1549047092806913
+                ],
+                "mean": 0.12277510227860143,
+                "sample_sd": 0.03853141094158443
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978
+                ],
+                "mean": 0.4599750397739593,
+                "sample_sd": 0.1549642565603223
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.019168153633235967,
+                  0.018622210239630625,
+                  0.016472411710162494
+                ],
+                "mean": 0.018087591861009694,
+                "sample_sd": 0.0014251732305314397
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5349344978165939,
+                  0.6620185922974767,
+                  0.40305010893246185
+                ],
+                "mean": 0.5333343996821774,
+                "sample_sd": 0.1294916564092985
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8830479191015803,
+                  0.8841912698815997,
+                  0.8829462879211342
+                ],
+                "mean": 0.8833951589681047,
+                "sample_sd": 0.0006913224024643333
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.747063355093855,
+                  0.7469316742027032,
+                  0.7468517587736878
+                ],
+                "mean": 0.7469489293567487,
+                "sample_sd": 0.00010684828465129916
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30738,
+                  30800,
+                  30737
+                ],
+                "mean": 30758.333333333332,
+                "sample_sd": 36.08785575970583
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  4017,
+                  4000,
+                  4014
+                ],
+                "mean": 4010.3333333333335,
+                "sample_sd": 9.073771725877465
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3643,
+                  3660,
+                  3646
+                ],
+                "mean": 3649.6666666666665,
+                "sample_sd": 9.073771725877465
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  960,
+                  898,
+                  961
+                ],
+                "mean": 939.6666666666666,
+                "sample_sd": 36.08785575970583
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.41552901833562356,
+                  0.4498602710064912,
+                  0.3947585104805459
+                ],
+                "mean": 0.42004926660755354,
+                "sample_sd": 0.02782760296170998
+              },
+              "p_spearman": {
+                "per_fold": [
+                  null,
+                  null,
+                  -0.001784672727869938
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.0493304788096168,
+                  0.049060263682250985,
+                  0.04994356979451992
+                ],
+                "mean": 0.049444770762129234,
+                "sample_sd": 0.0004526084508708877
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.02266146296920076,
+                  0.02325403898883592,
+                  0.023505039191769567
+                ],
+                "mean": 0.02314018038326875,
+                "sample_sd": 0.0004331605330211182
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.4755874673629243,
+                  0.47780678851174935,
+                  0.4759791122715405
+                ],
+                "mean": 0.4764577893820714,
+                "sample_sd": 0.0011845654994618033
+              }
+            }
+          },
+          "B_sequence_plus_parent": {
+            "training_minutes": [
+              1.2458522319793701,
+              1.1447709361712137,
+              1.2492284774780273
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.681292808219178,
+                  0.7135437475029964,
+                  0.6255813953488372
+                ],
+                "mean": 0.6734726503570039,
+                "sample_sd": 0.04449955056924817
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.6579348360907804,
+                  0.6086427622841966,
+                  0.6152049071221728
+                ],
+                "mean": 0.6272608351657166,
+                "sample_sd": 0.026766325593584127
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582
+                ],
+                "mean": 0.6135862164510584,
+                "sample_sd": 0.0828676870739006
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401
+                ],
+                "mean": 2247,
+                "sample_sd": 1632.3869026673792
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459
+                ],
+                "mean": 1265.6666666666667,
+                "sample_sd": 717.3578837186731
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2176,
+                  3052,
+                  185
+                ],
+                "mean": 1804.3333333333333,
+                "sample_sd": 1469.1917279012066
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  1007,
+                  520,
+                  353
+                ],
+                "mean": 626.6666666666666,
+                "sample_sd": 339.7974887095744
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  825,
+                  986,
+                  106
+                ],
+                "mean": 639,
+                "sample_sd": 468.55842751998387
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  664,
+                  448,
+                  216
+                ],
+                "mean": 442.6666666666667,
+                "sample_sd": 224.04761398714635
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.5339479464069616,
+                  0.428938724750198,
+                  0.45072746235604355
+                ],
+                "mean": 0.4712047111710677,
+                "sample_sd": 0.05541861102115548
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.1899073015859463,
+                  0.12072774509221369,
+                  0.10670188669540341
+                ],
+                "mean": 0.13911231112452113,
+                "sample_sd": 0.044545251912230195
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404
+                ],
+                "mean": 1623.3333333333333,
+                "sample_sd": 1057.3028579046465
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.46153846153846156,
+                  0.6666666666666666,
+                  1.0
+                ],
+                "mean": 0.7094017094017094,
+                "sample_sd": 0.27176261701854093
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.2890242172625179,
+                  0.24646702717432317,
+                  0.24501200944615442
+                ],
+                "mean": 0.26016775129433184,
+                "sample_sd": 0.025001019784743433
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.544046972894405,
+                  0.4173721290371112,
+                  0.4198755033222505
+                ],
+                "mean": 0.4604315350845889,
+                "sample_sd": 0.07242391042189236
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8
+                ],
+                "mean": 14,
+                "sample_sd": 6.557438524302
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860
+                ],
+                "mean": 3512.6666666666665,
+                "sample_sd": 2303.3387361248742
+              },
+              "mse": {
+                "per_fold": [
+                  0.12062630882601902,
+                  0.08373061406978063,
+                  0.13181897596101166
+                ],
+                "mean": 0.11205863295227043,
+                "sample_sd": 0.02516299743181862
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978
+                ],
+                "mean": 0.4599750397739593,
+                "sample_sd": 0.1549642565603223
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.17935418430840389,
+                  0.11697439220501389,
+                  0.11825024779279565
+                ],
+                "mean": 0.13819294143540448,
+                "sample_sd": 0.03565238965353868
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.45032751091703055,
+                  0.6547144754316069,
+                  0.23093681917211328
+                ],
+                "mean": 0.4453262685069169,
+                "sample_sd": 0.2119330903974906
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8749936480512222,
+                  0.873342141368972,
+                  0.8750444636414452
+                ],
+                "mean": 0.8744600843538798,
+                "sample_sd": 0.0009685003583792649
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.741073033904998,
+                  0.7388597257703124,
+                  0.745213105339606
+                ],
+                "mean": 0.7417152883383055,
+                "sample_sd": 0.003225015667513368
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30441,
+                  30400,
+                  30360
+                ],
+                "mean": 30400.333333333332,
+                "sample_sd": 40.5010287935175
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  3997,
+                  3973,
+                  4080
+                ],
+                "mean": 4016.6666666666665,
+                "sample_sd": 56.1456439390745
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3663,
+                  3687,
+                  3580
+                ],
+                "mean": 3643.3333333333335,
+                "sample_sd": 56.1456439390745
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1257,
+                  1298,
+                  1338
+                ],
+                "mean": 1297.6666666666667,
+                "sample_sd": 40.5010287935175
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.4136612141895709,
+                  0.3854631601138913,
+                  0.41421863730536823
+                ],
+                "mean": 0.40444767053627684,
+                "sample_sd": 0.016443430515429385
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.01894941385785079,
+                  0.02129957760871157,
+                  -0.03972356234230138
+                ],
+                "mean": 0.00017514304142032694,
+                "sample_sd": 0.03457326764838309
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.05177661984010331,
+                  0.05225964826017451,
+                  0.05147330787857268
+                ],
+                "mean": 0.0518365253262835,
+                "sample_sd": 0.0003965782386746552
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.09387275153291592,
+                  0.09363389299334196,
+                  0.09082860481594668
+                ],
+                "mean": 0.09277841644740152,
+                "sample_sd": 0.0016928045956634502
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.47819843342036555,
+                  0.48133159268929504,
+                  0.46736292428198434
+                ],
+                "mean": 0.47563098346388166,
+                "sample_sd": 0.00732971852990529
+              }
+            }
+          },
+          "C_baseline_imprinting": {
+            "training_minutes": [
+              1.1704832752545675,
+              1.172002633412679,
+              1.292486802736918
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.6491866438356164,
+                  0.7181382341190571,
+                  0.6267441860465116
+                ],
+                "mean": 0.6646896880003951,
+                "sample_sd": 0.047628523906929926
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.6260048280952089,
+                  0.6087129576930373,
+                  0.6115674865124769
+                ],
+                "mean": 0.615428424100241,
+                "sample_sd": 0.009269968974804125
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582
+                ],
+                "mean": 0.6135862164510584,
+                "sample_sd": 0.0828676870739006
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401
+                ],
+                "mean": 2247,
+                "sample_sd": 1632.3869026673792
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459
+                ],
+                "mean": 1265.6666666666667,
+                "sample_sd": 717.3578837186731
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2083,
+                  3092,
+                  155
+                ],
+                "mean": 1776.6666666666667,
+                "sample_sd": 1492.2708645997661
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  950,
+                  503,
+                  384
+                ],
+                "mean": 612.3333333333334,
+                "sample_sd": 298.41972678315574
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  882,
+                  1003,
+                  75
+                ],
+                "mean": 653.3333333333334,
+                "sample_sd": 504.49215388679073
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  757,
+                  408,
+                  246
+                ],
+                "mean": 470.3333333333333,
+                "sample_sd": 261.14044752457124
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.5083588470989873,
+                  0.40116964574292874,
+                  0.38422587472263153
+                ],
+                "mean": 0.4312514558548492,
+                "sample_sd": 0.06731222164254054
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.15370101064582567,
+                  0.13789818676811988,
+                  0.4290840992241135
+                ],
+                "mean": 0.24022776554601968,
+                "sample_sd": 0.16374513241124478
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404
+                ],
+                "mean": 1623.3333333333333,
+                "sample_sd": 1057.3028579046465
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.5384615384615384,
+                  0.5238095238095238,
+                  0.75
+                ],
+                "mean": 0.604090354090354,
+                "sample_sd": 0.12657365034022444
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.28855756127724447,
+                  0.2677101126068748,
+                  0.25391918931633306
+                ],
+                "mean": 0.2700622877334841,
+                "sample_sd": 0.017438570723981167
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.5361704946448135,
+                  0.4334478592793524,
+                  0.43017498680219995
+                ],
+                "mean": 0.46659778024212195,
+                "sample_sd": 0.0602739567772167
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8
+                ],
+                "mean": 14,
+                "sample_sd": 6.557438524302
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860
+                ],
+                "mean": 3512.6666666666665,
+                "sample_sd": 2303.3387361248742
+              },
+              "mse": {
+                "per_fold": [
+                  0.12573594196128218,
+                  0.08552999777468641,
+                  0.12936906023345449
+                ],
+                "mean": 0.11354499998980769,
+                "sample_sd": 0.02432961464819852
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978
+                ],
+                "mean": 0.4599750397739593,
+                "sample_sd": 0.1549642565603223
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.13937037532642,
+                  0.10711924365602205,
+                  0.1310432488661866
+                ],
+                "mean": 0.12584428928287622,
+                "sample_sd": 0.0167423343374515
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.4814410480349345,
+                  0.6660026560424966,
+                  0.16339869281045752
+                ],
+                "mean": 0.4369474656292962,
+                "sample_sd": 0.2542389527995341
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8723766451547335,
+                  0.8688957772244524,
+                  0.8715635957111642
+                ],
+                "mean": 0.87094533936345,
+                "sample_sd": 0.0018209313744980428
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.7403888311474791,
+                  0.7376338080978662,
+                  0.7384980594438341
+                ],
+                "mean": 0.7388402328963931,
+                "sample_sd": 0.0014090244869063811
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30319,
+                  30194,
+                  30315
+                ],
+                "mean": 30276,
+                "sample_sd": 71.04224095564554
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  4016,
+                  4004,
+                  3988
+                ],
+                "mean": 4002.6666666666665,
+                "sample_sd": 14.047538337136984
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3644,
+                  3656,
+                  3672
+                ],
+                "mean": 3657.3333333333335,
+                "sample_sd": 14.047538337136984
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1379,
+                  1504,
+                  1383
+                ],
+                "mean": 1422,
+                "sample_sd": 71.04224095564554
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.39877741204582345,
+                  0.36843986018590513,
+                  0.39066748391116224
+                ],
+                "mean": 0.3859615853809636,
+                "sample_sd": 0.01570671429503009
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.013302884676054626,
+                  0.08662457963085979,
+                  0.06195405639821508
+                ],
+                "mean": 0.05396050690170983,
+                "sample_sd": 0.03730871698311515
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.051969677419103036,
+                  0.0539739445954082,
+                  0.052698884608772534
+                ],
+                "mean": 0.05288083554109459,
+                "sample_sd": 0.0010144463193452948
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.08469596951967094,
+                  0.09739468634473386,
+                  0.09400668764986006
+                ],
+                "mean": 0.09203244783808828,
+                "sample_sd": 0.006575528068267407
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.47571801566579636,
+                  0.47728459530026107,
+                  0.4793733681462141
+                ],
+                "mean": 0.4774586597040905,
+                "sample_sd": 0.0018338822894434761
+              }
+            }
+          }
+        },
+        "context": {
+          "A_sequence_only": {
+            "training_minutes": [
+              4.355054899056753,
+              3.626915454864502,
+              3.6634068608284
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.602097602739726,
+                  0.7283260087894526,
+                  0.5313953488372093
+                ],
+                "mean": 0.6206063201221294,
+                "sample_sd": 0.09976146887282075
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.582719570699305,
+                  0.6316979700246632,
+                  0.5212975187304071
+                ],
+                "mean": 0.5785716864847917,
+                "sample_sd": 0.0553169830982006
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582
+                ],
+                "mean": 0.6135862164510584,
+                "sample_sd": 0.0828676870739006
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401
+                ],
+                "mean": 2247,
+                "sample_sd": 1632.3869026673792
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459
+                ],
+                "mean": 1265.6666666666667,
+                "sample_sd": 717.3578837186731
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  1910,
+                  3060,
+                  149
+                ],
+                "mean": 1706.3333333333333,
+                "sample_sd": 1466.148128032544
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  903,
+                  586,
+                  308
+                ],
+                "mean": 599,
+                "sample_sd": 297.7129489961765
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  929,
+                  920,
+                  151
+                ],
+                "mean": 666.6666666666666,
+                "sample_sd": 446.60310493024264
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  930,
+                  440,
+                  252
+                ],
+                "mean": 540.6666666666666,
+                "sample_sd": 350.03047486373714
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.44365340838787864,
+                  0.44429806497813046,
+                  0.37431457115037303
+                ],
+                "mean": 0.4207553481721274,
+                "sample_sd": 0.040220184277524995
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.0056675525313596015,
+                  0.009393022454323349,
+                  0.025523005897500107
+                ],
+                "mean": 0.013527860294394352,
+                "sample_sd": 0.010553787001190964
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404
+                ],
+                "mean": 1623.3333333333333,
+                "sample_sd": 1057.3028579046465
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.46153846153846156,
+                  0.47619047619047616,
+                  0.25
+                ],
+                "mean": 0.3959096459096459,
+                "sample_sd": 0.12657365034022444
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.31867483123174634,
+                  0.2562051662897345,
+                  0.296878456921335
+                ],
+                "mean": 0.29058615148093864,
+                "sample_sd": 0.03170661745295826
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.5784915102584555,
+                  0.45682886113950943,
+                  0.5258647979267482
+                ],
+                "mean": 0.520395056441571,
+                "sample_sd": 0.06101547837717857
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8
+                ],
+                "mean": 14,
+                "sample_sd": 6.557438524302
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860
+                ],
+                "mean": 3512.6666666666665,
+                "sample_sd": 2303.3387361248742
+              },
+              "mse": {
+                "per_fold": [
+                  0.1311375103574613,
+                  0.07454093503840126,
+                  0.15953788056774004
+                ],
+                "mean": 0.12173877532120086,
+                "sample_sd": 0.04327091809218656
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978
+                ],
+                "mean": 0.4599750397739593,
+                "sample_sd": 0.1549642565603223
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.014021132221885587,
+                  0.011639362341369742,
+                  0.00909449539558832
+                ],
+                "mean": 0.011584996652947883,
+                "sample_sd": 0.002463768318169403
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5070960698689956,
+                  0.6108897742363878,
+                  0.3289760348583878
+                ],
+                "mean": 0.48232062632125705,
+                "sample_sd": 0.14258052484390046
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8757558819045683,
+                  0.8693023019462371,
+                  0.8759591442654606
+                ],
+                "mean": 0.873672442705422,
+                "sample_sd": 0.003786017246151378
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.7444667667298115,
+                  0.7416977119410388,
+                  0.7403854333826401
+                ],
+                "mean": 0.7421833040178302,
+                "sample_sd": 0.0020835475088092506
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30412,
+                  30133,
+                  30505
+                ],
+                "mean": 30350,
+                "sample_sd": 193.59493795035036
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  4056,
+                  4081,
+                  3971
+                ],
+                "mean": 4036,
+                "sample_sd": 57.66281297335398
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3604,
+                  3579,
+                  3689
+                ],
+                "mean": 3624,
+                "sample_sd": 57.66281297335398
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1286,
+                  1565,
+                  1193
+                ],
+                "mean": 1348,
+                "sample_sd": 193.59493795035036
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.4628613792088936,
+                  0.4216912410355437,
+                  0.4320970468226304
+                ],
+                "mean": 0.4388832223556892,
+                "sample_sd": 0.021407573498117335
+              },
+              "p_spearman": {
+                "per_fold": [
+                  -0.03657551699463736,
+                  0.00897413404152892,
+                  0.062313724866926164
+                ],
+                "mean": 0.01157078063793924,
+                "sample_sd": 0.04949573182758983
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.05107176256640459,
+                  0.05291051144637259,
+                  0.051465797451279376
+                ],
+                "mean": 0.05181602382135218,
+                "sample_sd": 0.0009681132390462795
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.013464524969936569,
+                  0.011114044500367872,
+                  0.011269772108353667
+                ],
+                "mean": 0.011949447192886035,
+                "sample_sd": 0.0013144041520234682
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.4704960835509138,
+                  0.46723237597911227,
+                  0.4815926892950392
+                ],
+                "mean": 0.4731070496083551,
+                "sample_sd": 0.007527782372500531
+              }
+            }
+          },
+          "B_sequence_plus_parent": {
+            "training_minutes": [
+              5.548150444030762,
+              3.6789000749588014,
+              4.035488077004751
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.6804366438356164,
+                  0.7169396723931283,
+                  0.5744186046511628
+                ],
+                "mean": 0.6572649736266358,
+                "sample_sd": 0.07403214445619415
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.6409565471431208,
+                  0.5879952570669702,
+                  0.5617600877979343
+                ],
+                "mean": 0.5969039640026751,
+                "sample_sd": 0.040342825727174236
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582
+                ],
+                "mean": 0.6135862164510584,
+                "sample_sd": 0.0828676870739006
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401
+                ],
+                "mean": 2247,
+                "sample_sd": 1632.3869026673792
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459
+                ],
+                "mean": 1265.6666666666667,
+                "sample_sd": 717.3578837186731
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2340,
+                  3191,
+                  150
+                ],
+                "mean": 1893.6666666666667,
+                "sample_sd": 1568.862751592163
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  839,
+                  398,
+                  344
+                ],
+                "mean": 527,
+                "sample_sd": 271.545576285087
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  993,
+                  1108,
+                  115
+                ],
+                "mean": 738.6666666666666,
+                "sample_sd": 543.163265817317
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  500,
+                  309,
+                  251
+                ],
+                "mean": 353.3333333333333,
+                "sample_sd": 130.28558375097887
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.3744351519128083,
+                  0.4594254053624036,
+                  0.3434117304282667
+                ],
+                "mean": 0.39242409590115956,
+                "sample_sd": 0.06006242396284822
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.22691222913839879,
+                  0.053469371347586545,
+                  0.22903584246895373
+                ],
+                "mean": 0.16980581431831301,
+                "sample_sd": 0.10075591002866903
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404
+                ],
+                "mean": 1623.3333333333333,
+                "sample_sd": 1057.3028579046465
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.6153846153846154,
+                  0.47619047619047616,
+                  0.625
+                ],
+                "mean": 0.5721916971916972,
+                "sample_sd": 0.08327838693574345
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.26857093300844775,
+                  0.27042598576875493,
+                  0.282508056360434
+                ],
+                "mean": 0.27383499171254555,
+                "sample_sd": 0.007568146601098592
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.4648755486438102,
+                  0.4545077570337807,
+                  0.4698170691195909
+                ],
+                "mean": 0.4630667915990606,
+                "sample_sd": 0.007813287443220178
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8
+                ],
+                "mean": 14,
+                "sample_sd": 6.557438524302
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860
+                ],
+                "mean": 3512.6666666666665,
+                "sample_sd": 2303.3387361248742
+              },
+              "mse": {
+                "per_fold": [
+                  0.12492749513831582,
+                  0.08888075540306098,
+                  0.1600238357498014
+                ],
+                "mean": 0.12461069543039273,
+                "sample_sd": 0.035572598188028035
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978
+                ],
+                "mean": 0.4599750397739593,
+                "sample_sd": 0.1549642565603223
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.20844049553155145,
+                  0.12512366686279536,
+                  0.17159443992937287
+                ],
+                "mean": 0.16838620077457322,
+                "sample_sd": 0.04175096506322346
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5420305676855895,
+                  0.7357237715803453,
+                  0.25054466230936817
+                ],
+                "mean": 0.509433000525101,
+                "sample_sd": 0.24422662233432213
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.859799786574521,
+                  0.8617307790029981,
+                  0.8661517353524061
+                ],
+                "mean": 0.8625607669766417,
+                "sample_sd": 0.0032562974904811128
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.7055041113366403,
+                  0.6999708863034575,
+                  0.7166746194956415
+                ],
+                "mean": 0.707383205711913,
+                "sample_sd": 0.008508931918419829
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30371,
+                  30583,
+                  30475
+                ],
+                "mean": 30476.333333333332,
+                "sample_sd": 106.0062891216051
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  3469,
+                  3333,
+                  3615
+                ],
+                "mean": 3472.3333333333335,
+                "sample_sd": 141.02954773143583
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  4191,
+                  4327,
+                  4045
+                ],
+                "mean": 4187.666666666667,
+                "sample_sd": 141.02954773143583
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1327,
+                  1115,
+                  1223
+                ],
+                "mean": 1221.6666666666667,
+                "sample_sd": 106.0062891216051
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.4239195175581792,
+                  0.41488000187077595,
+                  0.41410954504305447
+                ],
+                "mean": 0.4176363548240032,
+                "sample_sd": 0.0054549978358335825
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.021590196050408298,
+                  -0.0021822723537111444,
+                  -0.016833651536677145
+                ],
+                "mean": 0.0008580907200066695,
+                "sample_sd": 0.019391515452999362
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.05823350622506722,
+                  0.057610570686466085,
+                  0.055966361395773
+                ],
+                "mean": 0.057270146102435436,
+                "sample_sd": 0.0011712826696866191
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.08097035191860895,
+                  0.08405064821802054,
+                  0.07741491103541241
+                ],
+                "mean": 0.08081197039068064,
+                "sample_sd": 0.0033207025642857098
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5471279373368146,
+                  0.5648825065274151,
+                  0.5280678851174935
+                ],
+                "mean": 0.5466927763272411,
+                "sample_sd": 0.018411168111153488
+              }
+            }
+          },
+          "C_baseline_imprinting": {
+            "training_minutes": [
+              3.6548326532046,
+              3.6429735819498696,
+              4.067285335063934
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.6785102739726028,
+                  0.7313224131042748,
+                  0.5848837209302326
+                ],
+                "mean": 0.6649054693357034,
+                "sample_sd": 0.07416124778694817
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.6409219509194908,
+                  0.6122779358755455,
+                  0.5710913348437185
+                ],
+                "mean": 0.6080970738795849,
+                "sample_sd": 0.03510254179760242
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582
+                ],
+                "mean": 0.6135862164510584,
+                "sample_sd": 0.0828676870739006
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401
+                ],
+                "mean": 2247,
+                "sample_sd": 1632.3869026673792
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459
+                ],
+                "mean": 1265.6666666666667,
+                "sample_sd": 717.3578837186731
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2315,
+                  3189,
+                  147
+                ],
+                "mean": 1883.6666666666667,
+                "sample_sd": 1566.1983697263042
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  855,
+                  472,
+                  356
+                ],
+                "mean": 561,
+                "sample_sd": 261.1340651849161
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  977,
+                  1034,
+                  103
+                ],
+                "mean": 704.6666666666666,
+                "sample_sd": 521.8374587295677
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  525,
+                  311,
+                  254
+                ],
+                "mean": 363.3333333333333,
+                "sample_sd": 142.8787364632447
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.4426547742507247,
+                  0.46375252166614916,
+                  0.3125469267715958
+                ],
+                "mean": 0.4063180742294899,
+                "sample_sd": 0.08189047446546424
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.24305929965201392,
+                  0.1079578712858823,
+                  -0.07784158752847002
+                ],
+                "mean": 0.09105852780314207,
+                "sample_sd": 0.1611165283449099
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404
+                ],
+                "mean": 1623.3333333333333,
+                "sample_sd": 1057.3028579046465
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.46153846153846156,
+                  0.6666666666666666,
+                  0.75
+                ],
+                "mean": 0.6260683760683761,
+                "sample_sd": 0.14845430506565593
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.2696388328535683,
+                  0.24790111104604326,
+                  0.2886969853583421
+                ],
+                "mean": 0.2687456430859846,
+                "sample_sd": 0.020412598590010735
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.4766766575706511,
+                  0.4086349607730407,
+                  0.4881953625990094
+                ],
+                "mean": 0.45783566031423373,
+                "sample_sd": 0.042996532044917844
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8
+                ],
+                "mean": 14,
+                "sample_sd": 6.557438524302
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6
+                ],
+                "mean": 6,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860
+                ],
+                "mean": 3512.6666666666665,
+                "sample_sd": 2303.3387361248742
+              },
+              "mse": {
+                "per_fold": [
+                  0.12261755955059976,
+                  0.07910634742248918,
+                  0.1736029276672628
+                ],
+                "mean": 0.12510894488011726,
+                "sample_sd": 0.047297528160933903
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978
+                ],
+                "mean": 0.4599750397739593,
+                "sample_sd": 0.1549642565603223
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.20861971490595438,
+                  0.11069194683791053,
+                  0.17064077855672602
+                ],
+                "mean": 0.16331748010019698,
+                "sample_sd": 0.04937291732224963
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5332969432314411,
+                  0.6865869853917662,
+                  0.22440087145969498
+                ],
+                "mean": 0.4814282666943007,
+                "sample_sd": 0.23541828875895188
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8613750698714365,
+                  0.8601554957060826,
+                  0.8701153513898064
+                ],
+                "mean": 0.8638819723224419,
+                "sample_sd": 0.005432596178098814
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.7110361172929839,
+                  0.7107739745875196,
+                  0.7229963648446575
+                ],
+                "mean": 0.7149354855750536,
+                "sample_sd": 0.006982156590112652
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30341,
+                  30283,
+                  30553
+                ],
+                "mean": 30392.333333333332,
+                "sample_sd": 142.13139460841623
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  3561,
+                  3571,
+                  3693
+                ],
+                "mean": 3608.3333333333335,
+                "sample_sd": 73.49376390778562
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  4099,
+                  4089,
+                  3967
+                ],
+                "mean": 4051.6666666666665,
+                "sample_sd": 73.49376390778562
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1357,
+                  1415,
+                  1145
+                ],
+                "mean": 1305.6666666666667,
+                "sample_sd": 142.13139460841623
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.4541513726942922,
+                  0.40365925328216345,
+                  0.4289055036611868
+                ],
+                "mean": 0.4289053765458808,
+                "sample_sd": 0.025246059706304374
+              },
+              "p_spearman": {
+                "per_fold": [
+                  -0.005621350757786302,
+                  0.012473684698733547,
+                  0.004938978532115759
+                ],
+                "mean": 0.003930437491021001,
+                "sample_sd": 0.009089578830554087
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.05619163281414609,
+                  0.056617826514977376,
+                  0.0543904246725068
+                ],
+                "mean": 0.05573329466721009,
+                "sample_sd": 0.0011823219251383588
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.0847721369995442,
+                  0.07931136379296791,
+                  0.0668491411221976
+                ],
+                "mean": 0.07697754730490323,
+                "sample_sd": 0.009186591851977406
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5351174934725849,
+                  0.5338120104438643,
+                  0.5178851174934725
+                ],
+                "mean": 0.5289382071366405,
+                "sample_sd": 0.009594486149841501
+              }
+            }
+          }
+        }
+      }
+    },
+    "legacy_all": {
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "results": {
+        "legacy": {
+          "A_sequence_only": {
+            "training_minutes": [
+              1.1443741997083028,
+              1.108176310857137,
+              1.1965183337529501,
+              1.1176285028457642,
+              1.0983300884564717
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.6226455479452054,
+                  0.7271274470635237,
+                  0.5453488372093023,
+                  0.5244845360824743,
+                  0.5497287522603979
+                ],
+                "mean": 0.5938670241121807,
+                "sample_sd": 0.08322060277776125
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.5946806384156467,
+                  0.6162764181369759,
+                  0.5416170901721731,
+                  0.5227671451355662,
+                  0.5347455916004846
+                ],
+                "mean": 0.5620173766921693,
+                "sample_sd": 0.04096167377670727
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582,
+                  0.5103092783505154,
+                  0.5840867992766727
+                ],
+                "mean": 0.5870309453960727,
+                "sample_sd": 0.07373014406433238
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401,
+                  380,
+                  460
+                ],
+                "mean": 1516.2,
+                "sample_sd": 1527.914330059117
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459,
+                  396,
+                  646
+                ],
+                "mean": 967.8,
+                "sample_sd": 656.8654352300781
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2057,
+                  3131,
+                  195,
+                  167,
+                  205
+                ],
+                "mean": 1151,
+                "sample_sd": 1370.9799415016982
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  852,
+                  509,
+                  274,
+                  240,
+                  403
+                ],
+                "mean": 455.6,
+                "sample_sd": 246.07580132959032
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  980,
+                  997,
+                  185,
+                  156,
+                  243
+                ],
+                "mean": 512.2,
+                "sample_sd": 435.9686915364451
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  783,
+                  369,
+                  206,
+                  213,
+                  255
+                ],
+                "mean": 365.2,
+                "sample_sd": 242.49989690719457
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.48974496678375473,
+                  0.4152747801575803,
+                  0.4291935500084217,
+                  0.3700940058106736,
+                  0.18888410653624726
+                ],
+                "mean": 0.3786382818593355,
+                "sample_sd": 0.11437046743567426
+              },
+              "p_spearman": {
+                "per_fold": [
+                  null,
+                  -0.03293727984070221,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404,
+                  360,
+                  492
+                ],
+                "mean": 1144.4,
+                "sample_sd": 995.592687799584
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.3076923076923077,
+                  0.23809523809523808,
+                  0.375,
+                  0.0,
+                  0.16666666666666666
+                ],
+                "mean": 0.2174908424908425,
+                "sample_sd": 0.14427001036038412
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.3264013204952111,
+                  0.2672845714191531,
+                  0.2762539725168271,
+                  0.36347054052253336,
+                  0.2917940138877917
+                ],
+                "mean": 0.3050408837683033,
+                "sample_sd": 0.03968626333134532
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.5785564757067687,
+                  0.4573626520891291,
+                  0.5259236940076415,
+                  0.6634601123445165,
+                  0.5835880277755834
+                ],
+                "mean": 0.5617781923847278,
+                "sample_sd": 0.07629636732311385
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8,
+                  6,
+                  6
+                ],
+                "mean": 10.8,
+                "sample_sd": 6.3796551630946325
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6,
+                  5,
+                  5
+                ],
+                "mean": 5.6,
+                "sample_sd": 0.5477225575051661
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6,
+                  5,
+                  5
+                ],
+                "mean": 5.6,
+                "sample_sd": 0.5477225575051661
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860,
+                  776,
+                  1106
+                ],
+                "mean": 2484,
+                "sample_sd": 2156.464235734041
+              },
+              "mse": {
+                "per_fold": [
+                  0.1333643021272917,
+                  0.08005629542782129,
+                  0.1549047092806913,
+                  0.1865927392342719,
+                  0.1773792380798441
+                ],
+                "mean": 0.14645945682998407,
+                "sample_sd": 0.0424820504417066
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978,
+                  0.7543568600952556,
+                  0.6408632161849378
+                ],
+                "mean": 0.5550290391204142,
+                "sample_sd": 0.17480897872018528
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.019168153633235967,
+                  0.018622210239630625,
+                  0.016472411710162494,
+                  0.02398928577445217,
+                  0.018602892567839802
+                ],
+                "mean": 0.019370990785064213,
+                "sample_sd": 0.002780386634496584
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.5349344978165939,
+                  0.6620185922974767,
+                  0.40305010893246185,
+                  0.3939393939393939,
+                  0.3761609907120743
+                ],
+                "mean": 0.4740207167396001,
+                "sample_sd": 0.12255617217372067
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8830479191015803,
+                  0.8841912698815997,
+                  0.8829462879211342,
+                  0.884115046496265,
+                  0.8822602774531226
+                ],
+                "mean": 0.8833121601707403,
+                "sample_sd": 0.0008257728853515494
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.747063355093855,
+                  0.7469316742027032,
+                  0.7468517587736878,
+                  0.7447063400397387,
+                  0.7474158701070333
+                ],
+                "mean": 0.7465937996434036,
+                "sample_sd": 0.0010769735435941263
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30738,
+                  30800,
+                  30737,
+                  30841,
+                  30690
+                ],
+                "mean": 30761.2,
+                "sample_sd": 59.30177063123832
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  4017,
+                  4000,
+                  4014,
+                  3956,
+                  4034
+                ],
+                "mean": 4004.2,
+                "sample_sd": 29.53303235362058
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3643,
+                  3660,
+                  3646,
+                  3704,
+                  3626
+                ],
+                "mean": 3655.8,
+                "sample_sd": 29.53303235362058
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  960,
+                  898,
+                  961,
+                  857,
+                  1008
+                ],
+                "mean": 936.8,
+                "sample_sd": 59.30177063123832
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.41552901833562356,
+                  0.4498602710064912,
+                  0.3947585104805459,
+                  0.4422103528873413,
+                  0.40986179430044173
+                ],
+                "mean": 0.4224439894020887,
+                "sample_sd": 0.02299443315230979
+              },
+              "p_spearman": {
+                "per_fold": [
+                  null,
+                  null,
+                  -0.001784672727869938,
+                  -0.047577258953102726,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.0493304788096168,
+                  0.049060263682250985,
+                  0.04994356979451992,
+                  0.04957259739635203,
+                  0.05008709773068844
+                ],
+                "mean": 0.04959880148268563,
+                "sample_sd": 0.00042426556782841016
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.02266146296920076,
+                  0.02325403898883592,
+                  0.023505039191769567,
+                  0.02195490785353891,
+                  0.023453830032927385
+                ],
+                "mean": 0.02296585580725451,
+                "sample_sd": 0.0006569927469509681
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.4755874673629243,
+                  0.47780678851174935,
+                  0.4759791122715405,
+                  0.4835509138381201,
+                  0.47336814621409923
+                ],
+                "mean": 0.4772584856396867,
+                "sample_sd": 0.003855487252430878
+              }
+            }
+          },
+          "B_sequence_plus_parent": {
+            "training_minutes": [
+              1.2458522319793701,
+              1.1447709361712137,
+              1.2492284774780273,
+              1.1523845076560975,
+              1.108566117286682
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.681292808219178,
+                  0.7135437475029964,
+                  0.6255813953488372,
+                  0.5322164948453608,
+                  0.5714285714285714
+                ],
+                "mean": 0.6248126034689888,
+                "sample_sd": 0.07497952170475057
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.6579348360907804,
+                  0.6086427622841966,
+                  0.6152049071221728,
+                  0.5315656565656566,
+                  0.5642751379728093
+                ],
+                "mean": 0.5955246600071231,
+                "sample_sd": 0.0487896340456989
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582,
+                  0.5103092783505154,
+                  0.5840867992766727
+                ],
+                "mean": 0.5870309453960727,
+                "sample_sd": 0.07373014406433238
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401,
+                  380,
+                  460
+                ],
+                "mean": 1516.2,
+                "sample_sd": 1527.914330059117
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459,
+                  396,
+                  646
+                ],
+                "mean": 967.8,
+                "sample_sd": 656.8654352300781
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2176,
+                  3052,
+                  185,
+                  190,
+                  240
+                ],
+                "mean": 1168.6,
+                "sample_sd": 1355.4957764596686
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  1007,
+                  520,
+                  353,
+                  223,
+                  392
+                ],
+                "mean": 499,
+                "sample_sd": 303.0866212817715
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  825,
+                  986,
+                  106,
+                  173,
+                  254
+                ],
+                "mean": 468.8,
+                "sample_sd": 406.0895221499811
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  664,
+                  448,
+                  216,
+                  190,
+                  220
+                ],
+                "mean": 347.6,
+                "sample_sd": 205.32121176342204
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.5339479464069616,
+                  0.428938724750198,
+                  0.45072746235604355,
+                  0.3267443874938995,
+                  0.2562502860931637
+                ],
+                "mean": 0.39932176142005327,
+                "sample_sd": 0.10883570478935026
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.1899073015859463,
+                  0.12072774509221369,
+                  0.10670188669540341,
+                  -0.07789565269602242,
+                  0.3148012742541242
+                ],
+                "mean": 0.13084851098633304,
+                "sample_sd": 0.1428164688501661
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404,
+                  360,
+                  492
+                ],
+                "mean": 1144.4,
+                "sample_sd": 995.592687799584
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.46153846153846156,
+                  0.6666666666666666,
+                  1.0,
+                  0.6666666666666666,
+                  0.5
+                ],
+                "mean": 0.658974358974359,
+                "sample_sd": 0.21252682856514973
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.2890242172625179,
+                  0.24646702717432317,
+                  0.24501200944615442,
+                  0.34772152643924753,
+                  0.26451667311794835
+                ],
+                "mean": 0.27854829068803827,
+                "sample_sd": 0.042560126590773545
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.544046972894405,
+                  0.4173721290371112,
+                  0.4198755033222505,
+                  0.6152012292267037,
+                  0.503163677614053
+                ],
+                "mean": 0.4999319024189047,
+                "sample_sd": 0.08436341732923902
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8,
+                  6,
+                  6
+                ],
+                "mean": 10.8,
+                "sample_sd": 6.3796551630946325
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6,
+                  5,
+                  5
+                ],
+                "mean": 5.6,
+                "sample_sd": 0.5477225575051661
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6,
+                  5,
+                  5
+                ],
+                "mean": 5.6,
+                "sample_sd": 0.5477225575051661
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860,
+                  776,
+                  1106
+                ],
+                "mean": 2484,
+                "sample_sd": 2156.464235734041
+              },
+              "mse": {
+                "per_fold": [
+                  0.12062630882601902,
+                  0.08373061406978063,
+                  0.13181897596101166,
+                  0.19606737614019168,
+                  0.16889467376282125
+                ],
+                "mean": 0.14022758975196484,
+                "sample_sd": 0.04355085162951716
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978,
+                  0.7543568600952556,
+                  0.6408632161849378
+                ],
+                "mean": 0.5550290391204142,
+                "sample_sd": 0.17480897872018528
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.17935418430840389,
+                  0.11697439220501389,
+                  0.11825024779279565,
+                  0.17615416109293086,
+                  0.13982448760743438
+                ],
+                "mean": 0.14611149460131573,
+                "sample_sd": 0.030300101054316308
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.45032751091703055,
+                  0.6547144754316069,
+                  0.23093681917211328,
+                  0.43686868686868685,
+                  0.3931888544891641
+                ],
+                "mean": 0.43320726937572035,
+                "sample_sd": 0.15156414445605038
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8749936480512222,
+                  0.873342141368972,
+                  0.8750444636414452,
+                  0.8777885055134915,
+                  0.875222318207226
+                ],
+                "mean": 0.8752782153564713,
+                "sample_sd": 0.001595985750585833
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.741073033904998,
+                  0.7388597257703124,
+                  0.745213105339606,
+                  0.7411746497254523,
+                  0.7403734938429207
+                ],
+                "mean": 0.7413388017166579,
+                "sample_sd": 0.0023550713262854694
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30441,
+                  30400,
+                  30360,
+                  30584,
+                  30467
+                ],
+                "mean": 30450.4,
+                "sample_sd": 85.03705074848257
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  3997,
+                  3973,
+                  4080,
+                  3964,
+                  3980
+                ],
+                "mean": 3998.8,
+                "sample_sd": 46.97552554256312
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3663,
+                  3687,
+                  3580,
+                  3696,
+                  3680
+                ],
+                "mean": 3661.2,
+                "sample_sd": 46.97552554256312
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1257,
+                  1298,
+                  1338,
+                  1114,
+                  1231
+                ],
+                "mean": 1247.6,
+                "sample_sd": 85.03705074848257
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.4136612141895709,
+                  0.3854631601138913,
+                  0.41421863730536823,
+                  0.4155847573034867,
+                  0.3756321976785282
+                ],
+                "mean": 0.40091199331816907,
+                "sample_sd": 0.018925075461899008
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.01894941385785079,
+                  0.02129957760871157,
+                  -0.03972356234230138,
+                  -0.01901234318424916,
+                  0.029568009868923297
+                ],
+                "mean": 0.002216219161787024,
+                "sample_sd": 0.030007882135896353
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.05177661984010331,
+                  0.05225964826017451,
+                  0.05147330787857268,
+                  0.05079184308574984,
+                  0.051909642800834044
+                ],
+                "mean": 0.05164221237308688,
+                "sample_sd": 0.0005528264032794778
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.09387275153291592,
+                  0.09363389299334196,
+                  0.09082860481594668,
+                  0.08470569685485095,
+                  0.08626374286577261
+                ],
+                "mean": 0.08986093781256563,
+                "sample_sd": 0.004206618011232494
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.47819843342036555,
+                  0.48133159268929504,
+                  0.46736292428198434,
+                  0.4825065274151436,
+                  0.4804177545691906
+                ],
+                "mean": 0.47796344647519584,
+                "sample_sd": 0.0061325751361048465
+              }
+            }
+          },
+          "C_baseline_imprinting": {
+            "training_minutes": [
+              1.1704832752545675,
+              1.172002633412679,
+              1.292486802736918,
+              1.1677929560343425,
+              1.172036103407542
+            ],
+            "dmr": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.6491866438356164,
+                  0.7181382341190571,
+                  0.6267441860465116,
+                  0.5270618556701031,
+                  0.5641952983725136
+                ],
+                "mean": 0.6170652436087604,
+                "sample_sd": 0.07456047317389736
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.6260048280952089,
+                  0.6087129576930373,
+                  0.6115674865124769,
+                  0.5256113769271664,
+                  0.5480683806703459
+                ],
+                "mean": 0.5839930059796471,
+                "sample_sd": 0.04425893836636985
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.6078767123287672,
+                  0.6991610067918498,
+                  0.5337209302325582,
+                  0.5103092783505154,
+                  0.5840867992766727
+                ],
+                "mean": 0.5870309453960727,
+                "sample_sd": 0.07373014406433238
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  2840,
+                  3500,
+                  401,
+                  380,
+                  460
+                ],
+                "mean": 1516.2,
+                "sample_sd": 1527.914330059117
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  1832,
+                  1506,
+                  459,
+                  396,
+                  646
+                ],
+                "mean": 967.8,
+                "sample_sd": 656.8654352300781
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  2083,
+                  3092,
+                  155,
+                  173,
+                  208
+                ],
+                "mean": 1142.2,
+                "sample_sd": 1366.8821090350111
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  950,
+                  503,
+                  384,
+                  236,
+                  416
+                ],
+                "mean": 497.8,
+                "sample_sd": 270.5054528101051
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  882,
+                  1003,
+                  75,
+                  160,
+                  230
+                ],
+                "mean": 470,
+                "sample_sd": 436.9090294329015
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  757,
+                  408,
+                  246,
+                  207,
+                  252
+                ],
+                "mean": 374,
+                "sample_sd": 227.4873622863477
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.5083588470989873,
+                  0.40116964574292874,
+                  0.38422587472263153,
+                  0.3141817419768257,
+                  0.23902836712631448
+                ],
+                "mean": 0.36939289533353753,
+                "sample_sd": 0.10072797099600182
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.15370101064582567,
+                  0.13789818676811988,
+                  0.4290840992241135,
+                  0.5341019417473698,
+                  0.023848948453636668
+                ],
+                "mean": 0.2557268373678131,
+                "sample_sd": 0.2154098735924074
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  2180,
+                  2286,
+                  404,
+                  360,
+                  492
+                ],
+                "mean": 1144.4,
+                "sample_sd": 995.592687799584
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  0.5384615384615384,
+                  0.5238095238095238,
+                  0.75,
+                  0.8333333333333334,
+                  0.3333333333333333
+                ],
+                "mean": 0.5957875457875458,
+                "sample_sd": 0.19846838703792835
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  0.28855756127724447,
+                  0.2677101126068748,
+                  0.25391918931633306,
+                  0.32561851825731253,
+                  0.29449473945729204
+                ],
+                "mean": 0.28606002418301135,
+                "sample_sd": 0.02744088686386106
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  0.5361704946448135,
+                  0.4334478592793524,
+                  0.43017498680219995,
+                  0.5177157057798839,
+                  0.5889894789145841
+                ],
+                "mean": 0.5012997050841668,
+                "sample_sd": 0.06862498088827398
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  13,
+                  21,
+                  8,
+                  6,
+                  6
+                ],
+                "mean": 10.8,
+                "sample_sd": 6.3796551630946325
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  6,
+                  6,
+                  6,
+                  5,
+                  5
+                ],
+                "mean": 5.6,
+                "sample_sd": 0.5477225575051661
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  6,
+                  6,
+                  6,
+                  5,
+                  5
+                ],
+                "mean": 5.6,
+                "sample_sd": 0.5477225575051661
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  4672,
+                  5006,
+                  860,
+                  776,
+                  1106
+                ],
+                "mean": 2484,
+                "sample_sd": 2156.464235734041
+              },
+              "mse": {
+                "per_fold": [
+                  0.12573594196128218,
+                  0.08552999777468641,
+                  0.12936906023345449,
+                  0.1670615438336267,
+                  0.17370286270433508
+                ],
+                "mean": 0.13627988130147697,
+                "sample_sd": 0.03564573981539924
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.4440965061458931,
+                  0.31356138326400684,
+                  0.622267229911978,
+                  0.7543568600952556,
+                  0.6408632161849378
+                ],
+                "mean": 0.5550290391204142,
+                "sample_sd": 0.17480897872018528
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.13937037532642,
+                  0.10711924365602205,
+                  0.1310432488661866,
+                  0.17660063179689892,
+                  0.11259672819732758
+                ],
+                "mean": 0.13334604556857102,
+                "sample_sd": 0.027526959337167707
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.4814410480349345,
+                  0.6660026560424966,
+                  0.16339869281045752,
+                  0.40404040404040403,
+                  0.3560371517027864
+                ],
+                "mean": 0.4141839905262158,
+                "sample_sd": 0.18324393908767225
+              }
+            },
+            "test_chr19": {
+              "methylation_accuracy": {
+                "per_fold": [
+                  0.8723766451547335,
+                  0.8688957772244524,
+                  0.8715635957111642,
+                  0.8743584531734336,
+                  0.870521876111591
+                ],
+                "mean": 0.871543269475075,
+                "sample_sd": 0.0020416076419637755
+              },
+              "methylation_balanced_accuracy": {
+                "per_fold": [
+                  0.7403888311474791,
+                  0.7376338080978662,
+                  0.7384980594438341,
+                  0.7391441784056353,
+                  0.7409203486493865
+                ],
+                "mean": 0.7393170451488402,
+                "sample_sd": 0.0013465896560779806
+              },
+              "methylation_majority_class_accuracy": {
+                "per_fold": [
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019,
+                  0.8053762894456019
+                ],
+                "mean": 0.8053762894456019,
+                "sample_sd": 0.0
+              },
+              "methylation_n_positive": {
+                "per_fold": [
+                  31698,
+                  31698,
+                  31698,
+                  31698,
+                  31698
+                ],
+                "mean": 31698,
+                "sample_sd": 0.0
+              },
+              "methylation_n_negative": {
+                "per_fold": [
+                  7660,
+                  7660,
+                  7660,
+                  7660,
+                  7660
+                ],
+                "mean": 7660,
+                "sample_sd": 0.0
+              },
+              "methylation_tp": {
+                "per_fold": [
+                  30319,
+                  30194,
+                  30315,
+                  30447,
+                  30212
+                ],
+                "mean": 30297.4,
+                "sample_sd": 101.41646809073958
+              },
+              "methylation_tn": {
+                "per_fold": [
+                  4016,
+                  4004,
+                  3988,
+                  3966,
+                  4050
+                ],
+                "mean": 4004.8,
+                "sample_sd": 31.45155004129367
+              },
+              "methylation_fp": {
+                "per_fold": [
+                  3644,
+                  3656,
+                  3672,
+                  3694,
+                  3610
+                ],
+                "mean": 3655.2,
+                "sample_sd": 31.45155004129367
+              },
+              "methylation_fn": {
+                "per_fold": [
+                  1379,
+                  1504,
+                  1383,
+                  1251,
+                  1486
+                ],
+                "mean": 1400.6,
+                "sample_sd": 101.41646809073958
+              },
+              "g_spearman": {
+                "per_fold": [
+                  0.39877741204582345,
+                  0.36843986018590513,
+                  0.39066748391116224,
+                  0.43436919698686194,
+                  0.4163031524960478
+                ],
+                "mean": 0.4017114211251601,
+                "sample_sd": 0.02508496897761794
+              },
+              "p_spearman": {
+                "per_fold": [
+                  0.013302884676054626,
+                  0.08662457963085979,
+                  0.06195405639821508,
+                  0.014047485328125907,
+                  0.040788647383506585
+                ],
+                "mean": 0.043343530683352394,
+                "sample_sd": 0.03157066272683862
+              },
+              "gp_n_strains": {
+                "per_fold": [
+                  970,
+                  970,
+                  970,
+                  970,
+                  970
+                ],
+                "mean": 970,
+                "sample_sd": 0.0
+              },
+              "imprinting_direction_accuracy": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_difference_mae": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "dmr_n_loci": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "imprinting_auroc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "imprinting_auprc": {
+                "per_fold": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "mean": null,
+                "sample_sd": null
+              },
+              "classification_n_regions": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_positive": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "classification_n_negative": {
+                "per_fold": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "mean": 0,
+                "sample_sd": 0.0
+              },
+              "n_unique_examples": {
+                "per_fold": [
+                  39358,
+                  39358,
+                  39358,
+                  39358,
+                  39358
+                ],
+                "mean": 39358,
+                "sample_sd": 0.0
+              },
+              "mse": {
+                "per_fold": [
+                  0.051969677419103036,
+                  0.0539739445954082,
+                  0.052698884608772534,
+                  0.05235074162123415,
+                  0.053353008146052115
+                ],
+                "mean": 0.052869251278114,
+                "sample_sd": 0.0008002309395836617
+              },
+              "mean_abs_obs_diff": {
+                "per_fold": [
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623,
+                  0.11548749501409623
+                ],
+                "mean": 0.11548749501409623,
+                "sample_sd": 0.0
+              },
+              "mean_abs_pred_diff": {
+                "per_fold": [
+                  0.08469596951967094,
+                  0.09739468634473386,
+                  0.09400668764986006,
+                  0.08819307746616777,
+                  0.0971695096474778
+                ],
+                "mean": 0.09229198612558208,
+                "sample_sd": 0.005640667226180744
+              },
+              "false_positive_rate": {
+                "per_fold": [
+                  0.47571801566579636,
+                  0.47728459530026107,
+                  0.4793733681462141,
+                  0.48224543080939947,
+                  0.47127937336814624
+                ],
+                "mean": 0.47718015665796343,
+                "sample_sd": 0.004105946480586631
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -39,6 +39,26 @@ class MonitoringTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             methylation_accuracy([0], [])
 
+    def test_f1_macro_and_mcc(self):
+        out = methylation_accuracy([1, 1, 0, 0], [1, 0, 1, 0])
+        for key in ('methylation_precision', 'methylation_recall', 'methylation_f1',
+                    'methylation_f1_low', 'methylation_macro_f1'):
+            self.assertEqual(out[key], .5)
+        self.assertEqual(out['methylation_mcc'], 0)
+        skewed = methylation_accuracy([1] * 9 + [0], [1] * 10)
+        self.assertAlmostEqual(skewed['methylation_f1'], 18 / 19)
+        self.assertAlmostEqual(skewed['methylation_macro_f1'], 9 / 19)
+        self.assertEqual(skewed['methylation_f1_low'], 0)
+        self.assertIsNone(skewed['methylation_mcc'])
+        self.assertIsNone(methylation_accuracy([], [])['methylation_f1'])
+        self.assertIsNone(methylation_accuracy([1], [1])['methylation_macro_f1'])
+        records, predictions = synthetic()
+        out = diagnostics(records, predictions)
+        self.assertEqual(out['imprinting_f1'], 1)
+        self.assertEqual(out['imprinting_macro_f1'], 1)
+        self.assertEqual(out['imprinting_mcc'], 1)
+        self.assertAlmostEqual(out['classification_positive_fraction'], 1 / 3)
+
     def test_spearman_and_ties(self):
         self.assertAlmostEqual(spearman([1,2,3],[3,2,1]),-1)
         self.assertAlmostEqual(spearman([1,1,2],[4,4,5]),1)

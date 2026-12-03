@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=cnn-dmr-folds
 #SBATCH --partition=gpuA100x4
-#SBATCH --array=0-9%2
+#SBATCH --array=0-4%2
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
@@ -21,9 +21,7 @@ cd "${SLURM_SUBMIT_DIR}"
 export DEVICE=cuda PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 CV_OUT="${CV_OUT:-$IMPRINT_BASE/runs/cnn_cv_$SLURM_ARRAY_JOB_ID}"
-fold=$((SLURM_ARRAY_TASK_ID % 5))
-architecture=legacy
-if (( SLURM_ARRAY_TASK_ID >= 5 )); then architecture=context; fi
+fold=$SLURM_ARRAY_TASK_ID
 srun --unbuffered "$PYTHON_BIN" -m models.cnn.cross_validate run \
-    --out "$CV_OUT" --folds 5 --fold "$fold" --architecture "$architecture"
-echo "Completed $architecture fold $fold in $CV_OUT"
+    --out "$CV_OUT" --folds 5 --fold "$fold"
+echo "Completed CNN fold $fold in $CV_OUT"

@@ -2,3 +2,4 @@ dependencies
 data
 genetic_data/*
 */__pycache__
+runs

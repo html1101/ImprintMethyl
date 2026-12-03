@@ -36,17 +36,24 @@ def pooled_embedding(encoder, ids, mask):
     return ((h * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True).clamp_min(1)).float()
 
 
+def regression_head(inputs, width=256, dropout=0.0):
+    if width < 1 or not 0 <= dropout < 1:
+        raise ValueError("Require HEAD_WIDTH>=1 and 0<=HEAD_DROPOUT<1")
+    layers = [nn.Linear(inputs, width), nn.GELU()]
+    if dropout:
+        layers.append(nn.Dropout(dropout))
+    return nn.Sequential(*layers, nn.Linear(width, 1))
+
+
 class SequenceMethylationModel(nn.Module):
     """Shared A (sequence only) / B (sequence plus parent embedding) controls."""
 
-    def __init__(self, encoder, use_parent):
+    def __init__(self, encoder, use_parent, head_width=256, dropout=0.0):
         super().__init__()
         self.b = encoder
         self.use = use_parent
         self.pe = nn.Embedding(2, 32)
-        self.head = nn.Sequential(
-            nn.Linear(encoder.config.hidden_size + (32 if use_parent else 0), 256),
-            nn.GELU(), nn.Linear(256, 1))
+        self.head = regression_head(encoder.config.hidden_size + (32 if use_parent else 0), head_width, dropout)
 
     def head_parameters(self):
         return chain(self.head.parameters(), self.pe.parameters())
@@ -65,15 +72,13 @@ class BaselineImprintingModel(nn.Module):
     maternal/paternal probabilities. ``forward`` selects by parent index.
     """
 
-    def __init__(self, encoder):
+    def __init__(self, encoder, head_width=256, dropout=0.0):
         super().__init__()
         self.b = encoder
         hidden_size = encoder.config.hidden_size
 
         def head():
-            return nn.Sequential(
-                nn.Linear(hidden_size, 256), nn.GELU(), nn.Linear(256, 1)
-            )
+            return regression_head(hidden_size, head_width, dropout)
 
         self.baseline_head = head()
         self.imprinting_head = head()

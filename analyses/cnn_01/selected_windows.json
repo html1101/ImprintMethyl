@@ -1,0 +1,38 @@
+[
+  {
+    "locus": "Impact",
+    "fold": 0,
+    "pos": 13132114,
+    "chrom": "chr18"
+  },
+  {
+    "locus": "H19 ICR",
+    "fold": 0,
+    "pos": 149766863,
+    "chrom": "chr7"
+  },
+  {
+    "locus": "Kcnq1ot1",
+    "fold": 0,
+    "pos": 150481526,
+    "chrom": "chr7"
+  },
+  {
+    "locus": "Snurf/Snrpn",
+    "fold": 1,
+    "pos": 67149635,
+    "chrom": "chr7"
+  },
+  {
+    "locus": "Plagl1",
+    "fold": 2,
+    "pos": 12811021,
+    "chrom": "chr10"
+  },
+  {
+    "locus": "Airn/Igf2r",
+    "fold": 4,
+    "pos": 12935223,
+    "chrom": "chr17"
+  }
+]
