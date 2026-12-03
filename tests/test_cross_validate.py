@@ -36,17 +36,23 @@ class CrossValidationTests(unittest.TestCase):
                             'methylation_accuracy': .6 + fold*.2, 'p_spearman': None})
                             for split in ('dmr', 'test_chr19')}
                     (path/'metrics.json').write_text(json.dumps(run))
-            result = summarize(tmp, folds=2)
+            result = summarize(Path(tmp)/'context', folds=2)
+            self.assertEqual(set(summarize(tmp, folds=2)['architectures']), {'legacy'})
             metric = result['architectures']['context'][CONDITIONS[2]]['dmr']['methylation_accuracy']
             self.assertAlmostEqual(metric['mean'], .7)
             self.assertAlmostEqual(metric['std'], 2**.5*.1)
             self.assertEqual(metric['per_fold'], [.6, .8])
             last = Path(tmp)/'context/fold_1/metrics.json'
             run = json.loads(last.read_text())
+            run['config']['loss_config'] = {'low_methylation_weight': 2}
+            last.write_text(json.dumps(run))
+            with self.assertRaises(ValueError):
+                summarize(Path(tmp)/'context', folds=2)
+            del run['config']['loss_config']
             run['config']['epochs'] = 2
             last.write_text(json.dumps(run))
             with self.assertRaises(ValueError):
-                summarize(tmp, folds=2)
+                summarize(Path(tmp)/'context', folds=2)
             last.unlink()
             with self.assertRaises(FileNotFoundError):
-                summarize(tmp, folds=2)
+                summarize(Path(tmp)/'context', folds=2)

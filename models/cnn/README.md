@@ -86,7 +86,8 @@ import torch
 from models.cnn.model import CNNImprintingModel, encode_sequences
 
 checkpoint = torch.load("/path/to/C_baseline_imprinting.pt", map_location="cpu", weights_only=True)
-model = CNNImprintingModel()
+settings = checkpoint["config"]["encoder_config"]
+model = CNNImprintingModel(hidden_size=settings["hidden_size"])
 model.load_state_dict(checkpoint["model_state_dict"])
 model.eval()
 # sequences is a list of equal-length DNA strings (WIN bases).
@@ -120,77 +121,176 @@ for the same-strain reciprocal G/P targets, classification labels, and null
 values when a batch or evaluation split cannot support a metric. Training-step
 values are not held-out validation scores.
 
-## Context encoder and DMR-fold comparison
+## DMR-fold runs
 
-`CNN_ARCH=context` selects a new encoder; `CNN_ARCH=legacy` (default) preserves
-existing runs. `HIDDEN_SIZE` controls convolution width for both (default 64).
-The context encoder uses a kernel-7 stem and seven residual kernel-3 convolutions
-with dilations 1, 2, 4, 8, 16, 32, 64. Each position sees up to 261 bases.
-It concatenates the feature at the central CpG with masked means in eight ordered
-bins across the whole window, then projects to 64 features for the unchanged
-A/B/C heads. This preserves coarse position relative to the CpG and provides
-both local and window-wide context; it does not retain exact position within
-each bin. Padding is masked between convolutions and during pooling.
+The legacy CNN is the supported encoder. The context experiment was retired
+following the [completed-fold review](FOLD_REVIEW.md). Saved experiment outputs
+are retained; loading old context checkpoints requires the historical code.
+There is no architecture selector or `CNN_ARCH` setting. New folds are written
+to `OUT/fold_N`; the summarizer also reads historical `OUT/legacy/fold_N` runs.
+`HIDDEN_SIZE` still defaults to 64, but the reviewed runs used **32**. Set it
+explicitly to reproduce those experiments. This controls the first convolution's
+width; the second convolution remains 64. `HEAD_WIDTH` separately controls each
+head's hidden layer (default 256).
 
-Run a single new-encoder experiment using a fresh output directory:
-
-```bash
-CNN_ARCH=context OUT="$IMPRINT_BASE/runs/cnn_context_trial" python -m models.cnn.finetune
-```
-
-For the five-fold comparison, activate the existing Delta environment as above,
-then submit from the repository root:
+Local execution, from the repository root in the existing Python environment:
 
 ```bash
-export CV_OUT="$IMPRINT_BASE/runs/cnn_context_cv_01"  # use a new experiment name
-export HIDDEN_SIZE=64  # set this to the width you want to compare, for both encoders
-sbatch --account=YOUR_DELTA_GPU_ACCOUNT models/cnn/cross_validate_delta.slurm
-```
-
-The array has ten jobs, at most two running simultaneously: tasks 0–4 use the
-legacy encoder and tasks 5–9 use the context encoder. Each task trains fresh
-A/B/C models on one fold, with matching seeds, MSE objective, batch construction,
-width setting, and training budget. Context has more parameters and compute;
-this compares architectures rather than equal parameter counts. Thirty model
-fits plus ten data-preparation passes cost substantially more than one A/B/C
-run. Existing fold directories are rejected to prevent overwriting results.
-A failed job must use a fresh destination or have its incomplete directory moved
-aside explicitly before retrying.
-
-After all jobs complete, aggregate results with:
-
-```bash
+export IMPRINT_BASE="$PWD/genetic_data"
+export CV_OUT="$IMPRINT_BASE/runs/cnn_legacy_cv_02"  # fresh destination
+export HIDDEN_SIZE=32
+export DEVICE=cpu  # cuda for an available CUDA GPU
+for fold in 0 1 2 3 4; do
+    python -u -m models.cnn.cross_validate run --out "$CV_OUT" --fold "$fold" --folds 5 || break
+done
 python -m models.cnn.cross_validate summarize --out "$CV_OUT" --folds 5
 ```
 
-`cross_validation.json` contains per-fold values, equal-fold means and sample
-standard deviations for each architecture/condition/split. It includes accuracy,
-balanced accuracy, DMR direction/MAE, G/P correlations, sensitivity, and false
-positive rate `FP/(FP+TN)`, plus per-fold confusion counts. Comparing raw FP and
-TN counts alone is less useful than comparing this rate across architectures
-on the same fold. Thresholds remain fixed at 0.5; no threshold is tuned on test
-folds. Missing runs or inconsistent recorded settings fail aggregation.
-
-Each non-chr19 DMR group is tested once across the folds; nearby loci remain in
-the same group, with the existing exclusion buffers. Chr19 and any chr19 DMRs
-remain held out in every run. Consequently, fold standard deviations are
-**not confidence intervals**, and chr19 predictions are repeated measurements
-on the same sites. DMR detection AUROC still lacks labeled held-out negatives.
-Cross-validation does not add early stopping or an inner validation split;
-use separate group-held-out validation for subsequent hyperparameter tuning.
-
-For local sequential execution, repeat for folds 0 through 4 and both
-`legacy` and `context`:
+On Delta, activate the environment described above and submit:
 
 ```bash
-python -m models.cnn.cross_validate run --out "$CV_OUT" --architecture context --fold 0 --folds 5
+export CV_OUT="$IMPRINT_BASE/runs/cnn_legacy_cv_02"
+export HIDDEN_SIZE=32
+sbatch --account=YOUR_DELTA_GPU_ACCOUNT models/cnn/cross_validate_delta.slurm
 ```
 
-New checkpoints record `config.encoder_config`. Restore them without relying
-on the current environment's width/architecture settings:
+The array has five jobs, at most two simultaneously. Each trains fresh A/B/C
+models for one fold: 15 fits and five data-preparation passes. Existing fold
+directories are rejected to prevent overwriting results. A failed job needs a
+fresh destination or its incomplete directory explicitly moved aside.
 
-```python
-settings = checkpoint['config']['encoder_config']
-model = CNNImprintingModel(architecture=settings['architecture'], hidden_size=settings['hidden_size'])
-model.load_state_dict(checkpoint['model_state_dict'])
+`cross_validation.json` contains per-fold values, equal-fold means and sample
+standard deviations, accuracy, balanced accuracy, DMR direction/MAE, G/P
+correlations, sensitivity, false-positive rate `FP/(FP+TN)` and confusion counts.
+The default summary requires all five legacy folds. Archived context metrics
+can still be summarized by pointing `--out` at their `context/` directory,
+provided all requested folds are complete; this does not enable context training. The
+historical partial comparison is recorded in `fold_review.json`.
+
+Each non-chr19 DMR group is tested once; nearby loci stay together, with the
+existing exclusion buffers. Chr19 and any chr19 DMRs remain held out every run.
+Fold standard deviations are **not confidence intervals**; chr19 predictions
+repeat the same sites. The DMR-only split lacks negatives; the new mixed
+`imprinting_detection` split adds empirical chr19 controls.
+New runs use an inner group-held-out validation split for checkpoint and threshold
+selection. The outer DMR fold and chr19 remain untouched by these decisions; see
+[the shared selection protocol](../common/README.md#validation-and-performance-experiments).
+
+## Negative controls, F1 and false-positive weighting
+
+The shared pipeline now adds `imprinting_detection` evaluation with held-out
+DMRs plus empirical chr19 negative controls, and logs precision, recall,
+positive/negative F1, macro-F1, MCC and false-positive rate for methylation and
+imprinting separately. See [definitions and caveats](../common/README.md#held-out-negative-controls-and-imbalance-experiments).
+
+Try weighted MSE locally, keeping the reviewed convolution width:
+
+```bash
+export IMPRINT_BASE="$PWD/genetic_data"
+export HIDDEN_SIZE=32
+export LOW_METHYLATION_WEIGHT=2
+export CV_OUT="$IMPRINT_BASE/runs/cnn_weight2_cv_01"
+for fold in 0 1 2 3 4; do
+    DEVICE=cpu python -u -m models.cnn.cross_validate run --out "$CV_OUT" --fold "$fold" --folds 5 || break
+done
+python -m models.cnn.cross_validate summarize --out "$CV_OUT" --folds 5
 ```
+
+On Delta, export the same weight/output settings before submitting
+`models/cnn/cross_validate_delta.slurm`. For a comparable unweighted baseline,
+run the updated code with `LOW_METHYLATION_WEIGHT=1` in a different fresh output
+root. Old metrics lack the new negative-control predictions; they cannot supply
+the new detection results without evaluating checkpoints or rerunning.
+No full genomic weighted experiment has yet been run to establish improvement.
+
+## Out-of-fold interpretation
+
+`python -m models.cnn.interpret --runs runs/01 --archive genetic_data/processed/processed.zip --out analyses/cnn_01`
+replays five saved G/P checkpoints against held-out DMRs, verifies agreement
+with stored metrics, plots parental counterfactuals, performs single-base
+mutagenesis at six named known loci in both strains, and screens hexamer
+presence against composition-matched controls. It requires NumPy, matplotlib,
+PyTorch and pyfaidx. Run from the repository root so recorded FASTA paths resolve.
+See the [completed analysis](../../analyses/cnn_01/README.md) for results,
+selection criteria, plots and limitations. Mutagenesis explains a fitted model;
+it does not establish causal regulatory or variant effects.
+
+## Priorities 1–6: matched performance experiments
+
+The [shared protocol](../common/README.md#validation-and-performance-experiments)
+implements direction balancing, inner validation/early stopping, reciprocal
+contrast loss, validation-only threshold selection, and stratified error reports.
+These also apply to DNABERT-2. CNN adds `CNN_POOLING=central_global`: the same two
+convolutions produce 64 features per base; concatenate masked global maxima
+with masked maxima over the central `CENTRAL_BASES=101` bases, then project
+128 → 64 before the heads. The target cytosine is at `L//2`. This adds 8,256
+parameters and retains an 11-base convolutional receptive field; it does not
+restore the removed large context architecture. Default pooling is still
+`global_max`. Checkpoints record pooling/head settings; `restore_imprinting_model`
+and the interpretation script restore both old and new checkpoints.
+
+Run a small matched comparison locally from the repository root:
+
+```bash
+export IMPRINT_BASE="$PWD/genetic_data"
+export DEVICE=cpu OMP_NUM_THREADS=4
+export EXPERIMENT_OUT="$IMPRINT_BASE/runs/cnn_priorities_01"
+# Use your existing environment's interpreter (e.g. .venv/bin/python).
+for variant in reference weight2 pooling; do
+  for seed in 0 1 2; do
+    for fold in 0 1 2 3 4; do
+      .venv/bin/python -u -m models.cnn.experiments run \
+        --out "$EXPERIMENT_OUT" --variant "$variant" --seed "$seed" \
+        --fold "$fold" --width 64 --epochs 1 || exit 1
+    done
+  done
+done
+.venv/bin/python -m models.cnn.experiments summarize \
+  --out "$EXPERIMENT_OUT" --variants reference weight2 pooling --seeds 0 1 2
+```
+
+Start with one invocation (`--variant reference --seed 0 --fold 0`) to measure
+runtime. The example above entails **135 model fits**, since every job trains
+A/B/C. Use the same width, maximum epochs and data settings throughout. The
+runner overrides ambient experimental switches to make these comparisons
+matched; direct `finetune`/`cross_validate` runs remain fully configurable.
+Output is isolated as `variant/seed_N/fold_N`; existing fold folders are refused.
+
+| Variant | Change from the validated reference |
+|---|---|
+| `reference` | Validation on, direction balancing off, original pooling/heads, loss weight 1 |
+| `direction` | Direction → group → locus → quartet balancing |
+| `small_head` | Head width 64 |
+| `dropout` | Head dropout .2 |
+| `weight_decay` | AdamW decay .05 |
+| `contrast` | Reciprocal contrast weight .25 |
+| `weight2` | Low-methylation loss weight 2 |
+| `pooling` | Central + global pooling; same convolution/head widths |
+| `combined` | Direction, small head, dropout, decay, contrast and pooling together; low-methylation weight stays 1 |
+
+The combined variant tests a package, so it cannot identify individual causes
+of improvement. The weight-1/weight-2 pair changes only that loss weight.
+All variants use the same validation selection rules and maximum budgets;
+early stopping can yield different actual step counts. The summary checks
+matched settings and reports fold/seed-paired deltas from `reference`, retaining
+all per-fold results. These are descriptive differences, not independent
+replicates or significance tests. The full nine-variant sweep is 405 model fits;
+shortlist variants before spending that compute.
+
+On Delta, use the existing private environment prepared from
+`pytorch-conda/2.8` and submit one variant at a time:
+
+```bash
+module load pytorch-conda/2.8
+export IMPRINT_BASE=/path/to/data
+export EXPERIMENT_OUT="$IMPRINT_BASE/runs/cnn_priorities_01"
+export VARIANT=reference
+export EXPERIMENT_WIDTH=64 EXPERIMENT_EPOCHS=1
+sbatch --account=YOUR_DELTA_GPU_ACCOUNT models/cnn/experiments_delta.slurm
+# Repeat with VARIANT=weight2, pooling, etc., using the same experiment root.
+```
+
+Each array contains 15 jobs (five folds × three seeds), two concurrent by
+default. `PYTHON_BIN` can point to your prepared environment's interpreter.
+Nothing is submitted automatically. Full genomic runs have not yet been
+performed for these changes, so performance gains remain to be measured.

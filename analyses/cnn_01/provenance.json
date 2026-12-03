@@ -1,0 +1,642 @@
+[
+  {
+    "fold": 0,
+    "checkpoint": "runs/01/fold_0/C_baseline_imprinting.pt",
+    "sha256": "6cbf77b87080c9dd601e901f7bb4d3688f35c8af6122939097fa24a7114e8987",
+    "metrics_sha256": "ebc7dc8e2d7a34b532e0c1476f8a514ecf4834e74cd023d49ebbef786cb85f32",
+    "config": {
+      "win": 1000,
+      "train_pct": 5,
+      "mincov": 5,
+      "epochs": 1.0,
+      "batch": 64,
+      "n_train": 149308,
+      "n_test": 39358,
+      "n_dmr": 4672,
+      "backend": "cnn",
+      "encoder_config": {
+        "architecture": "legacy",
+        "hidden_size": 64,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      },
+      "device": "cpu",
+      "loss": "per_allele_mse",
+      "loss_config": {
+        "low_methylation_weight": 1.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      },
+      "imprinting_detection": {
+        "negatives": "chr19 reciprocal-methylation-rule controls, outside annotated DMR buffers",
+        "label_status": "empirical, not independently validated non-imprinting",
+        "max_negative_regions": 200,
+        "max_negative_cpgs": 32,
+        "min_cpgs": 3,
+        "n_negative_regions": 191,
+        "selection": "deterministic alternating strain/background regions; complete quartets",
+        "caution": "chr19 controls repeat across folds; AP depends on selected class prevalence"
+      },
+      "monitoring": {
+        "log_every": 100,
+        "logit_clip": 0.0001,
+        "scope": "train_batch_pre_update",
+        "methylation_threshold": 0.5,
+        "imprinting_threshold": 0.1,
+        "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+        "methylation_macro_f1": "equal mean high/low F1; null without both observed classes",
+        "methylation_mcc": "Matthews correlation; null if denominator is zero",
+        "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+        "g_target": "same-strain reciprocal mean logit",
+        "p_target": "same-strain reciprocal half logit difference",
+        "direction_target": "published methylated parent per locus",
+        "dmr_mae": "mean parental fraction per locus/cross",
+        "positive_class": "annotated imprinted region",
+        "negative_classes": [
+          "strain_associated",
+          "background"
+        ],
+        "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+        "auprc_method": "non-interpolated average precision",
+        "duplicate_policy": "average predictions per unique observation"
+      },
+      "encoder_lr": 0.001,
+      "head_lr": 0.001,
+      "C_baseline_imprinting": {
+        "encoder": "CNN_legacy",
+        "pooling": "global_max",
+        "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+        "maternal": "sigmoid(b(S) + p(S))",
+        "paternal": "sigmoid(b(S) - p(S))",
+        "parent_index": {
+          "maternal": 0,
+          "paternal": 1
+        },
+        "imprinting_sign": "positive means higher maternal methylation",
+        "imprinting_scale": "half the maternal-minus-paternal logit difference"
+      },
+      "region_sampling": {
+        "region_size": 1000,
+        "min_cpgs": 3,
+        "asm_delta": 0.2,
+        "background_delta": 0.1,
+        "dmr_folds": 5,
+        "dmr_fold": 0,
+        "dmr_group_gap": 1000000,
+        "train_pct_unit": "genomic_bins",
+        "seed": 0,
+        "categories": "equal quartet allocation with rotating remainder",
+        "training_pools": {
+          "imprinted": {
+            "regions": 22,
+            "quartets": 1771
+          },
+          "strain_associated": {
+            "regions": 547,
+            "quartets": 2327
+          },
+          "background": {
+            "regions": 9919,
+            "quartets": 33229
+          }
+        },
+        "window_qc": {
+          "total_cpgs": 59599,
+          "kept_cpgs": 58913,
+          "non_cpg": 677,
+          "invalid_window": 9
+        }
+      },
+      "sequence": {
+        "mode": "strain_specific",
+        "fasta_paths": {
+          "129": "genetic_data/ref/mm9_129S1_SvImJ.fa",
+          "CAST": "genetic_data/ref/mm9_CAST_EiJ.fa"
+        },
+        "cross_mapping": {
+          "F1i": [
+            "129",
+            "CAST"
+          ],
+          "F1r": [
+            "CAST",
+            "129"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "checkpoint": "runs/01/fold_1/C_baseline_imprinting.pt",
+    "sha256": "93d2d7e3446d3be297c5f0899d45626164ab60c5de686252d6789fded990973a",
+    "metrics_sha256": "6edb5ccc14dccd95aae84a8fa7cb6ca65b4505bebaadbef0006f4505d7c20e60",
+    "config": {
+      "win": 1000,
+      "train_pct": 5,
+      "mincov": 5,
+      "epochs": 1.0,
+      "batch": 64,
+      "n_train": 149140,
+      "n_test": 39358,
+      "n_dmr": 5006,
+      "backend": "cnn",
+      "encoder_config": {
+        "architecture": "legacy",
+        "hidden_size": 64,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      },
+      "device": "cpu",
+      "loss": "per_allele_mse",
+      "loss_config": {
+        "low_methylation_weight": 1.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      },
+      "imprinting_detection": {
+        "negatives": "chr19 reciprocal-methylation-rule controls, outside annotated DMR buffers",
+        "label_status": "empirical, not independently validated non-imprinting",
+        "max_negative_regions": 200,
+        "max_negative_cpgs": 32,
+        "min_cpgs": 3,
+        "n_negative_regions": 191,
+        "selection": "deterministic alternating strain/background regions; complete quartets",
+        "caution": "chr19 controls repeat across folds; AP depends on selected class prevalence"
+      },
+      "monitoring": {
+        "log_every": 100,
+        "logit_clip": 0.0001,
+        "scope": "train_batch_pre_update",
+        "methylation_threshold": 0.5,
+        "imprinting_threshold": 0.1,
+        "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+        "methylation_macro_f1": "equal mean high/low F1; null without both observed classes",
+        "methylation_mcc": "Matthews correlation; null if denominator is zero",
+        "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+        "g_target": "same-strain reciprocal mean logit",
+        "p_target": "same-strain reciprocal half logit difference",
+        "direction_target": "published methylated parent per locus",
+        "dmr_mae": "mean parental fraction per locus/cross",
+        "positive_class": "annotated imprinted region",
+        "negative_classes": [
+          "strain_associated",
+          "background"
+        ],
+        "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+        "auprc_method": "non-interpolated average precision",
+        "duplicate_policy": "average predictions per unique observation"
+      },
+      "encoder_lr": 0.001,
+      "head_lr": 0.001,
+      "C_baseline_imprinting": {
+        "encoder": "CNN_legacy",
+        "pooling": "global_max",
+        "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+        "maternal": "sigmoid(b(S) + p(S))",
+        "paternal": "sigmoid(b(S) - p(S))",
+        "parent_index": {
+          "maternal": 0,
+          "paternal": 1
+        },
+        "imprinting_sign": "positive means higher maternal methylation",
+        "imprinting_scale": "half the maternal-minus-paternal logit difference"
+      },
+      "region_sampling": {
+        "region_size": 1000,
+        "min_cpgs": 3,
+        "asm_delta": 0.2,
+        "background_delta": 0.1,
+        "dmr_folds": 5,
+        "dmr_fold": 1,
+        "dmr_group_gap": 1000000,
+        "train_pct_unit": "genomic_bins",
+        "seed": 0,
+        "categories": "equal quartet allocation with rotating remainder",
+        "training_pools": {
+          "imprinted": {
+            "regions": 22,
+            "quartets": 1718
+          },
+          "strain_associated": {
+            "regions": 546,
+            "quartets": 2322
+          },
+          "background": {
+            "regions": 9927,
+            "quartets": 33245
+          }
+        },
+        "window_qc": {
+          "total_cpgs": 59655,
+          "kept_cpgs": 58985,
+          "non_cpg": 663,
+          "invalid_window": 7
+        }
+      },
+      "sequence": {
+        "mode": "strain_specific",
+        "fasta_paths": {
+          "129": "genetic_data/ref/mm9_129S1_SvImJ.fa",
+          "CAST": "genetic_data/ref/mm9_CAST_EiJ.fa"
+        },
+        "cross_mapping": {
+          "F1i": [
+            "129",
+            "CAST"
+          ],
+          "F1r": [
+            "CAST",
+            "129"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "checkpoint": "runs/01/fold_2/C_baseline_imprinting.pt",
+    "sha256": "f0cf0a8ae74b8baadc4c5003422df62518a042dc29abdb038a781cc8b34b20fa",
+    "metrics_sha256": "823ec7cc922bfa995b71e288148b8d982d11308fe438258bb87be4bb03fe37e8",
+    "config": {
+      "win": 1000,
+      "train_pct": 5,
+      "mincov": 5,
+      "epochs": 1.0,
+      "batch": 64,
+      "n_train": 152904,
+      "n_test": 39358,
+      "n_dmr": 860,
+      "backend": "cnn",
+      "encoder_config": {
+        "architecture": "legacy",
+        "hidden_size": 64,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      },
+      "device": "cpu",
+      "loss": "per_allele_mse",
+      "loss_config": {
+        "low_methylation_weight": 1.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      },
+      "imprinting_detection": {
+        "negatives": "chr19 reciprocal-methylation-rule controls, outside annotated DMR buffers",
+        "label_status": "empirical, not independently validated non-imprinting",
+        "max_negative_regions": 200,
+        "max_negative_cpgs": 32,
+        "min_cpgs": 3,
+        "n_negative_regions": 191,
+        "selection": "deterministic alternating strain/background regions; complete quartets",
+        "caution": "chr19 controls repeat across folds; AP depends on selected class prevalence"
+      },
+      "monitoring": {
+        "log_every": 100,
+        "logit_clip": 0.0001,
+        "scope": "train_batch_pre_update",
+        "methylation_threshold": 0.5,
+        "imprinting_threshold": 0.1,
+        "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+        "methylation_macro_f1": "equal mean high/low F1; null without both observed classes",
+        "methylation_mcc": "Matthews correlation; null if denominator is zero",
+        "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+        "g_target": "same-strain reciprocal mean logit",
+        "p_target": "same-strain reciprocal half logit difference",
+        "direction_target": "published methylated parent per locus",
+        "dmr_mae": "mean parental fraction per locus/cross",
+        "positive_class": "annotated imprinted region",
+        "negative_classes": [
+          "strain_associated",
+          "background"
+        ],
+        "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+        "auprc_method": "non-interpolated average precision",
+        "duplicate_policy": "average predictions per unique observation"
+      },
+      "encoder_lr": 0.001,
+      "head_lr": 0.001,
+      "C_baseline_imprinting": {
+        "encoder": "CNN_legacy",
+        "pooling": "global_max",
+        "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+        "maternal": "sigmoid(b(S) + p(S))",
+        "paternal": "sigmoid(b(S) - p(S))",
+        "parent_index": {
+          "maternal": 0,
+          "paternal": 1
+        },
+        "imprinting_sign": "positive means higher maternal methylation",
+        "imprinting_scale": "half the maternal-minus-paternal logit difference"
+      },
+      "region_sampling": {
+        "region_size": 1000,
+        "min_cpgs": 3,
+        "asm_delta": 0.2,
+        "background_delta": 0.1,
+        "dmr_folds": 5,
+        "dmr_fold": 2,
+        "dmr_group_gap": 1000000,
+        "train_pct_unit": "genomic_bins",
+        "seed": 0,
+        "categories": "equal quartet allocation with rotating remainder",
+        "training_pools": {
+          "imprinted": {
+            "regions": 22,
+            "quartets": 2659
+          },
+          "strain_associated": {
+            "regions": 547,
+            "quartets": 2327
+          },
+          "background": {
+            "regions": 9928,
+            "quartets": 33240
+          }
+        },
+        "window_qc": {
+          "total_cpgs": 59469,
+          "kept_cpgs": 58794,
+          "non_cpg": 667,
+          "invalid_window": 8
+        }
+      },
+      "sequence": {
+        "mode": "strain_specific",
+        "fasta_paths": {
+          "129": "genetic_data/ref/mm9_129S1_SvImJ.fa",
+          "CAST": "genetic_data/ref/mm9_CAST_EiJ.fa"
+        },
+        "cross_mapping": {
+          "F1i": [
+            "129",
+            "CAST"
+          ],
+          "F1r": [
+            "CAST",
+            "129"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "checkpoint": "runs/01/fold_3/C_baseline_imprinting.pt",
+    "sha256": "27619329972f10e81f9b00158a8285dcdd335a58d4f00e59627a6f95c49cce62",
+    "metrics_sha256": "4807ec2ec8a8d3d46700c69f6dda8c5ea6b343e34e5970dc664515a2a6ddd9d1",
+    "config": {
+      "win": 1000,
+      "train_pct": 5,
+      "mincov": 5,
+      "epochs": 1.0,
+      "batch": 64,
+      "n_train": 153032,
+      "n_test": 39358,
+      "n_dmr": 776,
+      "backend": "cnn",
+      "encoder_config": {
+        "architecture": "legacy",
+        "hidden_size": 64,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      },
+      "device": "cpu",
+      "loss": "per_allele_mse",
+      "loss_config": {
+        "low_methylation_weight": 1.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      },
+      "imprinting_detection": {
+        "negatives": "chr19 reciprocal-methylation-rule controls, outside annotated DMR buffers",
+        "label_status": "empirical, not independently validated non-imprinting",
+        "max_negative_regions": 200,
+        "max_negative_cpgs": 32,
+        "min_cpgs": 3,
+        "n_negative_regions": 191,
+        "selection": "deterministic alternating strain/background regions; complete quartets",
+        "caution": "chr19 controls repeat across folds; AP depends on selected class prevalence"
+      },
+      "monitoring": {
+        "log_every": 100,
+        "logit_clip": 0.0001,
+        "scope": "train_batch_pre_update",
+        "methylation_threshold": 0.5,
+        "imprinting_threshold": 0.1,
+        "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+        "methylation_macro_f1": "equal mean high/low F1; null without both observed classes",
+        "methylation_mcc": "Matthews correlation; null if denominator is zero",
+        "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+        "g_target": "same-strain reciprocal mean logit",
+        "p_target": "same-strain reciprocal half logit difference",
+        "direction_target": "published methylated parent per locus",
+        "dmr_mae": "mean parental fraction per locus/cross",
+        "positive_class": "annotated imprinted region",
+        "negative_classes": [
+          "strain_associated",
+          "background"
+        ],
+        "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+        "auprc_method": "non-interpolated average precision",
+        "duplicate_policy": "average predictions per unique observation"
+      },
+      "encoder_lr": 0.001,
+      "head_lr": 0.001,
+      "C_baseline_imprinting": {
+        "encoder": "CNN_legacy",
+        "pooling": "global_max",
+        "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+        "maternal": "sigmoid(b(S) + p(S))",
+        "paternal": "sigmoid(b(S) - p(S))",
+        "parent_index": {
+          "maternal": 0,
+          "paternal": 1
+        },
+        "imprinting_sign": "positive means higher maternal methylation",
+        "imprinting_scale": "half the maternal-minus-paternal logit difference"
+      },
+      "region_sampling": {
+        "region_size": 1000,
+        "min_cpgs": 3,
+        "asm_delta": 0.2,
+        "background_delta": 0.1,
+        "dmr_folds": 5,
+        "dmr_fold": 3,
+        "dmr_group_gap": 1000000,
+        "train_pct_unit": "genomic_bins",
+        "seed": 0,
+        "categories": "equal quartet allocation with rotating remainder",
+        "training_pools": {
+          "imprinted": {
+            "regions": 23,
+            "quartets": 2681
+          },
+          "strain_associated": {
+            "regions": 547,
+            "quartets": 2327
+          },
+          "background": {
+            "regions": 9927,
+            "quartets": 33250
+          }
+        },
+        "window_qc": {
+          "total_cpgs": 59471,
+          "kept_cpgs": 58806,
+          "non_cpg": 658,
+          "invalid_window": 7
+        }
+      },
+      "sequence": {
+        "mode": "strain_specific",
+        "fasta_paths": {
+          "129": "genetic_data/ref/mm9_129S1_SvImJ.fa",
+          "CAST": "genetic_data/ref/mm9_CAST_EiJ.fa"
+        },
+        "cross_mapping": {
+          "F1i": [
+            "129",
+            "CAST"
+          ],
+          "F1r": [
+            "CAST",
+            "129"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "checkpoint": "runs/01/fold_4/C_baseline_imprinting.pt",
+    "sha256": "5d0bbb0b45e7cedef37f521f30c0570ebd5fbaa5df817d5b5ebcbee7c85f8789",
+    "metrics_sha256": "a091ddee436e1114baacd02a233f421155b473cf316a68e590d18e12dc7461b3",
+    "config": {
+      "win": 1000,
+      "train_pct": 5,
+      "mincov": 5,
+      "epochs": 1.0,
+      "batch": 64,
+      "n_train": 152720,
+      "n_test": 39358,
+      "n_dmr": 1106,
+      "backend": "cnn",
+      "encoder_config": {
+        "architecture": "legacy",
+        "hidden_size": 64,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      },
+      "device": "cpu",
+      "loss": "per_allele_mse",
+      "loss_config": {
+        "low_methylation_weight": 1.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      },
+      "imprinting_detection": {
+        "negatives": "chr19 reciprocal-methylation-rule controls, outside annotated DMR buffers",
+        "label_status": "empirical, not independently validated non-imprinting",
+        "max_negative_regions": 200,
+        "max_negative_cpgs": 32,
+        "min_cpgs": 3,
+        "n_negative_regions": 191,
+        "selection": "deterministic alternating strain/background regions; complete quartets",
+        "caution": "chr19 controls repeat across folds; AP depends on selected class prevalence"
+      },
+      "monitoring": {
+        "log_every": 100,
+        "logit_clip": 0.0001,
+        "scope": "train_batch_pre_update",
+        "methylation_threshold": 0.5,
+        "imprinting_threshold": 0.1,
+        "methylation_positive_class": "observed fraction >= threshold; predictions use the same threshold",
+        "methylation_macro_f1": "equal mean high/low F1; null without both observed classes",
+        "methylation_mcc": "Matthews correlation; null if denominator is zero",
+        "methylation_balanced_accuracy": "mean sensitivity and specificity; null without both observed classes",
+        "g_target": "same-strain reciprocal mean logit",
+        "p_target": "same-strain reciprocal half logit difference",
+        "direction_target": "published methylated parent per locus",
+        "dmr_mae": "mean parental fraction per locus/cross",
+        "positive_class": "annotated imprinted region",
+        "negative_classes": [
+          "strain_associated",
+          "background"
+        ],
+        "classification_score": "mean over CpGs of abs(mean reciprocal parental fraction differences)",
+        "auprc_method": "non-interpolated average precision",
+        "duplicate_policy": "average predictions per unique observation"
+      },
+      "encoder_lr": 0.001,
+      "head_lr": 0.001,
+      "C_baseline_imprinting": {
+        "encoder": "CNN_legacy",
+        "pooling": "global_max",
+        "heads": "hidden_size -> 256 -> GELU -> 1 (independent)",
+        "maternal": "sigmoid(b(S) + p(S))",
+        "paternal": "sigmoid(b(S) - p(S))",
+        "parent_index": {
+          "maternal": 0,
+          "paternal": 1
+        },
+        "imprinting_sign": "positive means higher maternal methylation",
+        "imprinting_scale": "half the maternal-minus-paternal logit difference"
+      },
+      "region_sampling": {
+        "region_size": 1000,
+        "min_cpgs": 3,
+        "asm_delta": 0.2,
+        "background_delta": 0.1,
+        "dmr_folds": 5,
+        "dmr_fold": 4,
+        "dmr_group_gap": 1000000,
+        "train_pct_unit": "genomic_bins",
+        "seed": 0,
+        "categories": "equal quartet allocation with rotating remainder",
+        "training_pools": {
+          "imprinted": {
+            "regions": 23,
+            "quartets": 2615
+          },
+          "strain_associated": {
+            "regions": 547,
+            "quartets": 2327
+          },
+          "background": {
+            "regions": 9926,
+            "quartets": 33238
+          }
+        },
+        "window_qc": {
+          "total_cpgs": 59504,
+          "kept_cpgs": 58827,
+          "non_cpg": 668,
+          "invalid_window": 9
+        }
+      },
+      "sequence": {
+        "mode": "strain_specific",
+        "fasta_paths": {
+          "129": "genetic_data/ref/mm9_129S1_SvImJ.fa",
+          "CAST": "genetic_data/ref/mm9_CAST_EiJ.fa"
+        },
+        "cross_mapping": {
+          "F1i": [
+            "129",
+            "CAST"
+          ],
+          "F1r": [
+            "CAST",
+            "129"
+          ]
+        }
+      }
+    }
+  }
+]

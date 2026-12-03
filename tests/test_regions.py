@@ -20,6 +20,33 @@ def add_site(agg, chrom, pos, fractions):
 
 
 class RegionTests(unittest.TestCase):
+    def test_chr19_empirical_negatives_exclude_dmrs_and_ambiguity(self):
+        from models.common.regions import detection_negatives
+        layout = RegionLayout([dmr('chr19', 10000, 'heldout')], win=100)
+        agg = {}
+        patterns = {1001: ((.9,.1),(.1,.9)), 3001: ((.2,.2),(.2,.2)),
+                    5001: ((.9,.1),(.8,.2)), 7001: ((.9,.1),(.3,.7)),
+                    10011: ((.2,.2),(.2,.2))}
+        for start, pattern in patterns.items():
+            for offset in (0, 10, 20, 30):
+                add_site(agg, 'chr19', start + offset, pattern)
+        records, _, manifest = build_records(agg, layout)
+        negatives = detection_negatives(records, max_regions=2, max_cpgs=3)
+        self.assertEqual(len(negatives), 24)
+        self.assertEqual({r[7] for r in negatives}, {'background', 'strain_associated'})
+        self.assertEqual({r[8] for r in negatives}, {'chr19:1001-2000', 'chr19:3001-4000'})
+        self.assertTrue(all(r[4] == 'test' for r in negatives))
+        self.assertEqual(detection_negatives(list(reversed(records)), 2, 3), negatives)
+        # ID offsets from differing training-fold membership must not alter selection.
+        shifted = [(r[0] + 100,) + r[1:] for r in records]
+        self.assertEqual([(r[0] - 100,) + r[1:] for r in detection_negatives(shifted, 2, 3)], negatives)
+        self.assertEqual({m['split'] for m in manifest}, {'test'})
+        incomplete = [r for r in negatives if not (r[0] == negatives[0][0] and r[1] == 'F1r')]
+        self.assertEqual(len(detection_negatives(incomplete, 2, 3)), 12)
+        with self.assertRaises(ValueError):
+            detection_negatives(records, max_cpgs=2)
+
+
     def fixture(self):
         layout = RegionLayout([dmr('chr1', 10000+i*2000000, f'dmr{i}') for i in range(6)], folds=3)
         agg = {}

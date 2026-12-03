@@ -33,9 +33,13 @@ def region_bin(chrom, pos, size):
 
 
 class RegionLayout:
-    def __init__(self, dmrs, win=1000, folds=5, fold=0, group_gap=1_000_000):
+    def __init__(self, dmrs, win=1000, folds=5, fold=0, group_gap=1_000_000, validation=False, validation_pct=20, validation_block=1_000_000):
         if win < 2 or folds < 2 or not 0 <= fold < folds or group_gap < win:
             raise ValueError('Require WIN>=2, DMR_FOLDS>=2, valid DMR_FOLD, DMR_GROUP_GAP>=WIN')
+        if validation and (folds < 3 or not 0 < validation_pct < 100 or validation_block <= 2 * win):
+            raise ValueError('Validation requires >=3 folds, 0<VALIDATION_PCT<100, VALIDATION_BLOCK>2*WIN')
+        self.validation = validation
+        self.validation_pct, self.validation_block = validation_pct, validation_block
         self.win = win
         self.by_chr = defaultdict(list)
         groups = []
@@ -57,13 +61,28 @@ class RegionLayout:
         self.heldout = defaultdict(list)
         for group in groups:
             split = 'dmr' if group['chrom'] == 'chr19' or group['fold'] == fold else 'train'
+            if validation and split == 'train' and group['fold'] == (fold + 1) % folds:
+                split = 'validation'
             gid = f"{group['chrom']}:{group['start']}-{group['end']}"
-            if split == 'dmr':
+            if split in ('dmr', 'validation'):
                 self.heldout[group['chrom']].append((group['start'], group['end']))
             for row in group['rows']:
                 s, e = int(row['start_mm9']), int(row['end_mm9'])
                 self.by_chr[row['chrom']].append((s, e, row['methylated_parent'], row['locus'], split, gid))
                 self.manifest.append(dict(row, split=split, group=gid, fold=group.get('fold')))
+
+    def background_split(self, chrom, start, end):
+        if chrom == 'chr19':
+            return 'test'
+        if not self.validation:
+            return 'train'
+        block = (start - 1) // self.validation_block
+        # Drop boundary bins on both sides, even if neighboring blocks happen
+        # to share a split, so the partition is independent of measured targets.
+        lo, hi = block * self.validation_block + 1, (block + 1) * self.validation_block
+        if start - self.win < lo or end + self.win > hi:
+            return None
+        return 'validation' if stable_int(('validation', chrom, block)) % 100 < self.validation_pct else 'train'
 
     def annotation(self, chrom, pos):
         return next((r for r in self.by_chr.get(chrom, ()) if r[0] <= pos <= r[1]), None)
@@ -101,7 +120,7 @@ def build_records(agg, layout, mincov=5, region_size=1000, min_cpgs=3,
             sites[(chrom, pos)][cross] = (mm / (mm + mu), pm / (pm + pu))
     bins = defaultdict(list)
     for (chrom, pos), values in sites.items():
-        if chrom == 'chr19' or layout.annotation(chrom, pos) or len(values) != 2:
+        if layout.annotation(chrom, pos) or len(values) != 2:
             continue
         key = region_bin(chrom, pos, region_size)
         if not layout.excluded_background_bin(*key) and not layout.heldout_buffer(chrom, pos):
@@ -124,9 +143,21 @@ def build_records(agg, layout, mincov=5, region_size=1000, min_cpgs=3,
             for c in CROSSES
         ):
             continue
+        # A held-out strain control must also have little origin-consistent
+        # residual at matched CpGs; opposite signs alone can hide imprinting.
+        if key[0] == 'chr19' and category == 'strain_associated' and (
+            sum(abs(sum(v[c][0] - v[c][1] for c in CROSSES) / 2)
+                for _, v in entries) / len(entries) > background_delta
+        ):
+            continue
+        split = layout.background_split(*key)
+        if split is None:
+            continue
         classes[key] = category
         manifest.append(dict(chrom=key[0], start=key[1], end=key[2], category=category,
-                             n_cpgs=len(entries), f1i_diff=diffs[0], f1r_diff=diffs[1]))
+                             n_cpgs=len(entries), f1i_diff=diffs[0], f1r_diff=diffs[1],
+                             split=split,
+                             label_source='reciprocal_methylation_rule'))
     records, cpgs = [], {}
     for (chrom, pos), values in sorted(sites.items()):
         ann = layout.annotation(chrom, pos)
@@ -134,15 +165,16 @@ def build_records(agg, layout, mincov=5, region_size=1000, min_cpgs=3,
             _, _, parent, locus, split, region = ann
             category = 'imprinted'
         elif chrom == 'chr19':
-            parent, locus, split, category = '', '', 'test', 'unclassified'
-            region = f'chr19:{region_bin(chrom, pos, region_size)[1]}'
+            key = region_bin(chrom, pos, region_size)
+            parent, locus, split, category = '', '', 'test', classes.get(key, 'unclassified')
+            region = f'{chrom}:{key[1]}-{key[2]}'
         else:
             key = region_bin(chrom, pos, region_size)
             if key not in classes:
                 continue
-            parent, locus, split, category = '', '', 'train', classes[key]
+            parent, locus, split, category = '', '', layout.background_split(*key), classes[key]
             region = f'{chrom}:{key[1]}-{key[2]}'
-        if split == 'train' and (len(values) != 2 or layout.heldout_buffer(chrom, pos)):
+        if (split in ('train', 'validation') and len(values) != 2) or (split == 'train' and layout.heldout_buffer(chrom, pos)):
             continue
         idx = cpgs.setdefault((chrom, pos), len(cpgs))
         for cross in CROSSES:
@@ -206,11 +238,16 @@ def cap_evaluation(records, maximum, seed=0):
 
 
 class RegionBatchSampler:
-    def __init__(self, records, batch_size, seed=0):
+    def __init__(self, records, batch_size, seed=0, balance_direction=False):
         if batch_size < 12 or batch_size % 4:
             raise ValueError('BATCH must be >=12 and divisible by four')
         self.pools = training_pools(records)
         self.regions = {c: sorted(p) for c, p in self.pools.items()}
+        self.balance_direction = balance_direction
+        self.directions = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+        for region, units in self.pools['imprinted'].items():
+            for unit in units:
+                self.directions[unit[0][5]][region][unit[0][6]].append(unit)
         self.batch_size = batch_size
         self.rng = random.Random(seed)
         self.step = 0
@@ -226,8 +263,16 @@ class RegionBatchSampler:
             batch = []
             for j in range(self.batch_size // 4):
                 category = CATEGORIES[(j + self.step) % 3]
-                region = self.rng.choice(self.regions[category])
-                batch.extend(self.rng.choice(self.pools[category][region]))
+                pool = self.pools[category]
+                if category == 'imprinted' and self.balance_direction:
+                    direction = self.rng.choice(sorted(self.directions))
+                    groups = self.directions[direction]
+                    region = self.rng.choice(sorted(groups))
+                    locus = self.rng.choice(sorted(groups[region]))
+                    batch.extend(self.rng.choice(groups[region][locus]))
+                else:
+                    region = self.rng.choice(sorted(pool))
+                    batch.extend(self.rng.choice(pool[region]))
             self.rng.shuffle(batch)
             self.step += 1
             yield batch
@@ -265,3 +310,38 @@ def extract_strain_windows(cpgs, fasta_paths, win):
         for fasta in fastas.values():
             fasta.close()
     return sequences, qc
+
+
+def detection_negatives(records, max_regions=200, max_cpgs=32, min_cpgs=3):
+    """Deterministic chr19 empirical controls, never training observations.
+
+    Alternate background/strain bins, hash-order regions and complete quartets,
+    and cap at whole quartet boundaries. These labels are assay-defined controls,
+    not proof of absence of imprinting in other tissues or conditions.
+    """
+    if max_regions < 1 or min_cpgs < 1 or max_cpgs < min_cpgs:
+        raise ValueError('Require positive negative-region cap and MAX_NEGATIVE_CPGS >= REGION_MIN_CPGS')
+    bins = defaultdict(lambda: defaultdict(list))
+    for r in records:
+        if r[4] == 'test' and r[8].startswith('chr19:') and r[7] in CATEGORIES[1:]:
+            bins[(r[7], r[8])][r[0]].append(r)
+    pools = {c: [] for c in CATEGORIES[1:]}
+    expected = {(c, p) for c in CROSSES for p in (0, 1)}
+    for (category, region), units in bins.items():
+        complete = {idx: sorted(unit, key=lambda r: (r[1], r[2])) for idx, unit in units.items()
+                    if len(unit) == 4 and {(r[1], r[2]) for r in unit} == expected}
+        if len(complete) >= min_cpgs:
+            keys = sorted(complete)
+            random.Random(stable_int(region)).shuffle(keys)
+            keys = keys[:max_cpgs]
+            pools[category].append((region, [r for idx in keys for r in complete[idx]]))
+    for pool in pools.values():
+        pool.sort(key=lambda entry: stable_int(entry[0]))
+    selected = []
+    for i in range(max(map(len, pools.values()), default=0)):
+        for category in CATEGORIES[1:]:
+            if i < len(pools[category]) and len(selected) < max_regions:
+                selected.append(pools[category][i])
+        if len(selected) == max_regions:
+            break
+    return [r for _, rows in selected for r in rows]

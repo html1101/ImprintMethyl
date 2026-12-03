@@ -1,0 +1,2378 @@
+[
+  {
+    "locus": "Peg13/Trappc9",
+    "fold": 0,
+    "region": "chr15:72632245-73009831",
+    "published_parent": "maternal",
+    "n_cpgs": 146,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8313880154598504,
+        "predicted": 0.5681472622922489
+      },
+      "F1i_1": {
+        "observed": 0.1306452847329111,
+        "predicted": 0.4111563041806221
+      },
+      "F1r_0": {
+        "observed": 0.8300316343622489,
+        "predicted": 0.5471221803515046
+      },
+      "F1r_1": {
+        "observed": 0.11428078728842486,
+        "predicted": 0.3837238296314522
+      }
+    },
+    "observed_difference": 0.7082467889003817,
+    "predicted_difference": 0.1601946544158396,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.12210752320003836,
+        "imprinting": 0.42067743488268494,
+        "maternal": 0.5611620045279804,
+        "paternal": 0.39357296882631027,
+        "switch_maternal_to_paternal": -0.1675890357016701
+      },
+      "CAST": {
+        "baseline": -0.09503782458909571,
+        "imprinting": 0.36611164269382007,
+        "maternal": 0.5543538573874186,
+        "paternal": 0.4044650482804808,
+        "switch_maternal_to_paternal": -0.1498888091069378
+      }
+    },
+    "mae": 0.274026067242271
+  },
+  {
+    "locus": "Eif2c2 diffuse DMR",
+    "fold": 0,
+    "region": "chr15:72632245-73009831",
+    "published_parent": "paternal",
+    "n_cpgs": 602,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.6004377132161268,
+        "predicted": 0.7112158776161767
+      },
+      "F1i_1": {
+        "observed": 0.7203275341810086,
+        "predicted": 0.6774789460562495
+      },
+      "F1r_0": {
+        "observed": 0.6128754508842438,
+        "predicted": 0.714230206678832
+      },
+      "F1r_1": {
+        "observed": 0.7164458490679598,
+        "predicted": 0.6872269749964771
+      }
+    },
+    "observed_difference": -0.11173010957429891,
+    "predicted_difference": 0.03037008162114102,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.9011238089072645,
+        "imprinting": 0.059337292924721376,
+        "maternal": 0.7128908378737313,
+        "paternal": 0.6889474070646439,
+        "switch_maternal_to_paternal": -0.02394343080908745
+      },
+      "CAST": {
+        "baseline": 0.875985633263185,
+        "imprinting": 0.07806046196937165,
+        "maternal": 0.7114531532474531,
+        "paternal": 0.6791011978720509,
+        "switch_maternal_to_paternal": -0.03235195537540214
+      }
+    },
+    "mae": 0.07105009559771996
+  },
+  {
+    "locus": "Impact",
+    "fold": 0,
+    "region": "chr18:13131356-13133257",
+    "published_parent": "maternal",
+    "n_cpgs": 71,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7848557777012913,
+        "predicted": 0.5304675413214642
+      },
+      "F1i_1": {
+        "observed": 0.006825705712195756,
+        "predicted": 0.15129140532319096
+      },
+      "F1r_0": {
+        "observed": 0.8655964768392739,
+        "predicted": 0.5283542403153011
+      },
+      "F1r_1": {
+        "observed": 0.01817608967473975,
+        "predicted": 0.1388382770357624
+      }
+    },
+    "observed_difference": 0.8127252295768148,
+    "predicted_difference": 0.38434604963890595,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.933401461375851,
+        "imprinting": 1.0834548876319132,
+        "maternal": 0.5331173912740089,
+        "paternal": 0.15275054724073747,
+        "switch_maternal_to_paternal": -0.3803668440332715
+      },
+      "CAST": {
+        "baseline": -0.9118245783930933,
+        "imprinting": 1.0725125082781617,
+        "maternal": 0.5356360186993236,
+        "paternal": 0.15648386706139,
+        "switch_maternal_to_paternal": -0.37915215163793364
+      }
+    },
+    "mae": 0.21418958996895443
+  },
+  {
+    "locus": "Nesp",
+    "fold": 0,
+    "region": "chr2:174109010-174153503",
+    "published_parent": "paternal",
+    "n_cpgs": 80,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.040248011836757865,
+        "predicted": 0.3516932282741968
+      },
+      "F1i_1": {
+        "observed": 0.8539152974585292,
+        "predicted": 0.2180196629329161
+      },
+      "F1r_0": {
+        "observed": 0.03442312742442821,
+        "predicted": 0.3191237228063794
+      },
+      "F1r_1": {
+        "observed": 0.8044957379879594,
+        "predicted": 0.227308143268932
+      }
+    },
+    "observed_difference": -0.7918699480926512,
+    "predicted_difference": 0.11274457243936405,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.0180901107843965,
+        "imprinting": 0.31772707691416147,
+        "maternal": 0.35568931978195906,
+        "paternal": 0.23090794971212744,
+        "switch_maternal_to_paternal": -0.12478137006983162
+      },
+      "CAST": {
+        "baseline": -1.1243901641573757,
+        "imprinting": 0.30968473888933656,
+        "maternal": 0.32965776985511186,
+        "paternal": 0.2150082353502512,
+        "switch_maternal_to_paternal": -0.11464953450486065
+      }
+    },
+    "mae": 0.45230726026600765
+  },
+  {
+    "locus": "Nespas/Gnasxl",
+    "fold": 0,
+    "region": "chr2:174109010-174153503",
+    "published_parent": "maternal",
+    "n_cpgs": 113,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8769554364034996,
+        "predicted": 0.43695158799583056
+      },
+      "F1i_1": {
+        "observed": 0.05901926968560632,
+        "predicted": 0.2559597589216142
+      },
+      "F1r_0": {
+        "observed": 0.8620322896023535,
+        "predicted": 0.44725749211520266
+      },
+      "F1r_1": {
+        "observed": 0.08777799050793404,
+        "predicted": 0.26763271317654047
+      }
+    },
+    "observed_difference": 0.7960952329061564,
+    "predicted_difference": 0.18030830400643927,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.7868828245364459,
+        "imprinting": 0.46837535230195626,
+        "maternal": 0.4451057543664907,
+        "paternal": 0.2615069445980861,
+        "switch_maternal_to_paternal": -0.1835988097684046
+      },
+      "CAST": {
+        "baseline": -0.8074669675093836,
+        "imprinting": 0.44760944549225073,
+        "maternal": 0.4359328027451988,
+        "paternal": 0.26029971808986324,
+        "switch_maternal_to_paternal": -0.17563308465533556
+      }
+    },
+    "mae": 0.30789346444985854
+  },
+  {
+    "locus": "Gnas1a",
+    "fold": 0,
+    "region": "chr2:174109010-174153503",
+    "published_parent": "maternal",
+    "n_cpgs": 31,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.9473248727786738,
+        "predicted": 0.07507008741851207
+      },
+      "F1i_1": {
+        "observed": 0.029152766191627957,
+        "predicted": 0.03769373093490248
+      },
+      "F1r_0": {
+        "observed": 0.8698468166119707,
+        "predicted": 0.06827003034678372
+      },
+      "F1r_1": {
+        "observed": 0.013655410246319338,
+        "predicted": 0.02754155034199357
+      }
+    },
+    "observed_difference": 0.8871817564763487,
+    "predicted_difference": 0.039052418244199874,
+    "counterfactual": {
+      "129": {
+        "baseline": -3.148413919633435,
+        "imprinting": 0.5511884078864129,
+        "maternal": 0.07684199668226703,
+        "paternal": 0.029219580664029045,
+        "switch_maternal_to_paternal": -0.04762241601823798
+      },
+      "CAST": {
+        "baseline": -3.1099158794649187,
+        "imprinting": 0.29326617429333346,
+        "maternal": 0.06554751434633808,
+        "paternal": 0.0355751616579871,
+        "switch_maternal_to_paternal": -0.02997235268835098
+      }
+    },
+    "mae": 0.4240646691160744
+  },
+  {
+    "locus": "Vwde promoter",
+    "fold": 0,
+    "region": "chr6:13174720-13174854",
+    "published_parent": "paternal",
+    "n_cpgs": 8,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.04310209957550136,
+        "predicted": 0.5274721868336201
+      },
+      "F1i_1": {
+        "observed": 0.1058272303443255,
+        "predicted": 0.5093367621302605
+      },
+      "F1r_0": {
+        "observed": 0.057690273109999204,
+        "predicted": 0.5404053628444672
+      },
+      "F1r_1": {
+        "observed": 0.3986037187948831,
+        "predicted": 0.4852525517344475
+      }
+    },
+    "observed_difference": -0.20181928822685402,
+    "predicted_difference": 0.036644117906689644,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.025317702908068895,
+        "imprinting": 0.0857366407290101,
+        "maternal": 0.5274721868336201,
+        "paternal": 0.4852525517344475,
+        "switch_maternal_to_paternal": -0.04221963509917259
+      },
+      "CAST": {
+        "baseline": 0.10032695299014449,
+        "imprinting": 0.06317176204174757,
+        "maternal": 0.5404053628444672,
+        "paternal": 0.5093367621302605,
+        "switch_maternal_to_paternal": -0.031068600714206696
+      }
+    },
+    "mae": 0.3643108854295215
+  },
+  {
+    "locus": "Herc3/Nap1l5",
+    "fold": 0,
+    "region": "chr6:58857395-58857788",
+    "published_parent": "maternal",
+    "n_cpgs": 8,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.844059555640438,
+        "predicted": 0.47434222511947155
+      },
+      "F1i_1": {
+        "observed": 0.3961380523475633,
+        "predicted": 0.5960596464574337
+      },
+      "F1r_0": {
+        "observed": 0.8737079365956858,
+        "predicted": 0.4468639474362135
+      },
+      "F1r_1": {
+        "observed": 0.31366363192466684,
+        "predicted": 0.593771081417799
+      }
+    },
+    "observed_difference": 0.5039829039819468,
+    "predicted_difference": -0.13431227765977383,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.17372236400842667,
+        "imprinting": -0.2958200629800558,
+        "maternal": 0.47434222511947155,
+        "paternal": 0.593771081417799,
+        "switch_maternal_to_paternal": 0.11942885629832745
+      },
+      "CAST": {
+        "baseline": 0.10607994347810745,
+        "imprinting": -0.3674242328852415,
+        "maternal": 0.4468639474362135,
+        "paternal": 0.5960596464574337,
+        "switch_maternal_to_paternal": 0.1491956990212202
+      }
+    },
+    "mae": 0.3191475908208603
+  },
+  {
+    "locus": "H19 promoter",
+    "fold": 0,
+    "region": "chr7:149763483-150649883",
+    "published_parent": "paternal",
+    "n_cpgs": 21,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.37437404170897987,
+        "predicted": 0.4552888905718213
+      },
+      "F1i_1": {
+        "observed": 0.8124885026350325,
+        "predicted": 0.5926204934006646
+      },
+      "F1r_0": {
+        "observed": 0.39694865279391955,
+        "predicted": 0.4533124764760335
+      },
+      "F1r_1": {
+        "observed": 0.9034368061249781,
+        "predicted": 0.5921388438769749
+      }
+    },
+    "observed_difference": -0.47230130712855556,
+    "predicted_difference": -0.13807898511489233,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.14180045911953562,
+        "imprinting": -0.34018547442697344,
+        "maternal": 0.4552888905718213,
+        "paternal": 0.5921388438769749,
+        "switch_maternal_to_paternal": 0.1368499533051536
+      },
+      "CAST": {
+        "baseline": 0.14006155197109496,
+        "imprinting": -0.34693078359677676,
+        "maternal": 0.4533124764760335,
+        "paternal": 0.5926204934006646,
+        "switch_maternal_to_paternal": 0.13930801692463107
+      }
+    },
+    "mae": 0.16711116100683163
+  },
+  {
+    "locus": "H19 ICR",
+    "fold": 0,
+    "region": "chr7:149763483-150649883",
+    "published_parent": "paternal",
+    "n_cpgs": 44,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.04411446310392139,
+        "predicted": 0.6205958344719626
+      },
+      "F1i_1": {
+        "observed": 0.7627421167598765,
+        "predicted": 0.5209192951971834
+      },
+      "F1r_0": {
+        "observed": 0.06928532623575814,
+        "predicted": 0.5955329916693948
+      },
+      "F1r_1": {
+        "observed": 0.755465344703853,
+        "predicted": 0.5426344160329212
+      }
+    },
+    "observed_difference": -0.7024038360620249,
+    "predicted_difference": 0.07628755745562643,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.35380531576546753,
+        "imprinting": 0.14646825126626276,
+        "maternal": 0.6205958344719626,
+        "paternal": 0.5426344160329212,
+        "switch_maternal_to_paternal": -0.07796141843904147
+      },
+      "CAST": {
+        "baseline": 0.24558072943579068,
+        "imprinting": 0.14677549255165187,
+        "maternal": 0.5955329916693948,
+        "paternal": 0.5209192951971834,
+        "switch_maternal_to_paternal": -0.07461369647221139
+      }
+    },
+    "mae": 0.3893456967588257
+  },
+  {
+    "locus": "Kcnq1ot1",
+    "fold": 0,
+    "region": "chr7:149763483-150649883",
+    "published_parent": "maternal",
+    "n_cpgs": 49,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8324022998930928,
+        "predicted": 0.5816956603278717
+      },
+      "F1i_1": {
+        "observed": 0.016510287852669284,
+        "predicted": 0.2610170307258765
+      },
+      "F1r_0": {
+        "observed": 0.862722958654442,
+        "predicted": 0.5487100640509991
+      },
+      "F1r_1": {
+        "observed": 0.010724877924925356,
+        "predicted": 0.2605379823040455
+      }
+    },
+    "observed_difference": 0.83394504638497,
+    "predicted_difference": 0.3044253556744744,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.39548744017980536,
+        "imprinting": 0.7541602776975048,
+        "maternal": 0.5840086115866291,
+        "paternal": 0.26024200083041676,
+        "switch_maternal_to_paternal": -0.3237666107562123
+      },
+      "CAST": {
+        "baseline": -0.4497574692477985,
+        "imprinting": 0.6786368343294883,
+        "maternal": 0.5521574756320642,
+        "paternal": 0.2635757217601854,
+        "switch_maternal_to_paternal": -0.2885817538718788
+      }
+    },
+    "mae": 0.2647598453552479
+  },
+  {
+    "locus": "Cdkn1c",
+    "fold": 0,
+    "region": "chr7:149763483-150649883",
+    "published_parent": "paternal",
+    "n_cpgs": 60,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.03488317998459191,
+        "predicted": 0.08304969547316432
+      },
+      "F1i_1": {
+        "observed": 0.4508274628688081,
+        "predicted": 0.010633204644545913
+      },
+      "F1r_0": {
+        "observed": 0.034174139761433596,
+        "predicted": 0.08681296794251962
+      },
+      "F1r_1": {
+        "observed": 0.3387499204815126,
+        "predicted": 0.010955620616335761
+      }
+    },
+    "observed_difference": -0.3602600318021476,
+    "predicted_difference": 0.07413691907740114,
+    "counterfactual": {
+      "129": {
+        "baseline": -3.558047028382619,
+        "imprinting": 1.0499633798996608,
+        "maternal": 0.08304969547316432,
+        "paternal": 0.010711355158127845,
+        "switch_maternal_to_paternal": -0.07233834031503647
+      },
+      "CAST": {
+        "baseline": -3.5358503460884094,
+        "imprinting": 1.080534107486407,
+        "maternal": 0.0863019535318017,
+        "paternal": 0.010633204644545913,
+        "switch_maternal_to_paternal": -0.07566874888725579
+      }
+    },
+    "mae": 0.21719847543977436
+  },
+  {
+    "locus": "Cdkn1c upstream",
+    "fold": 0,
+    "region": "chr7:149763483-150649883",
+    "published_parent": "paternal",
+    "n_cpgs": 13,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.2566832025555748,
+        "predicted": 0.7015648025732774
+      },
+      "F1i_1": {
+        "observed": 0.6375298461249417,
+        "predicted": 0.6461117359308096
+      },
+      "F1r_0": {
+        "observed": 0.3344453485397758,
+        "predicted": 0.7108848144610723
+      },
+      "F1r_1": {
+        "observed": 0.6299445597266763,
+        "predicted": 0.6426548411448797
+      }
+    },
+    "observed_difference": -0.33817292737813365,
+    "predicted_difference": 0.061841519979330184,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.7213468551635742,
+        "imprinting": 0.13431715564085886,
+        "maternal": 0.7015648025732774,
+        "paternal": 0.6425976111338689,
+        "switch_maternal_to_paternal": -0.05896719143940843
+      },
+      "CAST": {
+        "baseline": 0.7520780655053946,
+        "imprinting": 0.1495835127738806,
+        "maternal": 0.7110997117482699,
+        "paternal": 0.6461117359308096,
+        "switch_maternal_to_paternal": -0.0649879758174603
+      }
+    },
+    "mae": 0.2106533092907676
+  },
+  {
+    "locus": "FR149454 promoter",
+    "fold": 1,
+    "region": "chr11:119119717-119120635",
+    "published_parent": "maternal",
+    "n_cpgs": 17,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7069009160773866,
+        "predicted": 0.699886699517568
+      },
+      "F1i_1": {
+        "observed": 0.17697598426088754,
+        "predicted": 0.6089232444763184
+      },
+      "F1r_0": {
+        "observed": 0.78559799472903,
+        "predicted": 0.7025980037801406
+      },
+      "F1r_1": {
+        "observed": 0.3098911669979169,
+        "predicted": 0.6006934923284194
+      }
+    },
+    "observed_difference": 0.502815879773806,
+    "predicted_difference": 0.09643398324648539,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.6226997270303614,
+        "imprinting": 0.2108707682174795,
+        "maternal": 0.6911056602702421,
+        "paternal": 0.6006934923284194,
+        "switch_maternal_to_paternal": -0.09041216794182272
+      },
+      "CAST": {
+        "baseline": 0.6689362245447495,
+        "imprinting": 0.22095412169309223,
+        "maternal": 0.7025980037801406,
+        "paternal": 0.6094846585217644,
+        "switch_maternal_to_paternal": -0.09311334525837622
+      }
+    },
+    "mae": 0.20319094826366035
+  },
+  {
+    "locus": "Dlk1",
+    "fold": 1,
+    "region": "chr12:110697919-110989333",
+    "published_parent": "paternal",
+    "n_cpgs": 25,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.35673814984799246,
+        "predicted": 0.5692345052957535
+      },
+      "F1i_1": {
+        "observed": 0.7274659503505075,
+        "predicted": 0.4490573722869158
+      },
+      "F1r_0": {
+        "observed": 0.22228239479405915,
+        "predicted": 0.5499861586093903
+      },
+      "F1r_1": {
+        "observed": 0.5917405170002434,
+        "predicted": 0.4550059175491333
+      }
+    },
+    "observed_difference": -0.37009296135434966,
+    "predicted_difference": 0.10757868703454734,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.04668119370937347,
+        "imprinting": 0.2772645926475525,
+        "maternal": 0.5752175092697144,
+        "paternal": 0.4550059175491333,
+        "switch_maternal_to_paternal": -0.1202115917205811
+      },
+      "CAST": {
+        "baseline": -0.0021073728799819945,
+        "imprinting": 0.21286031275987624,
+        "maternal": 0.5499861586093903,
+        "paternal": 0.4570686548948288,
+        "switch_maternal_to_paternal": -0.09291750371456148
+      }
+    },
+    "mae": 0.23883582419444851
+  },
+  {
+    "locus": "Dlk1-Gtl2 IG",
+    "fold": 1,
+    "region": "chr12:110697919-110989333",
+    "published_parent": "paternal",
+    "n_cpgs": 91,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.5050294802919342,
+        "predicted": 0.6881368380217325
+      },
+      "F1i_1": {
+        "observed": 0.8497567159475442,
+        "predicted": 0.6077992802574521
+      },
+      "F1r_0": {
+        "observed": 0.476005284232784,
+        "predicted": 0.6690241140978677
+      },
+      "F1r_1": {
+        "observed": 0.8521469406592146,
+        "predicted": 0.5947215147725828
+      }
+    },
+    "observed_difference": -0.3604344460410203,
+    "predicted_difference": 0.07732007854478262,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.5992906406358048,
+        "imprinting": 0.2054705700458406,
+        "maternal": 0.6830174582345145,
+        "paternal": 0.5947215147725828,
+        "switch_maternal_to_paternal": -0.0882959434619317
+      },
+      "CAST": {
+        "baseline": 0.6083442490998205,
+        "imprinting": 0.15983815225107328,
+        "maternal": 0.6690241140978677,
+        "paternal": 0.6074882785042564,
+        "switch_maternal_to_paternal": -0.06153583559361131
+      }
+    },
+    "mae": 0.21887726229290147
+  },
+  {
+    "locus": "Gtl2",
+    "fold": 1,
+    "region": "chr12:110697919-110989333",
+    "published_parent": "paternal",
+    "n_cpgs": 46,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.12018487749504629,
+        "predicted": 0.42733504536540007
+      },
+      "F1i_1": {
+        "observed": 0.8858165489012781,
+        "predicted": 0.36941169999366585
+      },
+      "F1r_0": {
+        "observed": 0.10665461317626271,
+        "predicted": 0.40357460968551184
+      },
+      "F1r_1": {
+        "observed": 0.8160740433096583,
+        "predicted": 0.3805957567833719
+      }
+    },
+    "observed_difference": -0.7375255507698137,
+    "predicted_difference": 0.04045109913693709,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.4124004285296668,
+        "imprinting": 0.08998369960033376,
+        "maternal": 0.4274188225036082,
+        "paternal": 0.38761204060005106,
+        "switch_maternal_to_paternal": -0.03980678190355713
+      },
+      "CAST": {
+        "baseline": -0.47585754331363284,
+        "imprinting": 0.08463483595329782,
+        "maternal": 0.4114778926191123,
+        "paternal": 0.37218674628630927,
+        "switch_maternal_to_paternal": -0.039291146332803006
+      }
+    },
+    "mae": 0.38898832495337543
+  },
+  {
+    "locus": "Gtl2-Mirg diffuse DMR",
+    "fold": 1,
+    "region": "chr12:110697919-110989333",
+    "published_parent": "paternal",
+    "n_cpgs": 956,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.5768557434278204,
+        "predicted": 0.7234102382129803
+      },
+      "F1i_1": {
+        "observed": 0.7583718592479809,
+        "predicted": 0.7373013245543671
+      },
+      "F1r_0": {
+        "observed": 0.5782121231746449,
+        "predicted": 0.7175791748850752
+      },
+      "F1r_1": {
+        "observed": 0.768425235968146,
+        "predicted": 0.7371078277949235
+      }
+    },
+    "observed_difference": -0.18586461430683082,
+    "predicted_difference": -0.016709869625617546,
+    "counterfactual": {
+      "129": {
+        "baseline": 1.0972990124529252,
+        "imprinting": -0.04419546516292639,
+        "maternal": 0.7232843765903217,
+        "paternal": 0.7399244052221585,
+        "switch_maternal_to_paternal": 0.01664002863183678
+      },
+      "CAST": {
+        "baseline": 1.075766509930724,
+        "imprinting": -0.038413514920888334,
+        "maternal": 0.7198017174728745,
+        "paternal": 0.7366588397972504,
+        "switch_maternal_to_paternal": 0.016857122324375973
+      }
+    },
+    "mae": 0.08457737234060664
+  },
+  {
+    "locus": "Nhlrc1 downstream",
+    "fold": 1,
+    "region": "chr13:47106179-47106298",
+    "published_parent": "maternal",
+    "n_cpgs": 8,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.6174934547809119,
+        "predicted": 0.265191413462162
+      },
+      "F1i_1": {
+        "observed": 0.38162455420268504,
+        "predicted": 0.2896798960864544
+      },
+      "F1r_0": {
+        "observed": 0.7135610603890679,
+        "predicted": 0.26786862313747406
+      },
+      "F1r_1": {
+        "observed": 0.546481045120751,
+        "predicted": 0.25820666551589966
+      }
+    },
+    "observed_difference": 0.20147445792327184,
+    "predicted_difference": -0.007413262501358986,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.0377696603536606,
+        "imprinting": 0.0175547250546515,
+        "maternal": 0.265191413462162,
+        "paternal": 0.25820666551589966,
+        "switch_maternal_to_paternal": -0.00698474794626236
+      },
+      "CAST": {
+        "baseline": -0.9518642127513885,
+        "imprinting": -0.054548025131225586,
+        "maternal": 0.26786862313747406,
+        "paternal": 0.2896798960864544,
+        "switch_maternal_to_paternal": 0.02181127294898033
+      }
+    },
+    "mae": 0.2945533790728564
+  },
+  {
+    "locus": "Slc38a4",
+    "fold": 1,
+    "region": "chr15:96884431-96886172",
+    "published_parent": "maternal",
+    "n_cpgs": 42,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7853557468296236,
+        "predicted": 0.36503301696343854
+      },
+      "F1i_1": {
+        "observed": 0.14153086971268788,
+        "predicted": 0.412472356449474
+      },
+      "F1r_0": {
+        "observed": 0.8466553931105013,
+        "predicted": 0.37483348970006153
+      },
+      "F1r_1": {
+        "observed": 0.10494343800701819,
+        "predicted": 0.44744424194824406
+      }
+    },
+    "observed_difference": 0.6927684161102095,
+    "predicted_difference": -0.060025045867108995,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.4485151098952407,
+        "imprinting": -0.21233732200094632,
+        "maternal": 0.3546006094132151,
+        "paternal": 0.4497780977260499,
+        "switch_maternal_to_paternal": 0.09517748831283479
+      },
+      "CAST": {
+        "baseline": -0.41807084991818383,
+        "imprinting": -0.11702702841943219,
+        "maternal": 0.3817532094461577,
+        "paternal": 0.4306339103551138,
+        "switch_maternal_to_paternal": 0.048880700908956076
+      }
+    },
+    "mae": 0.3763967309886592
+  },
+  {
+    "locus": "6330408a02Rik 3' end",
+    "fold": 1,
+    "region": "chr7:13846427-13846910",
+    "published_parent": "maternal",
+    "n_cpgs": 26,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.47864149466285494,
+        "predicted": 0.5352261053479236
+      },
+      "F1i_1": {
+        "observed": 0.2553268135082655,
+        "predicted": 0.23636393961699112
+      },
+      "F1r_0": {
+        "observed": 0.6318702659043085,
+        "predicted": 0.4733196425437927
+      },
+      "F1r_1": {
+        "observed": 0.32268089881133366,
+        "predicted": 0.22688597500324248
+      }
+    },
+    "observed_difference": 0.2662520241237821,
+    "predicted_difference": 0.2726479166357414,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.5484060954589111,
+        "imprinting": 0.6870755805419042,
+        "maternal": 0.534526296533071,
+        "paternal": 0.22636679330697426,
+        "switch_maternal_to_paternal": -0.30815950322609675
+      },
+      "CAST": {
+        "baseline": -0.6437371396101438,
+        "imprinting": 0.5328357173846319,
+        "maternal": 0.47242212754029494,
+        "paternal": 0.2369934320449829,
+        "switch_maternal_to_paternal": -0.23542869549531203
+      }
+    },
+    "mae": 0.0824732579362375
+  },
+  {
+    "locus": "Snurf/Snrpn",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 38,
+    "cells": {
+      "F1r_0": {
+        "observed": 0.8782181627964499,
+        "predicted": 0.5611775859313852
+      },
+      "F1r_1": {
+        "observed": 0.10182864862226544,
+        "predicted": 0.46878116621690635
+      },
+      "F1i_0": {
+        "observed": 0.8176491408356753,
+        "predicted": 0.6436247352896065
+      },
+      "F1i_1": {
+        "observed": 0.07476219884067685,
+        "predicted": 0.45887911165582723
+      }
+    },
+    "observed_difference": 0.7596382280845915,
+    "predicted_difference": 0.13857102167412907,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.17993847006245664,
+        "imprinting": 0.3732076824495667,
+        "maternal": 0.6285374384177359,
+        "paternal": 0.4525653186597322,
+        "switch_maternal_to_paternal": -0.1759721197580037
+      },
+      "CAST": {
+        "baseline": -0.04120050919683356,
+        "imprinting": 0.2656126379182464,
+        "maternal": 0.5523149402518022,
+        "paternal": 0.43166682947623103,
+        "switch_maternal_to_paternal": -0.12064811077557114
+      }
+    },
+    "mae": 0.3105336032052312
+  },
+  {
+    "locus": "Snrpn U exon",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 2,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8003885381253035,
+        "predicted": 0.8158886730670929
+      },
+      "F1i_1": {
+        "observed": 0.08712715855572999,
+        "predicted": 0.7685748934745789
+      },
+      "F1r_0": {
+        "observed": 0.7660753880266076,
+        "predicted": 0.817620187997818
+      },
+      "F1r_1": {
+        "observed": 0.4343629343629344,
+        "predicted": 0.7565765678882599
+      }
+    },
+    "observed_difference": 0.5224869166166234,
+    "predicted_difference": 0.05417869985103607,
+    "counterfactual": {
+      "129": {
+        "baseline": 1.3114608526229858,
+        "imprinting": 0.17745055258274078,
+        "maternal": 0.8158886730670929,
+        "paternal": 0.7565765678882599,
+        "switch_maternal_to_paternal": -0.05931210517883301
+      },
+      "CAST": {
+        "baseline": 1.35030996799469,
+        "imprinting": 0.1500283181667328,
+        "maternal": 0.817620187997818,
+        "paternal": 0.7685748934745789,
+        "switch_maternal_to_paternal": -0.049045294523239136
+      }
+    },
+    "mae": 0.26767657583929355
+  },
+  {
+    "locus": "U80893 5' upstream",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 5,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7975649350649351,
+        "predicted": 0.8269813895225525
+      },
+      "F1i_1": {
+        "observed": 0.14085920840484736,
+        "predicted": 0.8067627310752868
+      },
+      "F1r_0": {
+        "observed": 0.8118131868131868,
+        "predicted": 0.823258638381958
+      },
+      "F1r_1": {
+        "observed": 0.3369747899159664,
+        "predicted": 0.8114254117012024
+      }
+    },
+    "observed_difference": 0.5657720617786541,
+    "predicted_difference": 0.01602594256401063,
+    "counterfactual": {
+      "129": {
+        "baseline": 1.5275834560394288,
+        "imprinting": 0.06048696264624596,
+        "maternal": 0.8269813895225525,
+        "paternal": 0.8114254117012024,
+        "switch_maternal_to_paternal": -0.015555977821350098
+      },
+      "CAST": {
+        "baseline": 1.5004584550857545,
+        "imprinting": 0.06104557737708092,
+        "maternal": 0.823258638381958,
+        "paternal": 0.8067627310752868,
+        "switch_maternal_to_paternal": -0.016495907306671165
+      }
+    },
+    "mae": 0.29530401262051603
+  },
+  {
+    "locus": "mir344b",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 5,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7332698654224081,
+        "predicted": 0.6829257249832154
+      },
+      "F1i_1": {
+        "observed": 0.3953976041787553,
+        "predicted": 0.7875944256782532
+      },
+      "F1r_0": {
+        "observed": 0.6702931345980125,
+        "predicted": 0.6848161458969116
+      },
+      "F1r_1": {
+        "observed": 0.34540371809101,
+        "predicted": 0.7765061497688294
+      }
+    },
+    "observed_difference": 0.33138083887532765,
+    "predicted_difference": -0.0981793522834778,
+    "counterfactual": {
+      "129": {
+        "baseline": 1.0350845575332641,
+        "imprinting": -0.21294304728507996,
+        "maternal": 0.6829257249832154,
+        "paternal": 0.7765061497688294,
+        "switch_maternal_to_paternal": 0.09358042478561401
+      },
+      "CAST": {
+        "baseline": 1.0722587704658508,
+        "imprinting": -0.2432836890220642,
+        "maternal": 0.6848161458969116,
+        "paternal": 0.7875944256782532,
+        "switch_maternal_to_paternal": 0.10277827978134157
+      }
+    },
+    "mae": 0.2220416012288523
+  },
+  {
+    "locus": "mir344",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 2,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7199248120300752,
+        "predicted": 0.7729900181293488
+      },
+      "F1i_1": {
+        "observed": 0.13333333333333333,
+        "predicted": 0.790260910987854
+      },
+      "F1r_0": {
+        "observed": 0.6767399267399268,
+        "predicted": 0.7533881068229675
+      },
+      "F1r_1": {
+        "observed": 0.11324786324786325,
+        "predicted": 0.8197547495365143
+      }
+    },
+    "observed_difference": 0.5750417710944027,
+    "predicted_difference": -0.041818767786026,
+    "counterfactual": {
+      "129": {
+        "baseline": 1.3980823755264282,
+        "imprinting": -0.15905972570180893,
+        "maternal": 0.7729900181293488,
+        "paternal": 0.8197547495365143,
+        "switch_maternal_to_paternal": 0.04676473140716553
+      },
+      "CAST": {
+        "baseline": 1.2288142442703247,
+        "imprinting": -0.10277462191879749,
+        "maternal": 0.7533881068229675,
+        "paternal": 0.790260910987854,
+        "switch_maternal_to_paternal": 0.036872804164886475
+      }
+    },
+    "mae": 0.3732869625313715
+  },
+  {
+    "locus": "mir344-2",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 2,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.6528571428571428,
+        "predicted": 0.7073519825935364
+      },
+      "F1i_1": {
+        "observed": 0.345,
+        "predicted": 0.7536325454711914
+      },
+      "F1r_0": {
+        "observed": 0.672328086164043,
+        "predicted": 0.7097024619579315
+      },
+      "F1r_1": {
+        "observed": 0.12070282658517953,
+        "predicted": 0.7511468529701233
+      }
+    },
+    "observed_difference": 0.4297412012180032,
+    "predicted_difference": -0.0438624769449234,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.9944186210632324,
+        "imprinting": -0.11119738966226578,
+        "maternal": 0.7073519825935364,
+        "paternal": 0.7511468529701233,
+        "switch_maternal_to_paternal": 0.043794870376586914
+      },
+      "CAST": {
+        "baseline": 1.0068395733833313,
+        "imprinting": -0.11220765858888626,
+        "maternal": 0.7097024619579315,
+        "paternal": 0.7536325454711914,
+        "switch_maternal_to_paternal": 0.04393008351325989
+      }
+    },
+    "mae": 0.2827364468466043
+  },
+  {
+    "locus": "mir344g",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 3,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.85,
+        "predicted": 0.7615601023038229
+      },
+      "F1i_1": {
+        "observed": 0.5234724742891712,
+        "predicted": 0.8370387752850851
+      },
+      "F1r_0": {
+        "observed": 0.9714285714285714,
+        "predicted": 0.7731926242510477
+      },
+      "F1r_1": {
+        "observed": 0.45216049382716045,
+        "predicted": 0.8263463179270426
+      }
+    },
+    "observed_difference": 0.42289780165611984,
+    "predicted_difference": -0.06431618332862854,
+    "counterfactual": {
+      "129": {
+        "baseline": 1.4232823650042217,
+        "imprinting": -0.21412918468316397,
+        "maternal": 0.7615601023038229,
+        "paternal": 0.8263463179270426,
+        "switch_maternal_to_paternal": 0.06478621562321973
+      },
+      "CAST": {
+        "baseline": 1.472384254137675,
+        "imprinting": -0.21786966919898987,
+        "maternal": 0.7731926242510477,
+        "paternal": 0.8370387752850851,
+        "switch_maternal_to_paternal": 0.06384615103403735
+      }
+    },
+    "mae": 0.24360699249237422
+  },
+  {
+    "locus": "AK086712 promoter",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 9,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.6288340297729026,
+        "predicted": 0.5384365850024753
+      },
+      "F1i_1": {
+        "observed": 0.01764195507567724,
+        "predicted": 0.6700389385223389
+      },
+      "F1r_0": {
+        "observed": 0.6963954693281207,
+        "predicted": 0.6075795292854309
+      },
+      "F1r_1": {
+        "observed": 0.04292929292929292,
+        "predicted": 0.6494584414694045
+      }
+    },
+    "observed_difference": 0.6323291255480266,
+    "predicted_difference": -0.08674063285191858,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.3859032425615523,
+        "imprinting": -0.23162701394822863,
+        "maternal": 0.5384365850024753,
+        "paternal": 0.6494584414694045,
+        "switch_maternal_to_paternal": 0.11102185646692919
+      },
+      "CAST": {
+        "baseline": 0.5775794088840485,
+        "imprinting": -0.1370142044292556,
+        "maternal": 0.6075795292854309,
+        "paternal": 0.6700389385223389,
+        "switch_maternal_to_paternal": 0.06245940923690796
+      }
+    },
+    "mae": 0.35953487919997257
+  },
+  {
+    "locus": "Ndn",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 8,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.19982947425381636,
+        "predicted": 0.41646552085876465
+      },
+      "F1i_1": {
+        "observed": 0.004629629629629629,
+        "predicted": 0.1983406711369753
+      },
+      "F1r_0": {
+        "observed": 0.3947457295721573,
+        "predicted": 0.5048526078462601
+      },
+      "F1r_1": {
+        "observed": 0.005434782608695652,
+        "predicted": 0.22740904614329338
+      }
+    },
+    "observed_difference": 0.2922553957938242,
+    "predicted_difference": 0.24778420571237803,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.7826551720499992,
+        "imprinting": 0.4424516558647156,
+        "maternal": 0.41646552085876465,
+        "paternal": 0.22740904614329338,
+        "switch_maternal_to_paternal": -0.18905647471547127
+      },
+      "CAST": {
+        "baseline": -0.6898137703537941,
+        "imprinting": 0.7092863619327545,
+        "maternal": 0.5048526078462601,
+        "paternal": 0.1983406711369753,
+        "switch_maternal_to_paternal": -0.3065119367092848
+      }
+    },
+    "mae": 0.1856070574802486
+  },
+  {
+    "locus": "Magel2 promoter",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 18,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.3974706752789323,
+        "predicted": 0.4762185944451226
+      },
+      "F1i_1": {
+        "observed": 0.020433653839586275,
+        "predicted": 0.31910748448636794
+      },
+      "F1r_0": {
+        "observed": 0.5428612383982777,
+        "predicted": 0.4869857542216778
+      },
+      "F1r_1": {
+        "observed": 0.011143646526711041,
+        "predicted": 0.33207695558667183
+      }
+    },
+    "observed_difference": 0.45437730665545634,
+    "predicted_difference": 0.1560099542968803,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.40858222502801156,
+        "imprinting": 0.3136139031913545,
+        "maternal": 0.4762185944451226,
+        "paternal": 0.3293873369693756,
+        "switch_maternal_to_paternal": -0.146831257475747
+      },
+      "CAST": {
+        "baseline": -0.4034210770494408,
+        "imprinting": 0.36855606734752655,
+        "maternal": 0.49099213381608325,
+        "paternal": 0.31910748448636794,
+        "switch_maternal_to_paternal": -0.1718846493297153
+      }
+    },
+    "mae": 0.18855763576238316
+  },
+  {
+    "locus": "Magel2-Mrkn3 intergenic",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 17,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.3725524475524475,
+        "predicted": 0.40199245015780133
+      },
+      "F1i_1": {
+        "observed": 0.1147757701986604,
+        "predicted": 0.1667530690630277
+      },
+      "F1r_0": {
+        "observed": 0.5639211046292778,
+        "predicted": 0.2586509883403778
+      },
+      "F1r_1": {
+        "observed": 0.057317955092722896,
+        "predicted": 0.26124413311481476
+      }
+    },
+    "observed_difference": 0.382189913445171,
+    "predicted_difference": 0.11632311816016834,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.7351119763710919,
+        "imprinting": 0.3180983741493786,
+        "maternal": 0.39783164858818054,
+        "paternal": 0.26382206993944507,
+        "switch_maternal_to_paternal": -0.13400957864873547
+      },
+      "CAST": {
+        "baseline": -1.3889279172700995,
+        "imprinting": 0.31234210729599,
+        "maternal": 0.25858962535858154,
+        "paternal": 0.1645450911977712,
+        "switch_maternal_to_paternal": -0.09404453416081035
+      }
+    },
+    "mae": 0.14765339894517826
+  },
+  {
+    "locus": "Mkrn3",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 16,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.6939624211936642,
+        "predicted": 0.6445582546293736
+      },
+      "F1i_1": {
+        "observed": 0.13665161572986553,
+        "predicted": 0.5454700849950314
+      },
+      "F1r_0": {
+        "observed": 0.6850265093197595,
+        "predicted": 0.5967525184154511
+      },
+      "F1r_1": {
+        "observed": 0.16636542098117052,
+        "predicted": 0.5502412041028341
+      }
+    },
+    "observed_difference": 0.5379859469011938,
+    "predicted_difference": 0.0727997419734796,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.46908325515687466,
+        "imprinting": 0.14001236576586962,
+        "maternal": 0.6445582546293736,
+        "paternal": 0.5648816451430321,
+        "switch_maternal_to_paternal": -0.07967660948634148
+      },
+      "CAST": {
+        "baseline": 0.3439633250236511,
+        "imprinting": 0.08979034703224897,
+        "maternal": 0.6032617967575788,
+        "paternal": 0.5454700849950314,
+        "switch_maternal_to_paternal": -0.05779171176254749
+      }
+    },
+    "mae": 0.23259310246385712
+  },
+  {
+    "locus": "Peg12",
+    "fold": 1,
+    "region": "chr7:67148026-69609019",
+    "published_parent": "maternal",
+    "n_cpgs": 24,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.3824680590262452,
+        "predicted": 0.05650962873672446
+      },
+      "F1i_1": {
+        "observed": 0.02164462168850445,
+        "predicted": 0.025821195915341377
+      },
+      "F1r_0": {
+        "observed": 0.3951082414690818,
+        "predicted": 0.0529623729261485
+      },
+      "F1r_1": {
+        "observed": 0.0035009919477185197,
+        "predicted": 0.02498318830674345
+      }
+    },
+    "observed_difference": 0.376215343429552,
+    "predicted_difference": 0.029333808720394067,
+    "counterfactual": {
+      "129": {
+        "baseline": -3.311646670103073,
+        "imprinting": 0.4154028999619186,
+        "maternal": 0.05650962873672446,
+        "paternal": 0.025274810769284766,
+        "switch_maternal_to_paternal": -0.031234817967439692
+      },
+      "CAST": {
+        "baseline": -3.3155643343925476,
+        "imprinting": 0.3858251379181941,
+        "maternal": 0.05529477012654146,
+        "paternal": 0.025821195915341377,
+        "switch_maternal_to_paternal": -0.02947357421120008
+      }
+    },
+    "mae": 0.17344076735457897
+  },
+  {
+    "locus": "Plagl1",
+    "fold": 2,
+    "region": "chr10:12809928-12812145",
+    "published_parent": "maternal",
+    "n_cpgs": 36,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7909152634967963,
+        "predicted": 0.34694614495549886
+      },
+      "F1i_1": {
+        "observed": 0.15160197864915506,
+        "predicted": 0.3126369025026049
+      },
+      "F1r_0": {
+        "observed": 0.8132831753349471,
+        "predicted": 0.37608717864050584
+      },
+      "F1r_1": {
+        "observed": 0.1371518457761559,
+        "predicted": 0.32715389417374835
+      }
+    },
+    "observed_difference": 0.6577223072032162,
+    "predicted_difference": 0.041621263459825725,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.8165669002466731,
+        "imprinting": 0.1740125639157163,
+        "maternal": 0.35307247357236016,
+        "paternal": 0.31942234167622197,
+        "switch_maternal_to_paternal": -0.03365013189613819
+      },
+      "CAST": {
+        "baseline": -0.7777107010285059,
+        "imprinting": 0.21995883931716284,
+        "maternal": 0.3726596414215035,
+        "paternal": 0.3205999508500099,
+        "switch_maternal_to_paternal": -0.052059690571493566
+      }
+    },
+    "mae": 0.30805052187169524
+  },
+  {
+    "locus": "Grb10",
+    "fold": 2,
+    "region": "chr11:11923325-11935544",
+    "published_parent": "maternal",
+    "n_cpgs": 35,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.9080385313096181,
+        "predicted": 0.3221726447343826
+      },
+      "F1i_1": {
+        "observed": 0.08222014390316494,
+        "predicted": 0.18229054915053503
+      },
+      "F1r_0": {
+        "observed": 0.8721877464670984,
+        "predicted": 0.3567212490098817
+      },
+      "F1r_1": {
+        "observed": 0.10144997515952736,
+        "predicted": 0.21282310664121593
+      }
+    },
+    "observed_difference": 0.7982780793570121,
+    "predicted_difference": 0.1418901189762567,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.3757704189845494,
+        "imprinting": 0.5553062289953232,
+        "maternal": 0.3221726447343826,
+        "paternal": 0.18191376158169337,
+        "switch_maternal_to_paternal": -0.14025888315268925
+      },
+      "CAST": {
+        "baseline": -1.3708811742918832,
+        "imprinting": 0.5593446318592344,
+        "maternal": 0.32356700216020856,
+        "paternal": 0.18229054915053503,
+        "switch_maternal_to_paternal": -0.14127645300967354
+      }
+    },
+    "mae": 0.3281939801903777
+  },
+  {
+    "locus": "Grb10 DMR2 (intragenic)",
+    "fold": 2,
+    "region": "chr11:11923325-11935544",
+    "published_parent": "maternal",
+    "n_cpgs": 5,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7252535247911311,
+        "predicted": 0.6382245540618896
+      },
+      "F1i_1": {
+        "observed": 0.28203869778869783,
+        "predicted": 0.637480866909027
+      },
+      "F1r_0": {
+        "observed": 0.6506729128432983,
+        "predicted": 0.670875096321106
+      },
+      "F1r_1": {
+        "observed": 0.3127827551711223,
+        "predicted": 0.6416709423065186
+      }
+    },
+    "observed_difference": 0.39055249233730466,
+    "predicted_difference": 0.014973920583724987,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.5776918590068817,
+        "imprinting": -0.005653509497642517,
+        "maternal": 0.6382245540618896,
+        "paternal": 0.6416709423065186,
+        "switch_maternal_to_paternal": 0.0034463882446289507
+      },
+      "CAST": {
+        "baseline": 0.640875244140625,
+        "imprinting": 0.07547557651996613,
+        "maternal": 0.670875096321106,
+        "paternal": 0.637480866909027,
+        "switch_maternal_to_paternal": -0.033394229412078924
+      }
+    },
+    "mae": 0.19789037761569367
+  },
+  {
+    "locus": "Myo10 intragenic",
+    "fold": 2,
+    "region": "chr15:25643579-25643918",
+    "published_parent": "maternal",
+    "n_cpgs": 25,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.5479492850406472,
+        "predicted": 0.41515764221549034
+      },
+      "F1i_1": {
+        "observed": 0.37213848168209224,
+        "predicted": 0.5384343564510345
+      },
+      "F1r_0": {
+        "observed": 0.7377586401423882,
+        "predicted": 0.42546002626419066
+      },
+      "F1r_1": {
+        "observed": 0.46789743716450266,
+        "predicted": 0.625138430595398
+      }
+    },
+    "observed_difference": 0.22283600316822028,
+    "predicted_difference": -0.16147755928337576,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.08439112544059753,
+        "imprinting": -0.42923717260360716,
+        "maternal": 0.41490874767303465,
+        "paternal": 0.625138430595398,
+        "switch_maternal_to_paternal": 0.21022968292236333
+      },
+      "CAST": {
+        "baseline": -0.07394027113914489,
+        "imprinting": -0.22774313092231752,
+        "maternal": 0.42546002626419066,
+        "paternal": 0.5382864022254944,
+        "switch_maternal_to_paternal": 0.11282637596130374
+      }
+    },
+    "mae": 0.19215678122579802
+  },
+  {
+    "locus": "Pvt1 promoter",
+    "fold": 2,
+    "region": "chr15:61868725-61868885",
+    "published_parent": "maternal",
+    "n_cpgs": 10,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.34285831014555157,
+        "predicted": 0.6287267863750458
+      },
+      "F1i_1": {
+        "observed": 0.1180001956109344,
+        "predicted": 0.7482492923736572
+      },
+      "F1r_0": {
+        "observed": 0.6137745249855238,
+        "predicted": 0.5600641787052154
+      },
+      "F1r_1": {
+        "observed": 0.24224729229901643,
+        "predicted": 0.7573103666305542
+      }
+    },
+    "observed_difference": 0.29819267361056223,
+    "predicted_difference": -0.15838434696197512,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.833644050359726,
+        "imprinting": -0.30549056828022003,
+        "maternal": 0.6287267863750458,
+        "paternal": 0.7573103666305542,
+        "switch_maternal_to_paternal": 0.12858358025550842
+      },
+      "CAST": {
+        "baseline": 0.6662406146526336,
+        "imprinting": -0.4240141332149506,
+        "maternal": 0.5600641787052154,
+        "paternal": 0.7482492923736572,
+        "switch_maternal_to_paternal": 0.18818511366844182
+      }
+    },
+    "mae": 0.37122274840101577
+  },
+  {
+    "locus": "Mcts2/H13",
+    "fold": 2,
+    "region": "chr2:152512010-152533900",
+    "published_parent": "maternal",
+    "n_cpgs": 26,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.836771324189802,
+        "predicted": 0.7299276498647836
+      },
+      "F1i_1": {
+        "observed": 0.10584058201021986,
+        "predicted": 0.4305589749262883
+      },
+      "F1r_0": {
+        "observed": 0.8530558388258589,
+        "predicted": 0.7377252697944641
+      },
+      "F1r_1": {
+        "observed": 0.1051944752173448,
+        "predicted": 0.41024562597274783
+      }
+    },
+    "observed_difference": 0.7393960528940482,
+    "predicted_difference": 0.3134241593801058,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.2986592570176491,
+        "imprinting": 0.6980174447481449,
+        "maternal": 0.7299276498647836,
+        "paternal": 0.406955633025903,
+        "switch_maternal_to_paternal": -0.32297201683888066
+      },
+      "CAST": {
+        "baseline": 0.37980896693009597,
+        "imprinting": 0.664460210272899,
+        "maternal": 0.7392136569206531,
+        "paternal": 0.4305589749262883,
+        "switch_maternal_to_paternal": -0.3086546819943648
+      }
+    },
+    "mae": 0.2129859467569712
+  },
+  {
+    "locus": "H13 DMR2 (3' end)",
+    "fold": 2,
+    "region": "chr2:152512010-152533900",
+    "published_parent": "maternal",
+    "n_cpgs": 21,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.34759771583686205,
+        "predicted": 0.4094844048931485
+      },
+      "F1i_1": {
+        "observed": 0.034436821995958995,
+        "predicted": 0.07904573210648128
+      },
+      "F1r_0": {
+        "observed": 0.34527318799764617,
+        "predicted": 0.3883418911381772
+      },
+      "F1r_1": {
+        "observed": 0.018191764240322168,
+        "predicted": 0.0750915304218468
+      }
+    },
+    "observed_difference": 0.3201211587991135,
+    "predicted_difference": 0.32184451675149883,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.4473198368435813,
+        "imprinting": 1.0777555647350492,
+        "maternal": 0.4094844048931485,
+        "paternal": 0.07527332309456099,
+        "switch_maternal_to_paternal": -0.33421108179858755
+      },
+      "CAST": {
+        "baseline": -1.4653686228252591,
+        "imprinting": 1.0071938974516732,
+        "maternal": 0.388300359249115,
+        "paternal": 0.07904573210648128,
+        "switch_maternal_to_paternal": -0.30925462714263374
+      }
+    },
+    "mae": 0.0516160171222161
+  },
+  {
+    "locus": "Mest (Peg1)",
+    "fold": 2,
+    "region": "chr6:30685840-30689965",
+    "published_parent": "maternal",
+    "n_cpgs": 70,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7853064669222545,
+        "predicted": 0.32227241561289816
+      },
+      "F1i_1": {
+        "observed": 0.04574175577732466,
+        "predicted": 0.2615977330576806
+      },
+      "F1r_0": {
+        "observed": 0.854981476238023,
+        "predicted": 0.3304252390104991
+      },
+      "F1r_1": {
+        "observed": 0.03515797191724925,
+        "predicted": 0.2782024977298883
+      }
+    },
+    "observed_difference": 0.7796941077328519,
+    "predicted_difference": 0.056448711917914174,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.1965313684727465,
+        "imprinting": 0.19336785125945297,
+        "maternal": 0.3213315143649067,
+        "paternal": 0.26879644819668363,
+        "switch_maternal_to_paternal": -0.052535066168223066
+      },
+      "CAST": {
+        "baseline": -1.2116734464253698,
+        "imprinting": 0.1934765385729926,
+        "maternal": 0.31867482039545264,
+        "paternal": 0.2647572993167809,
+        "switch_maternal_to_paternal": -0.05391752107867176
+      }
+    },
+    "mae": 0.3616226979074688
+  },
+  {
+    "locus": "Zrsr1/Commd1",
+    "fold": 3,
+    "region": "chr11:22871545-22880300",
+    "published_parent": "maternal",
+    "n_cpgs": 58,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.87766624325701,
+        "predicted": 0.6124971145933324
+      },
+      "F1i_1": {
+        "observed": 0.06744788318162202,
+        "predicted": 0.342276025631211
+      },
+      "F1r_0": {
+        "observed": 0.8397920468582452,
+        "predicted": 0.4861304480978783
+      },
+      "F1r_1": {
+        "observed": 0.012880082402138854,
+        "predicted": 0.41926834684737185
+      }
+    },
+    "observed_difference": 0.8185651622657472,
+    "predicted_difference": 0.16854159510631395,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.1286356572447152,
+        "imprinting": 0.34110320590693377,
+        "maternal": 0.6056313951467646,
+        "paternal": 0.44822002484880646,
+        "switch_maternal_to_paternal": -0.1574113702979581
+      },
+      "CAST": {
+        "baseline": -0.316860922002073,
+        "imprinting": 0.4153934491091761,
+        "maternal": 0.519175982680814,
+        "paternal": 0.3360180569619968,
+        "switch_maternal_to_paternal": -0.18315792571881717
+      }
+    },
+    "mae": 0.3250117835797166
+  },
+  {
+    "locus": "Commd1 DMR2 (intragenic)",
+    "fold": 3,
+    "region": "chr11:22871545-22880300",
+    "published_parent": "maternal",
+    "n_cpgs": 4,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7730980349456856,
+        "predicted": 0.7611732482910156
+      },
+      "F1i_1": {
+        "observed": 0.29241642309097554,
+        "predicted": 0.6384908258914948
+      },
+      "F1r_0": {
+        "observed": 0.8016919142238835,
+        "predicted": 0.7594580948352814
+      },
+      "F1r_1": {
+        "observed": 0.3204869417862839,
+        "predicted": 0.6397896856069565
+      }
+    },
+    "observed_difference": 0.48094329214615483,
+    "predicted_difference": 0.12117541581392288,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.8687608689069748,
+        "imprinting": 0.2909761071205139,
+        "maternal": 0.7611732482910156,
+        "paternal": 0.6397896856069565,
+        "switch_maternal_to_paternal": -0.12138356268405914
+      },
+      "CAST": {
+        "baseline": 0.8622685521841049,
+        "imprinting": 0.2887847498059273,
+        "maternal": 0.7594580948352814,
+        "paternal": 0.6384908258914948,
+        "switch_maternal_to_paternal": -0.12096726894378662
+      }
+    },
+    "mae": 0.17988393816611598
+  },
+  {
+    "locus": "Casc1 intragenic",
+    "fold": 3,
+    "region": "chr6:145136212-145136335",
+    "published_parent": "maternal",
+    "n_cpgs": 9,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.5911088887724169,
+        "predicted": 0.7133266462220086
+      },
+      "F1i_1": {
+        "observed": 0.06325803825803826,
+        "predicted": 0.4857562681039174
+      },
+      "F1r_0": {
+        "observed": 0.0905181197944356,
+        "predicted": 0.7108117010858324
+      },
+      "F1r_1": {
+        "observed": 0.026410934744268075,
+        "predicted": 0.4850899974505107
+      }
+    },
+    "observed_difference": 0.2959790177822731,
+    "predicted_difference": 0.22664604087670642,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.42609941628244186,
+        "imprinting": 0.4858124554157257,
+        "maternal": 0.7133266462220086,
+        "paternal": 0.4850899974505107,
+        "switch_maternal_to_paternal": -0.2282366487714979
+      },
+      "CAST": {
+        "baseline": 0.42129924562242294,
+        "imprinting": 0.47834181785583496,
+        "maternal": 0.7108117010858324,
+        "paternal": 0.4857562681039174,
+        "switch_maternal_to_paternal": -0.22505543298191494
+      }
+    },
+    "mae": 0.40592215782327756
+  },
+  {
+    "locus": "Peg3/Usp29",
+    "fold": 3,
+    "region": "chr7:6680067-6685920",
+    "published_parent": "maternal",
+    "n_cpgs": 66,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8317739640035173,
+        "predicted": 0.5372779589432937
+      },
+      "F1i_1": {
+        "observed": 0.04474292419860225,
+        "predicted": 0.4537536262319638
+      },
+      "F1r_0": {
+        "observed": 0.8376163342611351,
+        "predicted": 0.5611831868688265
+      },
+      "F1r_1": {
+        "observed": 0.04479954785848061,
+        "predicted": 0.4493509344756603
+      }
+    },
+    "observed_difference": 0.7899239131037847,
+    "predicted_difference": 0.09767829255224802,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.06032664938406511,
+        "imprinting": 0.2555955555289984,
+        "maternal": 0.5416029827161268,
+        "paternal": 0.4443509110221357,
+        "switch_maternal_to_paternal": -0.09725207169399114
+      },
+      "CAST": {
+        "baseline": 0.01058080205411622,
+        "imprinting": 0.2658286602659659,
+        "maternal": 0.556053308374954,
+        "paternal": 0.4582999275263512,
+        "switch_maternal_to_paternal": -0.09775338084860286
+      }
+    },
+    "mae": 0.3461228102757684
+  },
+  {
+    "locus": "Inpp5f",
+    "fold": 3,
+    "region": "chr7:135831638-135831747",
+    "published_parent": "maternal",
+    "n_cpgs": 8,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8622486045650539,
+        "predicted": 0.3046695291996002
+      },
+      "F1i_1": {
+        "observed": 0.009259259259259259,
+        "predicted": 0.1816964652389288
+      },
+      "F1r_0": {
+        "observed": 0.8760510940970342,
+        "predicted": 0.3020935505628586
+      },
+      "F1r_1": {
+        "observed": 0.01244212962962963,
+        "predicted": 0.17967715859413147
+      }
+    },
+    "observed_difference": 0.8582991548865996,
+    "predicted_difference": 0.12269472796469927,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.1739756017923355,
+        "imprinting": 0.3450892008841038,
+        "maternal": 0.3046695291996002,
+        "paternal": 0.17967715859413147,
+        "switch_maternal_to_paternal": -0.12499237060546875
+      },
+      "CAST": {
+        "baseline": -1.1729812920093536,
+        "imprinting": 0.3324739560484886,
+        "maternal": 0.3020935505628586,
+        "paternal": 0.1816964652389288,
+        "switch_maternal_to_paternal": -0.12039708532392979
+      }
+    },
+    "mae": 0.36780221346095016
+  },
+  {
+    "locus": "Rasgrf1",
+    "fold": 3,
+    "region": "chr9:89771945-89780072",
+    "published_parent": "paternal",
+    "n_cpgs": 63,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.10202938191613531,
+        "predicted": 0.6189249441271922
+      },
+      "F1i_1": {
+        "observed": 0.8347731642833762,
+        "predicted": 0.48822026247860956
+      },
+      "F1r_0": {
+        "observed": 0.0748450668633272,
+        "predicted": 0.6274215291286337
+      },
+      "F1r_1": {
+        "observed": 0.8116078074160799,
+        "predicted": 0.4978247287458387
+      }
+    },
+    "observed_difference": -0.7347532614599968,
+    "predicted_difference": 0.13015074101568883,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.21494841906759474,
+        "imprinting": 0.3422626240385903,
+        "maternal": 0.6169058330475338,
+        "paternal": 0.4833221383511074,
+        "switch_maternal_to_paternal": -0.1335836946964264
+      },
+      "CAST": {
+        "baseline": 0.23892671567580057,
+        "imprinting": 0.3419201332661841,
+        "maternal": 0.6200792727962373,
+        "paternal": 0.48669697249692584,
+        "switch_maternal_to_paternal": -0.13338230029931147
+      }
+    },
+    "mae": 0.4324520012378428
+  },
+  {
+    "locus": "Gpr1/Zdbf2",
+    "fold": 4,
+    "region": "chr1:63296857-63327099",
+    "published_parent": "paternal",
+    "n_cpgs": 150,
+    "cells": {
+      "F1r_0": {
+        "observed": 0.06526841455562882,
+        "predicted": 0.6091268637941943
+      },
+      "F1r_1": {
+        "observed": 0.6588865208533253,
+        "predicted": 0.5730120350037597
+      },
+      "F1i_0": {
+        "observed": 0.08043453574111355,
+        "predicted": 0.5981864786448599
+      },
+      "F1i_1": {
+        "observed": 0.6230396808762148,
+        "predicted": 0.5850066675984559
+      }
+    },
+    "observed_difference": -0.5681116257163988,
+    "predicted_difference": 0.024647319918419286,
+    "counterfactual": {
+      "129": {
+        "baseline": 0.3621127292017142,
+        "imprinting": 0.10736046599845092,
+        "maternal": 0.6178396242856979,
+        "paternal": 0.5754337621480227,
+        "switch_maternal_to_paternal": -0.042405862137675276
+      },
+      "CAST": {
+        "baseline": 0.38146185589333376,
+        "imprinting": 0.048430754020810124,
+        "maternal": 0.6105421646436056,
+        "paternal": 0.5930559835086266,
+        "switch_maternal_to_paternal": -0.017486181134978906
+      }
+    },
+    "mae": 0.29637947281740906
+  },
+  {
+    "locus": "Neurog3 upstream",
+    "fold": 4,
+    "region": "chr10:61590706-61590749",
+    "published_parent": "maternal",
+    "n_cpgs": 9,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.7037758537758537,
+        "predicted": 0.4432454738352034
+      },
+      "F1i_1": {
+        "observed": 0.05877147543814211,
+        "predicted": 0.20120582812362248
+      },
+      "F1r_0": {
+        "observed": 0.6934996942246685,
+        "predicted": 0.5376337634192573
+      },
+      "F1r_1": {
+        "observed": 0.07232804232804232,
+        "predicted": 0.29624368747075397
+      }
+    },
+    "observed_difference": 0.633088015117169,
+    "predicted_difference": 0.24171486083004212,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.5475520160463121,
+        "imprinting": 0.31934156351619297,
+        "maternal": 0.4432454738352034,
+        "paternal": 0.29624368747075397,
+        "switch_maternal_to_paternal": -0.14700178636444944
+      },
+      "CAST": {
+        "baseline": -0.6151079403029548,
+        "imprinting": 0.7660655313067966,
+        "maternal": 0.5376337634192573,
+        "paternal": 0.20120582812362248,
+        "switch_maternal_to_paternal": -0.3364279352956348
+      }
+    },
+    "mae": 0.19568657714356338
+  },
+  {
+    "locus": "FR085584 promoter",
+    "fold": 4,
+    "region": "chr12:81269160-81269984",
+    "published_parent": "maternal",
+    "n_cpgs": 38,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.44556521557460127,
+        "predicted": 0.4815705002922761
+      },
+      "F1i_1": {
+        "observed": 0.12473046535483012,
+        "predicted": 0.3757880432041068
+      },
+      "F1r_0": {
+        "observed": 0.787563167583092,
+        "predicted": 0.4519036259200122
+      },
+      "F1r_1": {
+        "observed": 0.11394259972358092,
+        "predicted": 0.3574353005435016
+      }
+    },
+    "observed_difference": 0.4972276590396411,
+    "predicted_difference": 0.10012539123233996,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.333486101443046,
+        "imprinting": 0.2607834581285715,
+        "maternal": 0.4815705002922761,
+        "paternal": 0.3572665358844556,
+        "switch_maternal_to_paternal": -0.12430396440782049
+      },
+      "CAST": {
+        "baseline": -0.3552003604801078,
+        "imprinting": 0.16017849204179488,
+        "maternal": 0.4512790151332554,
+        "paternal": 0.3757880432041068,
+        "switch_maternal_to_paternal": -0.07549097192914861
+      }
+    },
+    "mae": 0.21655377626248798
+  },
+  {
+    "locus": "Airn/Igf2r",
+    "fold": 4,
+    "region": "chr17:12934626-12962696",
+    "published_parent": "maternal",
+    "n_cpgs": 51,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.878587749359228,
+        "predicted": 0.24714092433452606
+      },
+      "F1i_1": {
+        "observed": 0.05520735272709846,
+        "predicted": 0.20940338775515557
+      },
+      "F1r_0": {
+        "observed": 0.9115783101950695,
+        "predicted": 0.22412392369857648
+      },
+      "F1r_1": {
+        "observed": 0.11946322842880602,
+        "predicted": 0.2347932657817515
+      }
+    },
+    "observed_difference": 0.8077477391991965,
+    "predicted_difference": 0.013534097248097732,
+    "counterfactual": {
+      "129": {
+        "baseline": -1.319152675130788,
+        "imprinting": 0.16785453654387417,
+        "maternal": 0.24486744929762447,
+        "paternal": 0.20613302385397986,
+        "switch_maternal_to_paternal": -0.03873442544364461
+      },
+      "CAST": {
+        "baseline": -1.337602526826017,
+        "imprinting": 0.12063721918007907,
+        "maternal": 0.23264152790401496,
+        "paternal": 0.20788670214367846,
+        "switch_maternal_to_paternal": -0.024754825760336496
+      }
+    },
+    "mae": 0.3971068209755494
+  },
+  {
+    "locus": "Igf2r",
+    "fold": 4,
+    "region": "chr17:12934626-12962696",
+    "published_parent": "paternal",
+    "n_cpgs": 8,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.005895915678524374,
+        "predicted": 0.17371650971472263
+      },
+      "F1i_1": {
+        "observed": 0.13242582383056403,
+        "predicted": 0.06089593144133687
+      },
+      "F1r_0": {
+        "observed": 0.0,
+        "predicted": 0.16985137667506933
+      },
+      "F1r_1": {
+        "observed": 0.14203047456575682,
+        "predicted": 0.052882060408592224
+      }
+    },
+    "observed_difference": -0.13428019135889824,
+    "predicted_difference": 0.11489494726993144,
+    "counterfactual": {
+      "129": {
+        "baseline": -2.2350510358810425,
+        "imprinting": 0.6619277223944664,
+        "maternal": 0.17371650971472263,
+        "paternal": 0.052882060408592224,
+        "switch_maternal_to_paternal": -0.12083444930613041
+      },
+      "CAST": {
+        "baseline": -2.1739662885665894,
+        "imprinting": 0.5732967406511307,
+        "maternal": 0.16985137667506933,
+        "paternal": 0.06089593144133687,
+        "switch_maternal_to_paternal": -0.10895544523373246
+      }
+    },
+    "mae": 0.12458756931441484
+  },
+  {
+    "locus": "Peg10/Sgce",
+    "fold": 4,
+    "region": "chr6:4696303-4699370",
+    "published_parent": "maternal",
+    "n_cpgs": 51,
+    "cells": {
+      "F1i_0": {
+        "observed": 0.8982057462703962,
+        "predicted": 0.34827432098488015
+      },
+      "F1i_1": {
+        "observed": 0.07232534507264289,
+        "predicted": 0.33844014319280785
+      },
+      "F1r_0": {
+        "observed": 0.9213923541090923,
+        "predicted": 0.36588664672204424
+      },
+      "F1r_1": {
+        "observed": 0.025493184259050408,
+        "predicted": 0.35939885214680717
+      }
+    },
+    "observed_difference": 0.8608897855238975,
+    "predicted_difference": 0.008160986183654684,
+    "counterfactual": {
+      "129": {
+        "baseline": -0.6524865481199003,
+        "imprinting": 0.013489220364421023,
+        "maternal": 0.3475925075072868,
+        "paternal": 0.3458101375430238,
+        "switch_maternal_to_paternal": -0.0017823699642630086
+      },
+      "CAST": {
+        "baseline": -0.6360828800528657,
+        "imprinting": 0.05836280749416819,
+        "maternal": 0.36170824456448647,
+        "paternal": 0.3393273774315329,
+        "switch_maternal_to_paternal": -0.022380867132953564
+      }
+    },
+    "mae": 0.42636439967012146
+  }
+]

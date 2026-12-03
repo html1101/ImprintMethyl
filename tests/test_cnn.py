@@ -4,38 +4,17 @@ import unittest
 import torch
 from torch.nn import functional as F
 
-from models.cnn.model import CNNEncoder, CNNImprintingModel, ContextCNNEncoder, encode_sequences
+from models.cnn.model import CNNEncoder, CNNImprintingModel, CNNBackend, encode_sequences
 from models.common.imprinting import pooled_embedding
 
 
 class CNNTests(unittest.TestCase):
-    def test_context_position_padding_and_gradients(self):
-        torch.manual_seed(2)
-        encoder = ContextCNNEncoder(hidden_size=4)
-        ids, mask = encode_sequences(['A'*256, 'A'*256])
-        ids[0, 25:30] = 1
-        ids[1, 180:185] = 1
-        embeddings = pooled_embedding(encoder, ids, mask)
-        self.assertEqual(embeddings.shape, (2, 64))
-        self.assertFalse(torch.allclose(embeddings[0], embeddings[1]))
-        mask[:, :20] = False
-        first = pooled_embedding(encoder, ids, mask)
-        ids[:, :20] = 3
-        torch.testing.assert_close(first, pooled_embedding(encoder, ids, mask))
-        # The central representation must depend on bases well outside the
-        # legacy 11-base receptive field. Inspect the differentiable stem input.
-        saved = []
-        def capture(module, inputs):
-            inputs[0].requires_grad_(True)
-            saved.append(inputs[0])
-        handle = encoder.stem.register_forward_pre_hook(capture)
-        encoder(ids, mask)[0][:, 128].sum().backward()
-        handle.remove()
-        self.assertGreater(saved[0].grad[:, :, 64].abs().sum().item(), 0)
-        model = CNNImprintingModel('context', hidden_size=4)
-        model(ids, mask, torch.tensor([0, 1])).sum().backward()
-        for module in (model.b, model.baseline_head, model.imprinting_head):
-            self.assertGreater(sum(p.grad.abs().sum().item() for p in module.parameters()), 0)
+    def test_backend_width(self):
+        backend = CNNBackend(hidden_size=32)
+        self.assertEqual(backend.make_encoder().features[0].out_channels, 32)
+        self.assertEqual(backend.metadata['architecture'], 'legacy')
+        with self.assertRaises(ValueError):
+            CNNBackend(hidden_size=0)
 
     def test_encoding_and_original_convolution_pooling(self):
         ids, mask = encode_sequences(['acgtn?', 'AACGTA'])

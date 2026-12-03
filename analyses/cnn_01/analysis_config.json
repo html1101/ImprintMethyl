@@ -1,0 +1,21 @@
+{
+  "runs": "runs/01",
+  "archive": "genetic_data/processed/processed.zip",
+  "archive_member": "processed/methylation_cpg_counts_mm9.tsv.gz",
+  "member_size": 548852554,
+  "member_crc32": 1162357749,
+  "selected_loci": [
+    "H19 ICR",
+    "Kcnq1ot1",
+    "Airn/Igf2r",
+    "Snurf/Snrpn",
+    "Plagl1",
+    "Impact"
+  ],
+  "selection": "median retained CpG per named locus; both strains",
+  "source_hashes": {
+    "models/cnn/interpret.py": "cd67b074bffe8b6f5c41010a1ccba886329762e79825a727f781553011d13aaf",
+    "models/cnn/model.py": "ee1f3292b4852f6541b7c75f25e2ded7966d0d3f5f14652183ac6835f2d20866",
+    "models/common/imprinting.py": "36000efb9e905dcfc636a3d35c5e538c4b72fd575dc495b3720129b92b576630"
+  }
+}
