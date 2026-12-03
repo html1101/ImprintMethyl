@@ -294,3 +294,87 @@ Each array contains 15 jobs (five folds × three seeds), two concurrent by
 default. `PYTHON_BIN` can point to your prepared environment's interpreter.
 Nothing is submitted automatically. Full genomic runs have not yet been
 performed for these changes, so performance gains remain to be measured.
+
+## Reproduce the every-held-out-region scatter plot
+
+`plot_heldout_regions.py` replays all saved folds, checks their DMR sample counts,
+MSE and locus MAE against `metrics.json`, and draws one observed-versus-predicted
+maternal-minus-paternal contrast per published locus. It averages CpGs within
+parent/cross, then weights reciprocal crosses equally. Repeated chr19 loci are
+collapsed before averaging independent seeds. JSON beside each image records
+all plotted values, checkpoint hashes and replay checks.
+
+The best **complete five-fold G/P run by DMR MAE** currently available is
+`runs/01` (C, 64 convolution channels). The smallest five-fold DMR MAE across
+all retained models is the older B model with 32 channels; its advantage is
+small (0.2785 versus 0.2802), not evidence of a decisive overall winner.
+These are retrospective choices using historical test results.
+
+```bash
+OMP_NUM_THREADS=2 .venv/bin/python -m models.cnn.plot_heldout_regions \
+  --runs runs/01 --condition C_baseline_imprinting \
+  --counts analyses/cnn_01/dmr_counts.json \
+  --out plots/fig2_every_heldout_region_best_gp.png
+
+OMP_NUM_THREADS=2 .venv/bin/python -m models.cnn.plot_heldout_regions \
+  --runs runs/cnn_context_cv_local_01/legacy --condition B_sequence_plus_parent \
+  --counts analyses/cnn_01/dmr_counts.json \
+  --out plots/fig2_every_heldout_region_best_mae.png
+```
+
+Use `--archive genetic_data/processed/processed.zip` instead of `--counts` to
+re-extract measurements from the original archive. The cache is optional and
+all replays must match saved evaluation metrics. Run from the repository root
+so saved FASTA paths resolve. `--runs ROOT1 ROOT2 ROOT3` supports genuine
+independent seeds, each containing all folds; duplicate seed IDs are rejected.
+The available runs above have **one seed**, so their figures deliberately do
+not repeat the supplied reference image's “average of 3 seeds” claim. The
+original `plots/fig2_every_heldout_region.png` is preserved.
+
+
+## Repairing the validation-enabled fold regression
+
+The default CNN convolutions and strain-specific inputs are retained. The
+[checkpoint-selection repair](../common/README.md#checkpoint-selection-repair)
+replaces DMR-MAE-only selection with category/direction-balanced allele and
+reciprocal-contrast errors, excludes warmup-era snapshots, and preserves a last
+checkpoint. It leaves loss weight, head width and pooling unchanged for the
+selection-only matched diagnostic run. A separate matched fold-0 ablation found
+that adding `CONTRAST_WEIGHT=0.25` modestly improved reciprocal-difference fit,
+so the repaired local protocol now uses that value by default (override it by
+setting `CONTRAST_WEIGHT` before launch).
+
+From the repository root, run one new fold without overwriting old results:
+
+```bash
+FOLD=0 CV_OUT="$PWD/genetic_data/runs/cnn_repaired_local_02" bash models/cnn/local.sh
+```
+
+Omit `FOLD=0` for all five folds. `PYTHON_BIN` can select another environment.
+For a historical full-budget reference with the 32-channel CNN, unweighted MSE
+and no inner validation or direction balancing:
+
+```bash
+PROTOCOL=previous FOLD=0 bash models/cnn/local.sh
+```
+
+These protocols use different training splits, so compare them descriptively.
+On the matched fold-0 contrast ablation, DMR MAE changed from 0.328 to 0.322,
+reciprocal-difference correlation from -0.021 to 0.166, and held-out imprinted
+region AUROC/AP from 0.481/0.037 to 0.590/0.082. Correct parental direction
+rose from 6/13 to 7/13 overall, entirely from the maternal group: paternal-high
+direction remained 1/7. These are preliminary single-fold results, not evidence
+that the change will generalize across folds. The selection-only run and the
+contrast ablation both use the newer split and low-methylation weight 2.
+`models.cnn.audit_inputs` independently checks every raw table row's strain and
+maternal/paternal count correspondence; it does not validate wet-lab identity:
+
+```bash
+.venv/bin/python -m models.cnn.audit_inputs   --archive genetic_data/processed/processed.zip --out analyses/repair_input_audit.json
+```
+
+
+The one condition selector is useful for focused ablations: set
+`TRAIN_CONDITIONS=C_baseline_imprinting` to train only G/P. The resulting run
+contains that condition's metrics/checkpoints and must not be passed to the
+three-condition cross-validation summarizer.

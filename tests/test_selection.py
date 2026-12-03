@@ -131,6 +131,32 @@ class SelectionTests(unittest.TestCase):
         model.eval();restored.eval()
         self.assertTrue(torch.equal(model(ids,mask,torch.tensor([0,1])), restored(ids,mask,torch.tensor([0,1]))))
 
+    def test_balanced_score_penalizes_constant_and_wrong_parent_predictions(self):
+        from models.common.selection import balanced_validation_score
+        rows = (quartet(0) + quartet(1,parent='paternal',values=(.1,.9,.2,.8))
+                + quartet(2,'strain_associated',values=(.9,.1,.1,.9))
+                + quartet(3,'background',values=(.9,.9,.9,.9)))
+        perfect = [r[3] for r in rows]
+        self.assertEqual(balanced_validation_score(rows,perfect)['score'],0)
+        constant = balanced_validation_score(rows,[.45]*len(rows))
+        swapped = [r[3] for r in rows]
+        swapped[4:8] = [.9,.1,.8,.2]
+        self.assertGreater(balanced_validation_score(rows,swapped)['score'],0)
+        self.assertGreater(constant['components']['background'],.19)
+        # More CpGs in a locus do not change its influence on selection.
+        duplicate = rows + [(r[0]+100,)+r[1:] for r in rows[:4]]
+        self.assertAlmostEqual(constant['score'],balanced_validation_score(duplicate,[.45]*len(duplicate))['score'])
+
+    def test_warmup_cannot_be_selected_or_exhaust_patience(self):
+        model = nn.Linear(1,1)
+        best = BestCheckpoint(1,0,eligible_step=3,stop_after=6)
+        self.assertFalse(best.update(model,0,1))
+        self.assertIsNone(best.state)
+        self.assertFalse(best.update(model,.2,3))
+        self.assertEqual(best.step,3)
+        self.assertFalse(best.update(model,.3,4))
+        self.assertTrue(best.update(model,.3,6))
+
     def test_target_strata_split_the_boundary_and_low_f1(self):
         rows = quartet(0, values=(.01,.45,.5,.9))
         report = methylation_strata(rows, [.6,.6,.6,.9])

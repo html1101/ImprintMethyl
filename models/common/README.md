@@ -262,9 +262,9 @@ filter training data. Direction accuracy is also reported separately by parent
 and as `imprinting_direction_balanced_accuracy` (null without both directions).
 
 **Checkpoint selection.** `VAL_EVERY=100` checks and the final budgeted step
-measure validation DMR MAE, equally weighting published loci. The best snapshot
+measure a balanced validation score (defined below). The best snapshot
 is retained in CPU memory and restored before evaluation/checkpoint saving.
-`PATIENCE=5` stops after five checks without an improvement exceeding
+After the minimum training period, `PATIENCE=5` stops after five eligible checks without an improvement exceeding
 `MIN_DELTA=0`; `PATIENCE=0` disables early stopping but still restores the best
 snapshot. `EPOCHS` remains the maximum training budget. Each condition trains
 independently from the same `SEED`, not as sequential fine-tuning phases.
@@ -318,3 +318,35 @@ estimates of generalization for the predefined experiments; repeatedly choosing
 settings based on those scores turns them into another development set. A
 fresh final dataset and biological replication are still needed for strong
 claims, and neither contrast loss nor model attribution establishes causality.
+
+
+## Checkpoint-selection repair
+
+The first validation-enabled genomic run exposed a failure of DMR-mean MAE as
+our sole selection metric: it restored a nearly constant step-100 model even
+while overall validation methylation improved. The inputs and CNN are retained;
+selection now defaults to `VAL_SCORE=balanced` in both backends and experiment
+presets. This is a training-protocol repair, not proof of better paternal biology.
+
+The score is the equal mean of four terms: allele MSE for imprinted,
+strain-associated and background regions, plus reciprocal contrast MSE divided
+by four. The contrast term averages the three categories equally; division by
+four brings its possible squared-error range to [0,1]. Allele errors are
+calculated per observed CpG, before averaging within locus/region. Imprinted
+terms average loci within published maternal/paternal directions, then give
+the available directions equal weight. Both the baseline methylation and the
+signed same-strain parental difference therefore affect selection. Every term
+is logged in `balanced_score`; outer data never enter this calculation.
+
+`SELECT_AFTER=.1` excludes the first 10% of the planned step budget from
+checkpoint eligibility. `STOP_AFTER=.5` prevents stopping before half of that
+budget. Scores are still recorded throughout. These are fractions of planned
+steps, not epochs or wall time. Final-step validation ensures an eligible
+snapshot exists even in tiny runs. `VAL_SCORE=dmr_mae SELECT_AFTER=0 STOP_AFTER=0`
+replays the previous selection policy for controlled comparisons.
+
+CNN runs now save `<condition>.last.pt` before restoring the selected snapshot,
+in addition to the usual selected `<condition>.pt`. Last snapshots are for
+reproducible diagnosis; their outer-test performance must not choose the final
+model. This doubles checkpoint storage, not GPU model memory. Existing saved
+checkpoints and their inference interfaces remain compatible.

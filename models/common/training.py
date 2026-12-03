@@ -16,7 +16,7 @@ from .regions import (RegionLayout, RegionBatchSampler, keep_site, build_records
                       cap_training, cap_evaluation, extract_strain_windows, strain_for, detection_negatives)
 from .losses import methylation_mse, reciprocal_contrast_mse
 from .selection import (BestCheckpoint, cap_validation, direction_audit, region_scores,
-                        select_thresholds, detection_report, methylation_strata)
+                        select_thresholds, detection_report, methylation_strata, balanced_validation_score)
 
 
 def run(backend):
@@ -55,6 +55,11 @@ def run(backend):
     CONTRAST_WEIGHT = float(os.environ.get("CONTRAST_WEIGHT", "0"))
     VAL_EVERY = int(os.environ.get("VAL_EVERY", "100"))
     PATIENCE = int(os.environ.get("PATIENCE", "5"))
+    VAL_SCORE = os.environ.get("VAL_SCORE", "balanced")
+    SELECT_AFTER = float(os.environ.get("SELECT_AFTER", ".1"))
+    STOP_AFTER = float(os.environ.get("STOP_AFTER", ".5"))
+    if VAL_SCORE not in ('balanced','dmr_mae') or not 0 <= SELECT_AFTER <= STOP_AFTER <= 1:
+        raise ValueError('Require VAL_SCORE=balanced|dmr_mae and 0<=SELECT_AFTER<=STOP_AFTER<=1')
     MIN_DELTA = float(os.environ.get("MIN_DELTA", "0"))
     MIN_RECALL = float(os.environ.get("MIN_RECALL", ".8"))
     MIN_PRECISION = float(os.environ.get("MIN_PRECISION", ".5"))
@@ -65,6 +70,10 @@ def run(backend):
     # Validate selection settings before loading the large methylation archive.
     BestCheckpoint(PATIENCE, MIN_DELTA)
     select_thresholds([], MIN_RECALL, MIN_PRECISION)
+    CONDITIONS = tuple(x for x in os.environ.get("TRAIN_CONDITIONS", ",".join(("A_sequence_only", "B_sequence_plus_parent", CONDITION))).split(",") if x)
+    allowed_conditions = {"A_sequence_only", "B_sequence_plus_parent", CONDITION}
+    if not CONDITIONS or len(set(CONDITIONS)) != len(CONDITIONS) or not set(CONDITIONS) <= allowed_conditions:
+        raise ValueError(f"TRAIN_CONDITIONS must be a comma-separated subset of {sorted(allowed_conditions)}")
     AUTOS = {"chr%d" % i for i in range(1, 20)}
     random.seed(SEED); torch.manual_seed(SEED)
 
@@ -202,7 +211,7 @@ def run(backend):
                    torch.tensor([r[2] for r in b]).to(device), torch.tensor([r[3] for r in b], dtype=torch.float32).to(device), b)
 
     ymean = sum(r[3] for r in train) / len(train)
-    results = {"config": dict(win=WIN, train_pct=TRAIN_PCT, mincov=MINCOV, epochs=EPOCHS, batch=BATCH, maxtrain=MAXTRAIN, maxtest=MAXTEST, n_train=len(train), n_test=len(test), n_dmr=len(dmr)),
+    results = {"config": dict(win=WIN, train_pct=TRAIN_PCT, mincov=MINCOV, epochs=EPOCHS, batch=BATCH, maxtrain=MAXTRAIN, maxtest=MAXTEST, n_train=len(train), n_test=len(test), n_dmr=len(dmr), conditions=list(CONDITIONS)),
                "baseline_predict_train_mean": {"test_mse": sum((ymean - r[3]) ** 2 for r in test) / len(test), "dmr_mse": sum((ymean - r[3]) ** 2 for r in dmr) / max(len(dmr), 1)}}
     log("baseline", results["baseline_predict_train_mean"])
 
@@ -211,7 +220,7 @@ def run(backend):
     results["config"]["weight_decay"] = WEIGHT_DECAY
     results["config"]["validation"] = dict(enabled=VALIDATION, dmr_fold=(DMR_FOLD + 1) % DMR_FOLDS,
         background_pct=VALIDATION_PCT, background_block=VALIDATION_BLOCK, every=VAL_EVERY,
-        patience=PATIENCE, min_delta=MIN_DELTA, selection_metric="equal_locus_dmr_mae",
+        patience=PATIENCE, min_delta=MIN_DELTA, selection_metric=VAL_SCORE, select_after=SELECT_AFTER, stop_after=STOP_AFTER,
         n_records=len(validation), min_recall=MIN_RECALL, min_precision=MIN_PRECISION,
         selection_scope="inner validation only; outer folds and chr19 never used for selection")
     results["config"]["backend"] = backend.name
@@ -257,6 +266,8 @@ def run(backend):
         cross_mapping={"F1i": ["129", "CAST"], "F1r": ["CAST", "129"]})
 
     for cond, use_parent in (("A_sequence_only", False), ("B_sequence_plus_parent", True), (CONDITION, None)):
+        if cond not in CONDITIONS:
+            continue
         torch.manual_seed(SEED); random.seed(SEED)
         sampler = RegionBatchSampler(train, BATCH, seed=SEED, balance_direction=BALANCE_DIRECTION)
         # Reset the RNG and sampler for fair conditions; only the head design changes.
@@ -272,7 +283,7 @@ def run(backend):
         sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[backend.encoder_lr, 1e-3], total_steps=steps, pct_start=(0.05 if steps > 40 else 0.3 if steps > 3 else 0.5 / steps))
         log(cond, "training", steps, "steps")
         t0 = time.time(); step = 0; run = 0.0
-        best = BestCheckpoint(PATIENCE, MIN_DELTA)
+        best = BestCheckpoint(PATIENCE, MIN_DELTA, max(1, math.ceil(steps*SELECT_AFTER)), math.ceil(steps*STOP_AFTER))
         validation_history = []
         stopped = False
         # Write and flush each logged batch so progress survives interruption.
@@ -292,10 +303,13 @@ def run(backend):
                     opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
                     run = 0.98 * run + 0.02 * loss.item(); step += 1
                     if VALIDATION and (step % VAL_EVERY == 0 or step == steps):
-                        val_metrics, _ = evaluate(model, validation, batches, device_type=device.type)
-                        score = val_metrics['diagnostics']['dmr_mae']
+                        val_metrics, val_predictions = evaluate(model, validation, batches, device_type=device.type)
+                        balanced = balanced_validation_score(validation, val_predictions)
+                        score = balanced['score'] if VAL_SCORE == 'balanced' else val_metrics['diagnostics']['dmr_mae']
                         stopped = best.update(model, score, step)
-                        entry = dict(step=step, dmr_mae=score, mse=val_metrics['mse'],
+                        entry = dict(step=step, score=score, balanced_score=balanced,
+                                     dmr_mae=val_metrics['diagnostics']['dmr_mae'], mse=val_metrics['mse'],
+                                     eligible=step >= best.eligible_step,
                                      selected_step=best.step, stop=stopped)
                         validation_history.append(entry)
                         val_log.write(json.dumps(entry, allow_nan=False) + '\n')
@@ -317,6 +331,11 @@ def run(backend):
         selection = None
         res = {"train_minutes": (time.time() - t0) / 60, "steps_trained": step,
                "selected_step": best.step if VALIDATION else step, "early_stopped": stopped}
+        if backend.save_checkpoints:
+            # Preserve the last state for diagnosis; it is never selected using test scores.
+            torch.save({'model_state_dict': {k:v.detach().cpu() for k,v in model.state_dict().items()},
+                        'config': results['config'], 'condition': cond, 'selected_step': step,
+                        'checkpoint_role': 'last'}, OUT + '/' + cond + '.last.pt')
         if VALIDATION:
             model.load_state_dict(best.state)
             res['validation'], val_predictions = evaluate(model, validation, batches, device_type=device.type)

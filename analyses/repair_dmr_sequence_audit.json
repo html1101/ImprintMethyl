@@ -1,0 +1,40 @@
+{
+  "qc": {
+    "total_cpgs": 3029,
+    "kept_cpgs": 3017,
+    "non_cpg": 12,
+    "invalid_window": 0
+  },
+  "by_split_direction": {
+    "train_maternal": {
+      "cpgs_before": 452,
+      "cpgs_after": 451,
+      "identical_strain_windows": 0
+    },
+    "train_paternal": {
+      "cpgs_before": 177,
+      "cpgs_after": 177,
+      "identical_strain_windows": 0
+    },
+    "validation_maternal": {
+      "cpgs_before": 212,
+      "cpgs_after": 205,
+      "identical_strain_windows": 0
+    },
+    "validation_paternal": {
+      "cpgs_before": 940,
+      "cpgs_after": 938,
+      "identical_strain_windows": 2
+    },
+    "dmr_maternal": {
+      "cpgs_before": 420,
+      "cpgs_after": 418,
+      "identical_strain_windows": 0
+    },
+    "dmr_paternal": {
+      "cpgs_before": 828,
+      "cpgs_after": 828,
+      "identical_strain_windows": 0
+    }
+  }
+}

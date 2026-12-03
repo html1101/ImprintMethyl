@@ -1,0 +1,744 @@
+{
+  "sources": {
+    "new": "genetic_data/runs/cnn_weight2_cv_01/fold_0/metrics.json",
+    "previous_weight2": "genetic_data/runs/cnn_weight2_cv_01/legacy/fold_0/metrics.json",
+    "previous_gp64": "runs/01/fold_0/metrics.json"
+  },
+  "comparisons": {
+    "new": {
+      "A_sequence_only": {
+        "dmr": {
+          "dmr_mae": 0.320440676206041,
+          "methylation_accuracy": 0.473458904109589,
+          "methylation_macro_f1": 0.44953442967419566,
+          "methylation_false_positive_rate": 0.1304585152838428,
+          "methylation_recall": 0.21795774647887323,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": null,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 6
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.7009756593322831,
+          "methylation_macro_f1": 0.6378225424488622,
+          "methylation_false_positive_rate": 0.2719321148825065,
+          "methylation_recall": 0.6944286705785854,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": null,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 133,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.320440676206041,
+          "methylation_accuracy": 0.5690049958368026,
+          "methylation_macro_f1": 0.5686200871407042,
+          "methylation_false_positive_rate": 0.18935837245696402,
+          "methylation_recall": 0.4486199906440044,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.008192519461894398,
+          "imprinting_auroc": 0.4973821989528796,
+          "imprinting_auprc": 0.030456852791878174,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 191,
+          "imprinting_fn": 6
+        }
+      },
+      "B_sequence_plus_parent": {
+        "dmr": {
+          "dmr_mae": 0.3075981059281913,
+          "methylation_accuracy": 0.5244006849315068,
+          "methylation_macro_f1": 0.5197450183160758,
+          "methylation_false_positive_rate": 0.20578602620087336,
+          "methylation_recall": 0.3503521126760563,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.06758981477560672,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 1.0,
+          "imprinting_tp": 6,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 0
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.7257482595660348,
+          "methylation_macro_f1": 0.6558647964053665,
+          "methylation_false_positive_rate": 0.29321148825065274,
+          "methylation_recall": 0.7303299892737712,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": -0.005642720911564685,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 70,
+          "imprinting_tn": 63,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.3075981059281913,
+          "methylation_accuracy": 0.6102206494587843,
+          "methylation_macro_f1": 0.6064456405089008,
+          "methylation_false_positive_rate": 0.2297339593114241,
+          "methylation_recall": 0.5304849524403555,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.05337278169330588,
+          "imprinting_auroc": 0.7844677137870855,
+          "imprinting_auprc": 0.07669373991025959,
+          "imprinting_f1": 0.1411764705882353,
+          "imprinting_tp": 6,
+          "imprinting_fp": 73,
+          "imprinting_tn": 118,
+          "imprinting_fn": 0
+        }
+      },
+      "C_baseline_imprinting": {
+        "dmr": {
+          "dmr_mae": 0.3177872689099164,
+          "methylation_accuracy": 0.3925513698630137,
+          "methylation_macro_f1": 0.2824631883958836,
+          "methylation_false_positive_rate": 0.0,
+          "methylation_recall": 0.0007042253521126761,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": -0.12318218531617318,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 6
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.24559174754814778,
+          "methylation_macro_f1": 0.23131397426542444,
+          "methylation_false_positive_rate": 0.018929503916449087,
+          "methylation_recall": 0.06785917092561045,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": -0.01746142852380818,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 133,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.3177872689099164,
+          "methylation_accuracy": 0.3423189009159034,
+          "methylation_macro_f1": 0.2674827388124529,
+          "methylation_false_positive_rate": 0.004694835680751174,
+          "methylation_recall": 0.016996725401528145,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": -0.053520264739002676,
+          "imprinting_auroc": 0.5593368237347295,
+          "imprinting_auprc": 0.04433112060933804,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 191,
+          "imprinting_fn": 6
+        }
+      }
+    },
+    "previous_weight2": {
+      "A_sequence_only": {
+        "dmr": {
+          "dmr_mae": 0.31576963496896754,
+          "methylation_accuracy": 0.591181506849315,
+          "methylation_macro_f1": 0.5865969409122411,
+          "methylation_false_positive_rate": 0.3804585152838428,
+          "methylation_recall": 0.5728873239436619,
+          "imprinting_direction_accuracy": 0.23076923076923078,
+          "p_spearman": null,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 6
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.8582245032776056,
+          "methylation_macro_f1": 0.7660813603376747,
+          "methylation_false_positive_rate": 0.40757180156657963,
+          "methylation_recall": 0.9224556754369361,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": null,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 133,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.31576963496896754,
+          "methylation_accuracy": 0.7128434637801832,
+          "methylation_macro_f1": 0.6820746307040806,
+          "methylation_false_positive_rate": 0.39593114241001565,
+          "methylation_recall": 0.7670357087166693,
+          "imprinting_direction_accuracy": 0.23076923076923078,
+          "p_spearman": 0.004397498201605453,
+          "imprinting_auroc": 0.49214659685863876,
+          "imprinting_auprc": 0.030456852791878174,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 191,
+          "imprinting_fn": 6
+        }
+      },
+      "B_sequence_plus_parent": {
+        "dmr": {
+          "dmr_mae": 0.278273883512627,
+          "methylation_accuracy": 0.6545376712328768,
+          "methylation_macro_f1": 0.6443693875968686,
+          "methylation_false_positive_rate": 0.38100436681222705,
+          "methylation_recall": 0.6774647887323944,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.2374058995471881,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 1.0,
+          "imprinting_tp": 6,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 0
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.8463336551654047,
+          "methylation_macro_f1": 0.7523999061346966,
+          "methylation_false_positive_rate": 0.4080939947780679,
+          "methylation_recall": 0.9078175279197426,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": 0.023712763236811707,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 51,
+          "imprinting_tn": 82,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.278273883512627,
+          "methylation_accuracy": 0.7349084096586178,
+          "methylation_macro_f1": 0.7001554986316539,
+          "methylation_false_positive_rate": 0.40688575899843504,
+          "methylation_recall": 0.8055512240760955,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.13915942952201507,
+          "imprinting_auroc": 0.8490401396160558,
+          "imprinting_auprc": 0.27910504995106333,
+          "imprinting_f1": 0.12,
+          "imprinting_tp": 6,
+          "imprinting_fp": 88,
+          "imprinting_tn": 103,
+          "imprinting_fn": 0
+        }
+      },
+      "C_baseline_imprinting": {
+        "dmr": {
+          "dmr_mae": 0.2926262172877791,
+          "methylation_accuracy": 0.613013698630137,
+          "methylation_macro_f1": 0.6079686322034519,
+          "methylation_false_positive_rate": 0.36299126637554585,
+          "methylation_recall": 0.5975352112676057,
+          "imprinting_direction_accuracy": 0.5384615384615384,
+          "p_spearman": 0.05039471748429815,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 1.0,
+          "imprinting_tp": 6,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 0
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.8449870420244932,
+          "methylation_macro_f1": 0.7500914620227876,
+          "methylation_false_positive_rate": 0.4122715404699739,
+          "methylation_recall": 0.9071550255536627,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": 0.013998082946305439,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 41,
+          "imprinting_tn": 92,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.2926262172877791,
+          "methylation_accuracy": 0.7165903413821815,
+          "methylation_macro_f1": 0.6867153171918646,
+          "methylation_false_positive_rate": 0.38685446009389673,
+          "methylation_recall": 0.7681272415406206,
+          "imprinting_direction_accuracy": 0.5384615384615384,
+          "p_spearman": 0.06515550099811114,
+          "imprinting_auroc": 0.900523560209424,
+          "imprinting_auprc": 0.2340611647588392,
+          "imprinting_f1": 0.18461538461538463,
+          "imprinting_tp": 6,
+          "imprinting_fp": 53,
+          "imprinting_tn": 138,
+          "imprinting_fn": 0
+        }
+      }
+    },
+    "previous_gp64": {
+      "A_sequence_only": {
+        "dmr": {
+          "dmr_mae": 0.3235491435490307,
+          "methylation_accuracy": 0.6262842465753424,
+          "methylation_macro_f1": 0.5982575178671792,
+          "methylation_false_positive_rate": 0.5382096069868996,
+          "methylation_recall": 0.7323943661971831,
+          "imprinting_direction_accuracy": 0.3076923076923077,
+          "p_spearman": null,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 6
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.881523451394888,
+          "methylation_macro_f1": 0.7808072933054928,
+          "methylation_false_positive_rate": 0.47676240208877285,
+          "methylation_recall": 0.9681052432330115,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": null,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 133,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.3235491435490307,
+          "methylation_accuracy": 0.7432348043297252,
+          "methylation_macro_f1": 0.6889110622766352,
+          "methylation_false_positive_rate": 0.5107981220657277,
+          "methylation_recall": 0.8697957274286605,
+          "imprinting_direction_accuracy": 0.3076923076923077,
+          "p_spearman": 0.006632763094631851,
+          "imprinting_auroc": 0.49214659685863876,
+          "imprinting_auprc": 0.030456852791878174,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 0,
+          "imprinting_tn": 191,
+          "imprinting_fn": 6
+        }
+      },
+      "B_sequence_plus_parent": {
+        "dmr": {
+          "dmr_mae": 0.29248895710703704,
+          "methylation_accuracy": 0.6842893835616438,
+          "methylation_macro_f1": 0.6632804309846306,
+          "methylation_false_positive_rate": 0.44596069868995636,
+          "methylation_recall": 0.7683098591549296,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.19946269231646602,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.9090909090909091,
+          "imprinting_tp": 5,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 1
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.8779155444890493,
+          "methylation_macro_f1": 0.7760963338201015,
+          "methylation_false_positive_rate": 0.477023498694517,
+          "methylation_recall": 0.963688560792479,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": -0.03162510393743334,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 44,
+          "imprinting_tn": 89,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.29248895710703704,
+          "methylation_accuracy": 0.7656119900083264,
+          "methylation_macro_f1": 0.716588743866579,
+          "methylation_false_positive_rate": 0.47417840375586856,
+          "methylation_recall": 0.8850771869639794,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.09700108928437412,
+          "imprinting_auroc": 0.8516579406631762,
+          "imprinting_auprc": 0.23066499377974786,
+          "imprinting_f1": 0.18518518518518517,
+          "imprinting_tp": 5,
+          "imprinting_fp": 43,
+          "imprinting_tn": 148,
+          "imprinting_fn": 1
+        }
+      },
+      "C_baseline_imprinting": {
+        "dmr": {
+          "dmr_mae": 0.2827737008263627,
+          "methylation_accuracy": 0.6795804794520548,
+          "methylation_macro_f1": 0.6597835675670942,
+          "methylation_false_positive_rate": 0.4410480349344978,
+          "methylation_recall": 0.7573943661971831,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.3111881777508184,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.8,
+          "imprinting_tp": 4,
+          "imprinting_fp": 0,
+          "imprinting_tn": 0,
+          "imprinting_fn": 2
+        },
+        "test_chr19": {
+          "dmr_mae": null,
+          "methylation_accuracy": 0.8762640378067992,
+          "methylation_macro_f1": 0.777175612143473,
+          "methylation_false_positive_rate": 0.4620104438642298,
+          "methylation_recall": 0.9580099690832229,
+          "imprinting_direction_accuracy": null,
+          "p_spearman": -0.005552011985188724,
+          "imprinting_auroc": null,
+          "imprinting_auprc": null,
+          "imprinting_f1": 0.0,
+          "imprinting_tp": 0,
+          "imprinting_fp": 41,
+          "imprinting_tn": 92,
+          "imprinting_fn": 0
+        },
+        "imprinting_detection": {
+          "dmr_mae": 0.2827737008263627,
+          "methylation_accuracy": 0.7629059117402165,
+          "methylation_macro_f1": 0.7177227463912608,
+          "methylation_false_positive_rate": 0.4544600938967136,
+          "methylation_recall": 0.8711991267737408,
+          "imprinting_direction_accuracy": 0.46153846153846156,
+          "p_spearman": 0.1698805050754905,
+          "imprinting_auroc": 0.7897033158813264,
+          "imprinting_auprc": 0.17167783724895794,
+          "imprinting_f1": 0.11594202898550725,
+          "imprinting_tp": 4,
+          "imprinting_fp": 59,
+          "imprinting_tn": 132,
+          "imprinting_fn": 2
+        }
+      }
+    }
+  },
+  "validation_history": {
+    "A_sequence_only": [
+      {
+        "step": 100,
+        "dmr_mae": 0.2467881503367984,
+        "mse": 0.10743813901680671,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 200,
+        "dmr_mae": 0.2573994437168836,
+        "mse": 0.0720639635622329,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 300,
+        "dmr_mae": 0.253392742060639,
+        "mse": 0.07863644285537527,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 400,
+        "dmr_mae": 0.2591406273065758,
+        "mse": 0.07153228325401058,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 500,
+        "dmr_mae": 0.2744819490515968,
+        "mse": 0.07160091814708566,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 600,
+        "dmr_mae": 0.2593560889106144,
+        "mse": 0.09101202493996671,
+        "selected_step": 100,
+        "stop": true
+      }
+    ],
+    "B_sequence_plus_parent": [
+      {
+        "step": 100,
+        "dmr_mae": 0.2437071723464323,
+        "mse": 0.11501873948701606,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 200,
+        "dmr_mae": 0.26003624564990396,
+        "mse": 0.07036269330815789,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 300,
+        "dmr_mae": 0.26125635599709296,
+        "mse": 0.07593829749576977,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 400,
+        "dmr_mae": 0.2584475356696785,
+        "mse": 0.07029523696431762,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 500,
+        "dmr_mae": 0.26874757489036993,
+        "mse": 0.07053740508842316,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 600,
+        "dmr_mae": 0.24364175124376744,
+        "mse": 0.1028654048738764,
+        "selected_step": 600,
+        "stop": false
+      },
+      {
+        "step": 700,
+        "dmr_mae": 0.25391837226652764,
+        "mse": 0.08089606486385924,
+        "selected_step": 600,
+        "stop": false
+      },
+      {
+        "step": 800,
+        "dmr_mae": 0.2691232141817804,
+        "mse": 0.0806121364318131,
+        "selected_step": 600,
+        "stop": false
+      },
+      {
+        "step": 900,
+        "dmr_mae": 0.2572524803239964,
+        "mse": 0.08709977318518335,
+        "selected_step": 600,
+        "stop": false
+      },
+      {
+        "step": 1000,
+        "dmr_mae": 0.2675621722833657,
+        "mse": 0.07842630972478616,
+        "selected_step": 600,
+        "stop": false
+      },
+      {
+        "step": 1100,
+        "dmr_mae": 0.2671120641090371,
+        "mse": 0.08184322634063149,
+        "selected_step": 600,
+        "stop": true
+      }
+    ],
+    "C_baseline_imprinting": [
+      {
+        "step": 100,
+        "dmr_mae": 0.24276342732856188,
+        "mse": 0.12080590662468763,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 200,
+        "dmr_mae": 0.2678235826876915,
+        "mse": 0.07261347494505017,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 300,
+        "dmr_mae": 0.261247872055069,
+        "mse": 0.07600708957494731,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 400,
+        "dmr_mae": 0.2681132837989534,
+        "mse": 0.07635947118634624,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 500,
+        "dmr_mae": 0.27740964836340015,
+        "mse": 0.08156192359778663,
+        "selected_step": 100,
+        "stop": false
+      },
+      {
+        "step": 600,
+        "dmr_mae": 0.28253163396585246,
+        "mse": 0.08888961086093634,
+        "selected_step": 100,
+        "stop": true
+      }
+    ]
+  },
+  "config_changes": {
+    "encoder_config": {
+      "new": {
+        "architecture": "legacy",
+        "hidden_size": 32,
+        "receptive_field": 11,
+        "spatial_bins": 0,
+        "pooling": "global_max",
+        "central_bases": 101
+      },
+      "previous_weight2": {
+        "architecture": "legacy",
+        "hidden_size": 32,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      },
+      "previous_gp64": {
+        "architecture": "legacy",
+        "hidden_size": 64,
+        "receptive_field": 11,
+        "spatial_bins": 0
+      }
+    },
+    "head_config": {
+      "new": {
+        "width": 256,
+        "dropout": 0.0
+      },
+      "previous_weight2": null,
+      "previous_gp64": null
+    },
+    "loss_config": {
+      "new": {
+        "low_methylation_weight": 2.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted",
+        "contrast_weight": 0.0,
+        "contrast": "same-strain reciprocal fraction difference MSE"
+      },
+      "previous_weight2": {
+        "low_methylation_weight": 2.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      },
+      "previous_gp64": {
+        "low_methylation_weight": 1.0,
+        "threshold": 0.5,
+        "normalization": "sum(weight * squared_error) / sum(weight)",
+        "evaluation": "unweighted"
+      }
+    },
+    "validation": {
+      "new": {
+        "enabled": true,
+        "dmr_fold": 1,
+        "background_pct": 20,
+        "background_block": 1000000,
+        "every": 100,
+        "patience": 5,
+        "min_delta": 0.0,
+        "selection_metric": "equal_locus_dmr_mae",
+        "n_records": 8916,
+        "min_recall": 0.8,
+        "min_precision": 0.5,
+        "selection_scope": "inner validation only; outer folds and chr19 never used for selection"
+      },
+      "previous_weight2": null,
+      "previous_gp64": null
+    },
+    "n_train": {
+      "new": 142936,
+      "previous_weight2": 149308,
+      "previous_gp64": 149308
+    },
+    "n_dmr": {
+      "new": 4672,
+      "previous_weight2": 4672,
+      "previous_gp64": 4672
+    }
+  },
+  "evaluation_checks": {
+    "dmr": {
+      "n_new": 4672,
+      "n_previous": 4672,
+      "same_region_cross_keys": true,
+      "max_observed_difference": 0.0
+    },
+    "test_chr19": {
+      "n_new": 39358,
+      "n_previous": 39358,
+      "same_region_cross_keys": true,
+      "max_observed_difference": 0.0
+    },
+    "imprinting_detection": {
+      "n_new": 9608,
+      "n_previous": 9608,
+      "same_region_cross_keys": true,
+      "max_observed_difference": 0.0
+    }
+  },
+  "interpretation": [
+    "New C is worse on DMR MAE, chr19 accuracy/macro-F1, and imprinting ranking; reduced methylation FPR comes with collapsed high-methylation recall.",
+    "Checkpoint selection by DMR MAE alone restored C step 100 of 2234 planned steps; all-allele validation MSE improved at step 200. Later checkpoints are not retained, so their outer-test performance is unknown.",
+    "New protocol changes inner split, direction sampling and checkpoint selection together. Weight2 was already present in the older 32-channel comparison; this is not evidence that weighting alone caused the regression.",
+    "Only one complete new fold; fold_1 is partial and is excluded. Contrast weight, head dropout and central-global pooling were not enabled.",
+    "Prioritize a predefined validation objective covering background methylation and parental contrast alongside equal-locus DMR fit, and a minimum warmup before stopping. Evaluate matched variants rather than adopt these settings as improved.",
+    "Historical model selection is retrospective; lowest complete five-fold DMR MAE is older 32-channel B, strongest complete G/P by DMR MAE is runs/01 C; the small difference does not establish superiority."
+  ]
+}

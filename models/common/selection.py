@@ -147,18 +147,67 @@ def direction_audit(records, weak_delta=.1):
 
 class BestCheckpoint:
     """CPU snapshots avoid an extra model on GPU. Patience counts validation checks."""
-    def __init__(self, patience=5, min_delta=0.0):
+    def __init__(self, patience=5, min_delta=0.0, eligible_step=0, stop_after=0):
         if patience < 0 or min_delta < 0 or not math.isfinite(min_delta):
             raise ValueError('Invalid early-stopping configuration')
+        self.eligible_step, self.stop_after = eligible_step, stop_after
         self.patience, self.min_delta = patience, min_delta
         self.best, self.step, self.bad, self.state = math.inf, None, 0, None
 
     def update(self, model, score, step):
         if not math.isfinite(score):
             raise ValueError('Non-finite validation selection score')
+        if step < self.eligible_step:
+            return False
         if score < self.best - self.min_delta:
             self.best, self.step, self.bad = score, step, 0
             self.state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
             self.bad += 1
-        return bool(self.patience and self.bad >= self.patience)
+        return bool(step >= self.stop_after and self.patience and self.bad >= self.patience)
+
+
+def balanced_validation_score(records, predictions):
+    """Four equally weighted fraction-space errors, computed on inner data only.
+
+    Allele MSE for imprinted, strain-associated and background regions, plus
+    same-strain reciprocal contrast MSE. Average sites within locus/region;
+    imprinted loci additionally receive equal maternal/paternal direction weight.
+    This prevents a near-constant predictor from winning on DMR mean MAE alone.
+    """
+    from .regions import strain_for
+    cells = defaultdict(dict)
+    allele = defaultdict(list)
+    metadata = {}
+    for r, pred in zip(records, predictions):
+        unit = (r[7], r[6] if r[7] == 'imprinted' else r[8])
+        allele[unit].append((float(pred)-r[3])**2)
+        metadata[unit] = r[5]
+        cells[(unit, r[0], strain_for(r[1], r[2]))][r[2]] = (float(pred),r[3])
+    contrast = defaultdict(list)
+    for (unit, _, _), parents in cells.items():
+        if set(parents) == {0,1}:
+            m,p = parents[0],parents[1]
+            contrast[unit].append(((m[0]-p[0])-(m[1]-p[1]))**2)
+
+    def category_means(values):
+        categories = defaultdict(list)
+        directions = defaultdict(list)
+        for unit, errors in values.items():
+            if unit[0] == 'imprinted':
+                directions[metadata[unit]].append(mean(errors))
+            else:
+                categories[unit[0]].append(mean(errors))
+        if directions:
+            categories['imprinted'] = [mean(errors) for errors in directions.values()]
+        return {key: mean(errors) for key,errors in categories.items()}
+    errors = category_means(allele)
+    contrasts = category_means(contrast)
+    required = {'imprinted','strain_associated','background'}
+    if set(errors) != required or set(contrasts) != required:
+        raise ValueError('Balanced validation requires all categories and reciprocal pairs')
+    # Contrast errors range up to four, so divide by four to match allele MSE's
+    # [0,1] range. Categories and published directions have equal influence.
+    terms = dict(errors, reciprocal_contrast=mean(list(contrasts.values()))/4)
+    return dict(score=mean(list(terms.values())), components=terms,
+                contrast_mse_by_category=contrasts)
