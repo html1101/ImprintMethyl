@@ -1,0 +1,200 @@
+{
+  "condition": "C_baseline_imprinting",
+  "roots": [
+    "genetic_data/runs/cnn_contrast_repair_02"
+  ],
+  "n_seeds": 1,
+  "folds": 5,
+  "fold_indices": [
+    0
+  ],
+  "source": "analyses/cnn_01/dmr_counts.json",
+  "counts_sha256": "05d9a5f4f5d4c8a0386a8d1163766d08fcb1cb8b25543e5fac42d47ec6aa6466",
+  "script_sha256": "aabe40b25804d9c00cf3bc575eb720e48750932d6b65a05052f0f78cd77df77a",
+  "loci": [
+    {
+      "locus": "Cdkn1c",
+      "published_parent": "paternal",
+      "region": "chr7:149763483-150649883",
+      "fold": 0,
+      "observed_difference": -0.3602600318021476,
+      "predicted_difference": 0.11503508296146087,
+      "mae": 0.2376475573818042,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Cdkn1c upstream",
+      "published_parent": "paternal",
+      "region": "chr7:149763483-150649883",
+      "fold": 0,
+      "observed_difference": -0.33817292737813376,
+      "predicted_difference": 0.24833770678975645,
+      "mae": 0.2932553170839451,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Eif2c2 diffuse DMR",
+      "published_parent": "paternal",
+      "region": "chr15:72632245-73009831",
+      "fold": 0,
+      "observed_difference": -0.11173010957429891,
+      "predicted_difference": 0.05573909477745459,
+      "mae": 0.08373460217587675,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Gnas1a",
+      "published_parent": "maternal",
+      "region": "chr2:174109010-174153503",
+      "fold": 0,
+      "observed_difference": 0.8871817564763487,
+      "predicted_difference": 0.06558038922722893,
+      "mae": 0.41080068362455985,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "H19 ICR",
+      "published_parent": "paternal",
+      "region": "chr7:149763483-150649883",
+      "fold": 0,
+      "observed_difference": -0.702403836062025,
+      "predicted_difference": 0.25604480928318063,
+      "mae": 0.47922432267260284,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "H19 promoter",
+      "published_parent": "paternal",
+      "region": "chr7:149763483-150649883",
+      "fold": 0,
+      "observed_difference": -0.4723013071285555,
+      "predicted_difference": -0.07507411709853584,
+      "mae": 0.1986135950150098,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Herc3/Nap1l5",
+      "published_parent": "maternal",
+      "region": "chr6:58857395-58857788",
+      "fold": 0,
+      "observed_difference": 0.5039829039819468,
+      "predicted_difference": 0.033499568700790405,
+      "mae": 0.2352416676405782,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Impact",
+      "published_parent": "maternal",
+      "region": "chr18:13131356-13133257",
+      "fold": 0,
+      "observed_difference": 0.812725229576815,
+      "predicted_difference": 0.015812693195889266,
+      "mae": 0.39845626819046287,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Kcnq1ot1",
+      "published_parent": "maternal",
+      "region": "chr7:149763483-150649883",
+      "fold": 0,
+      "observed_difference": 0.8339450463849701,
+      "predicted_difference": 0.3449285026732172,
+      "mae": 0.24450827185587648,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Nesp",
+      "published_parent": "paternal",
+      "region": "chr2:174109010-174153503",
+      "fold": 0,
+      "observed_difference": -0.7918699480926513,
+      "predicted_difference": 0.13784633654278594,
+      "mae": 0.4648581423177186,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Nespas/Gnasxl",
+      "published_parent": "maternal",
+      "region": "chr2:174109010-174153503",
+      "fold": 0,
+      "observed_difference": 0.7960952329061564,
+      "predicted_difference": 0.15201594555658826,
+      "mae": 0.32203964367478405,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Peg13/Trappc9",
+      "published_parent": "maternal",
+      "region": "chr15:72632245-73009831",
+      "fold": 0,
+      "observed_difference": 0.7082467889003817,
+      "predicted_difference": 0.19809203411220874,
+      "mae": 0.2550773773940865,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    },
+    {
+      "locus": "Vwde promoter",
+      "published_parent": "paternal",
+      "region": "chr6:13174720-13174854",
+      "fold": 0,
+      "observed_difference": -0.20181928822685402,
+      "predicted_difference": 0.03927142173051834,
+      "mae": 0.5602110006140074,
+      "folds": [
+        0
+      ],
+      "n_seeds": 1
+    }
+  ],
+  "replay_checks": [
+    {
+      "root": "genetic_data/runs/cnn_contrast_repair_02",
+      "fold": 0,
+      "checkpoint": "genetic_data/runs/cnn_contrast_repair_02/fold_0/C_baseline_imprinting.pt",
+      "checkpoint_sha256": "36fc1cf542b36c5a6cfb5e008749792662ac58e34f4bf6141f2f3383c34da71a",
+      "metrics_sha256": "3b0d5560675afdd5d33ab8192525e9778b54911bea909ab7fc5b1b76f022d149",
+      "mse": 0.1278973036764461,
+      "saved_mse": 0.12789730367854665,
+      "dmr_mae": 0.32182064997240867,
+      "n": 4672,
+      "seed": 0
+    }
+  ],
+  "caution": "Descriptive model comparison; selection on historical test scores is not an unbiased final evaluation."
+}

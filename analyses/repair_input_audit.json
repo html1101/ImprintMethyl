@@ -1,0 +1,20 @@
+{
+  "archive": "genetic_data/processed/processed.zip",
+  "rows": {
+    "F1i": 13896868,
+    "F1r": 13835407
+  },
+  "mapping_mismatches": {},
+  "examples": [],
+  "mapping": {
+    "F1i": [
+      "129",
+      "CAST"
+    ],
+    "F1r": [
+      "CAST",
+      "129"
+    ]
+  },
+  "caution": "Checks internal processed-table consistency, not independent wet-lab sample identity."
+}

@@ -199,6 +199,7 @@ class PipelineTests(unittest.TestCase):
             # intentionally unattainable improvement margin, and restored heads.
             env.update(VALIDATION='1', VALIDATION_BLOCK='2000', VALIDATION_PCT='50',
                        REGION_SIZE='100', VAL_EVERY='1', PATIENCE='1', MIN_DELTA='1',
+                       VAL_SCORE='balanced', SELECT_AFTER='0', STOP_AFTER='0', TRAIN_CONDITIONS='A_sequence_only,B_sequence_plus_parent,C_baseline_imprinting',
                        BALANCE_DIRECTION='1', HEAD_WIDTH='8', HEAD_DROPOUT='.2',
                        CONTRAST_WEIGHT='.25', CNN_POOLING='central_global', CENTRAL_BASES='5')
             from models.cnn.model import restore_imprinting_model
@@ -227,6 +228,9 @@ class PipelineTests(unittest.TestCase):
                     checkpoint = torch.load(destination/'C_baseline_imprinting.pt',weights_only=True)
                     restored = restore_imprinting_model(checkpoint)
                     self.assertEqual(restored.baseline_head[0].out_features,8)
+                    last = torch.load(destination/'C_baseline_imprinting.last.pt',weights_only=True)
+                    self.assertEqual(last['selected_step'],2)
+                    self.assertEqual(last['checkpoint_role'],'last')
                     self.assertIsNotNone(restored.b.projection)
 
 

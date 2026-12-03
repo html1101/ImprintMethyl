@@ -1,0 +1,110 @@
+{
+  "condition": "C_baseline_imprinting",
+  "run": "genetic_data/runs/cnn_contrast_repair_cv_01",
+  "folds": 5,
+  "heldout_parent_signal": {
+    "0": {
+      "n_loci": 13,
+      "pearson_r": 0.05864821944678242
+    },
+    "1": {
+      "n_loci": 21,
+      "pearson_r": -0.061884985622998316
+    },
+    "2": {
+      "n_loci": 8,
+      "pearson_r": 0.2471132806997823
+    },
+    "3": {
+      "n_loci": 6,
+      "pearson_r": 0.2144244338788706
+    },
+    "4": {
+      "n_loci": 6,
+      "pearson_r": 0.18901074729663528
+    }
+  },
+  "identical_dna_control": {
+    "0": {
+      "real_sequence_r": 0.05864821944678242,
+      "identical_dna_r": 0.03792619486171559,
+      "n_loci": 13
+    },
+    "1": {
+      "real_sequence_r": -0.061884985622998316,
+      "identical_dna_r": -0.08005444605245353,
+      "n_loci": 21
+    },
+    "2": {
+      "real_sequence_r": 0.2471132806997823,
+      "identical_dna_r": 0.04440453047254033,
+      "n_loci": 8
+    },
+    "3": {
+      "real_sequence_r": 0.2144244338788706,
+      "identical_dna_r": 0.21693491545649266,
+      "n_loci": 6
+    },
+    "4": {
+      "real_sequence_r": 0.18901074729663528,
+      "identical_dna_r": 0.16017559432451267,
+      "n_loci": 6
+    }
+  },
+  "overall_accuracy": {
+    "dmr": {
+      "0": {
+        "accuracy": 0.6748715753424658,
+        "majority_baseline": 0.6078767123287672
+      },
+      "1": {
+        "accuracy": 0.6650019976028766,
+        "majority_baseline": 0.6991610067918498
+      },
+      "2": {
+        "accuracy": 0.522093023255814,
+        "majority_baseline": 0.5337209302325582
+      },
+      "3": {
+        "accuracy": 0.538659793814433,
+        "majority_baseline": 0.5103092783505154
+      },
+      "4": {
+        "accuracy": 0.659132007233273,
+        "majority_baseline": 0.5840867992766727
+      },
+      "mean_accuracy": 0.6119516794497725,
+      "mean_majority_baseline": 0.5870309453960727
+    },
+    "test_chr19": {
+      "0": {
+        "accuracy": 0.8719955282280604,
+        "majority_baseline": 0.8053762894456019
+      },
+      "1": {
+        "accuracy": 0.8289547233091112,
+        "majority_baseline": 0.8053762894456019
+      },
+      "2": {
+        "accuracy": 0.8596473398038518,
+        "majority_baseline": 0.8053762894456019
+      },
+      "3": {
+        "accuracy": 0.8688449616342294,
+        "majority_baseline": 0.8053762894456019
+      },
+      "4": {
+        "accuracy": 0.8622135271101173,
+        "majority_baseline": 0.8053762894456019
+      },
+      "mean_accuracy": 0.8583312160170741,
+      "mean_majority_baseline": 0.8053762894456019
+    }
+  },
+  "paths": {
+    "heldout_parent_signal": "plots/fig1_heldout_parent_signal_contrast_cv.png",
+    "identical_dna_control": "plots/fig3_identical_dna_control_contrast_cv.png",
+    "overall_accuracy": "plots/fig4_overall_accuracy_contrast_cv.png"
+  },
+  "caution": "C-only across folds; no matched A/B run or shuffled-parent retraining was available across all five folds. Per-fold loci are held out from that fold; chr19 is the fixed test set reused across folds."
+}
