@@ -3,3 +3,5 @@ data
 genetic_data/*
 */__pycache__
 runs
+*/*/__pycache__
+analyses/ridge_0*

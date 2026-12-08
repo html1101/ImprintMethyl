@@ -17,3 +17,4 @@ Question: Can a pretrained DNA model identify cis sequence differences associate
 - [DNABERT-2 A/B/C](models/dnabert2/README.md)
 - [CNN A/B/C with G/P heads and region-balanced batches](models/cnn/README.md)
 - [Shared model/data/training library](models/common/README.md)
+- [Conventional-feature ridge G/P baseline and frozen-embedding probes](models/ridge/README.md)
